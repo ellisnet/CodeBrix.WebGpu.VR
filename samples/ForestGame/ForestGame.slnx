@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="nuget.config" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/ForestGame.Tests/ForestGame.Tests.csproj" />
+    <Project Path="tests/ForestGame.Rules.Tests/ForestGame.Rules.Tests.csproj" />
+    <Project Path="tests/ForestGame.Sound.Tests/ForestGame.Sound.Tests.csproj" />
+  </Folder>
+  <Project Path="src/ForestGame/ForestGame.csproj" />
+  <Project Path="src/ForestGame.Offline/ForestGame.Offline.csproj" />
+  <Project Path="src/ForestGame.Rules/ForestGame.Rules.csproj" />
+  <Project Path="src/ForestGame.Sound/ForestGame.Sound.csproj" />
+</Solution>

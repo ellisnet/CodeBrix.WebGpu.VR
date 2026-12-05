@@ -1,0 +1,21 @@
+# Samsung HMD Odyssey: access for the user at the local seat.
+# Generated from the headset profile "samsung-hmd-odyssey" by `hmd-tool udev-rules`; change the profile, not
+# this file, and generate it again.
+# Samsung headset control device: wear sensor, lens-separation dial, volume buttons (04e8:7310)
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="04e8", ATTRS{idProduct}=="7310", TAG+="uaccess"
+# Microsoft "HoloLens Sensors": motion sensor, stored calibration and tracking cameras (045e:0659)
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="045e", ATTRS{idProduct}=="0659", TAG+="uaccess"
+# 045e:0659: raw USB access, for the tracking cameras' commands
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="045e", ATTR{idProduct}=="0659", TAG+="uaccess"
+# Motion controllers over Bluetooth (045e:065b Windows Mixed Reality Motion Controller, 045e:065d Samsung HMD Odyssey Controller)
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", KERNELS=="0005:045E:065B.*", TAG+="uaccess"
+KERNEL=="hidraw*", SUBSYSTEM=="hidraw", KERNELS=="0005:045E:065D.*", TAG+="uaccess"
+# Motion controllers: keep the desktop from using them as a pointer/keyboard.
+# (libinput, which the X server uses for input, skips devices with this property.)
+SUBSYSTEM=="input", ATTRS{id/bustype}=="0005", ATTRS{id/vendor}=="045e", ATTRS{id/product}=="065b", ENV{LIBINPUT_IGNORE_DEVICE}="1"
+SUBSYSTEM=="input", ATTRS{id/bustype}=="0005", ATTRS{id/vendor}=="045e", ATTRS{id/product}=="065d", ENV{LIBINPUT_IGNORE_DEVICE}="1"
+# Headset: keep the desktop from acting on the headset's own buttons.
+# 04e8:7310: Samsung headset control device: wear sensor, lens-separation dial, volume buttons
+# 04e8:7083: the headset's USB audio device (headphones), which also presents a "Consumer Control" input
+SUBSYSTEM=="input", ATTRS{id/bustype}=="0003", ATTRS{id/vendor}=="04e8", ATTRS{id/product}=="7310", ENV{LIBINPUT_IGNORE_DEVICE}="1"
+SUBSYSTEM=="input", ATTRS{id/bustype}=="0003", ATTRS{id/vendor}=="04e8", ATTRS{id/product}=="7083", ENV{LIBINPUT_IGNORE_DEVICE}="1"

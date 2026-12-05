@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="270" viewBox="0 0 480 270">
+  <!-- The 2D renderer's proof of separate SVG documents named by <image> (this repository's own test document). -->
+  <rect width="480" height="270" fill="#1d2433"/>
+  <!-- A separate document in a wide box: kept whole (meet), centred, and cut at the box's edges. -->
+  <rect x="20" y="20" width="200" height="100" fill="none" stroke="#5c677d"/>
+  <image id="badge-meet" x="20" y="20" width="200" height="100" href="parts/badge.svg"/>
+  <!-- The same document again, stretched to its box. -->
+  <rect x="250" y="20" width="200" height="100" fill="none" stroke="#5c677d"/>
+  <image id="badge-stretched" x="250" y="20" width="200" height="100" preserveAspectRatio="none" xlink:href="parts/badge.svg"/>
+  <!-- A document that names a document beside it (its own href, relative to itself) and this page again (a reference
+       back into the documents it is drawn inside: not drawn). -->
+  <image id="frame" x="20" y="150" width="200" height="100" href="parts/frame.svg"/>
+  <!-- The base moved by xml:base: "star.svg" is parts/star.svg. The star states no size of its own. -->
+  <g xml:base="parts/">
+    <rect x="250" y="150" width="100" height="100" fill="none" stroke="#5c677d"/>
+    <image id="star" x="250" y="150" width="100" height="100" href="star.svg"/>
+  </g>
+  <!-- A document that does not exist: reported by its href, not drawn. -->
+  <rect x="370" y="150" width="90" height="45" fill="none" stroke="#5c677d" stroke-dasharray="4 4"/>
+  <image id="missing" x="370" y="150" width="90" height="45" href="parts/missing.svg"/>
+  <!-- A raster file (an 8 x 8 picture of four colours), as an image and through an feImage filter primitive. -->
+  <image id="tile" x="370" y="205" width="40" height="40" href="parts/tile.png"/>
+  <filter id="tiled" x="0" y="0" width="1" height="1"><feImage href="parts/tile.png"/></filter>
+  <rect id="filtered" x="420" y="205" width="40" height="40" fill="#ffffff" filter="url(#tiled)"/>
+</svg>

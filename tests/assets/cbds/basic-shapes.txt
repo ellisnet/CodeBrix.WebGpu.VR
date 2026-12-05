@@ -1,0 +1,34 @@
+CBDS 1.2, 4496 bytes
+  STRG x 79 (1 bytes each)
+  U32S x 17 (4 bytes each)
+  F32S x 50 (4 bytes each)
+  SESN x 1 (64 bytes each)
+  LAYR x 2 (108 bytes each)
+  ELEM x 11 (88 bytes each)
+  KLIN x 1 (28 bytes each)
+  KARR x 1 (32 bytes each)
+  KCIR x 1 (32 bytes each)
+  KELL x 1 (36 bytes each)
+  KREC x 1 (40 bytes each)
+  KPLY x 1 (32 bytes each)
+  KPTH x 3 (56 bytes each)
+  KTXT x 2 (60 bytes each)
+  PATH x 3 (20 bytes each)
+  STRK x 3 (36 bytes each)
+  FILL x 4 (36 bytes each)
+  STOP x 8 (8 bytes each)
+  EFCT x 1 (36 bytes each)
+  FONT x 2 (28 bytes each)
+layer 'back': 6 elements
+  element 1: Rectangle
+  element 2: Circle
+  element 3: Ellipse
+  element 4: Line
+  element 5: Arrow
+  element 6: Polyline
+layer 'front': 5 elements
+  element 7: Path
+  element 8: Path
+  element 9: Text
+  element 10: Text
+  element 11: Path

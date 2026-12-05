@@ -1,0 +1,299 @@
+PolyHavenTextures — source provenance
+
+Original code, procedural geometry and documentation:
+Copyright (c) 2026 Jeremy Ellis and contributors
+
+Downloaded images are unchanged Poly Haven CC0 assets.
+License: https://polyhaven.com/license
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+
+japanese_cedar_planks
+  Source: https://polyhaven.com/a/japanese_cedar_planks
+  Authors: Charlotte Baglioni (Scanning); Rico Cilliers (Processing)
+  License: CC0-1.0
+  Textures/japanese_cedar_planks_diff_2k.jpg
+  Textures/japanese_cedar_planks_nor_gl_2k.jpg
+  Textures/japanese_cedar_planks_arm_2k.jpg
+  Textures/japanese_cedar_planks_disp_1k.png
+
+oak_wood_planks
+  Source: https://polyhaven.com/a/oak_wood_planks
+  Authors: Dimitrios Savva (All)
+  License: CC0-1.0
+  Textures/oak_wood_planks_diff_2k.jpg
+  Textures/oak_wood_planks_nor_gl_2k.jpg
+  Textures/oak_wood_planks_arm_2k.jpg
+  Textures/oak_wood_planks_disp_1k.png
+
+wood_floor_deck
+  Source: https://polyhaven.com/a/wood_floor_deck
+  Authors: Dimitrios Savva (All)
+  License: CC0-1.0
+  Textures/wood_floor_deck_diff_2k.jpg
+  Textures/wood_floor_deck_nor_gl_2k.jpg
+  Textures/wood_floor_deck_arm_2k.jpg
+  Textures/wood_floor_deck_disp_1k.png
+
+wood_planks_grey
+  Source: https://polyhaven.com/a/wood_planks_grey
+  Authors: Rob Tuytel (All)
+  License: CC0-1.0
+  Textures/wood_planks_grey_diff_2k.jpg
+  Textures/wood_planks_grey_nor_gl_2k.jpg
+  Textures/wood_planks_grey_arm_2k.jpg
+  Textures/wood_planks_grey_disp_1k.png
+
+rough_wood
+  Source: https://polyhaven.com/a/rough_wood
+  Authors: Rob Tuytel (All)
+  License: CC0-1.0
+  Textures/rough_wood_diff_2k.jpg
+  Textures/rough_wood_nor_gl_2k.jpg
+  Textures/rough_wood_arm_2k.jpg
+  Textures/rough_wood_disp_1k.png
+
+gravel_road
+  Source: https://polyhaven.com/a/gravel_road
+  Authors: Amal Kumar (All)
+  License: CC0-1.0
+  Textures/gravel_road_diff_2k.jpg
+  Textures/gravel_road_nor_gl_2k.jpg
+  Textures/gravel_road_arm_2k.jpg
+  Textures/gravel_road_disp_1k.png
+
+gravel_ground_01
+  Source: https://polyhaven.com/a/gravel_ground_01
+  Authors: Rob Tuytel (All)
+  License: CC0-1.0
+  Textures/gravel_ground_01_diff_2k.jpg
+  Textures/gravel_ground_01_nor_gl_2k.jpg
+  Textures/gravel_ground_01_arm_2k.jpg
+  Textures/gravel_ground_01_disp_1k.png
+
+gravel_floor_04
+  Source: https://polyhaven.com/a/gravel_floor_04
+  Authors: Charlotte Baglioni (All)
+  License: CC0-1.0
+  Textures/gravel_floor_04_diff_2k.jpg
+  Textures/gravel_floor_04_nor_gl_2k.jpg
+  Textures/gravel_floor_04_arm_2k.jpg
+  Textures/gravel_floor_04_disp_1k.png
+
+gravel_stones
+  Source: https://polyhaven.com/a/gravel_stones
+  Authors: Amal Kumar (All)
+  License: CC0-1.0
+  Textures/gravel_stones_diff_2k.jpg
+  Textures/gravel_stones_nor_gl_2k.jpg
+  Textures/gravel_stones_arm_2k.jpg
+  Textures/gravel_stones_disp_1k.png
+
+stony_dirt_path
+  Source: https://polyhaven.com/a/stony_dirt_path
+  Authors: eye-candy.xyz (All)
+  License: CC0-1.0
+  Textures/stony_dirt_path_diff_2k.jpg
+  Textures/stony_dirt_path_nor_gl_2k.jpg
+  Textures/stony_dirt_path_arm_2k.jpg
+  Textures/stony_dirt_path_disp_1k.png
+
+leaf_scattered_gravel
+  Source: https://polyhaven.com/a/leaf_scattered_gravel
+  Authors: Dimitrios Savva (All)
+  License: CC0-1.0
+  Textures/leaf_scattered_gravel_diff_2k.jpg
+  Textures/leaf_scattered_gravel_nor_gl_2k.jpg
+  Textures/leaf_scattered_gravel_arm_2k.jpg
+  Textures/leaf_scattered_gravel_disp_1k.png
+
+leafy_grass
+  Source: https://polyhaven.com/a/leafy_grass
+  Authors: Charlotte Baglioni (All)
+  License: CC0-1.0
+  Textures/leafy_grass_diff_2k.jpg
+  Textures/leafy_grass_nor_gl_2k.jpg
+  Textures/leafy_grass_arm_2k.jpg
+  Textures/leafy_grass_disp_1k.png
+
+sparse_grass
+  Source: https://polyhaven.com/a/sparse_grass
+  Authors: Amal Kumar (All)
+  License: CC0-1.0
+  Textures/sparse_grass_diff_2k.jpg
+  Textures/sparse_grass_nor_gl_2k.jpg
+  Textures/sparse_grass_arm_2k.jpg
+  Textures/sparse_grass_disp_1k.png
+
+grass_path_2
+  Source: https://polyhaven.com/a/grass_path_2
+  Authors: Rob Tuytel (All)
+  License: CC0-1.0
+  Textures/grass_path_2_diff_2k.jpg
+  Textures/grass_path_2_nor_gl_2k.jpg
+  Textures/grass_path_2_arm_2k.jpg
+  Textures/grass_path_2_disp_1k.png
+
+grass_path_3
+  Source: https://polyhaven.com/a/grass_path_3
+  Authors: Rob Tuytel (All)
+  License: CC0-1.0
+  Textures/grass_path_3_diff_2k.jpg
+  Textures/grass_path_3_nor_gl_2k.jpg
+  Textures/grass_path_3_arm_2k.jpg
+  Textures/grass_path_3_disp_1k.png
+
+grassy_cobblestone
+  Source: https://polyhaven.com/a/grassy_cobblestone
+  Authors: Dario Barresi (Processing); Charlotte Baglioni (Photography)
+  License: CC0-1.0
+  Textures/grassy_cobblestone_diff_2k.jpg
+  Textures/grassy_cobblestone_nor_gl_2k.jpg
+  Textures/grassy_cobblestone_arm_2k.jpg
+  Textures/grassy_cobblestone_disp_1k.png
+
+forest_floor
+  Source: https://polyhaven.com/a/forest_floor
+  Authors: eye-candy.xyz (All)
+  License: CC0-1.0
+  Textures/forest_floor_diff_2k.jpg
+  Textures/forest_floor_nor_gl_2k.jpg
+  Textures/forest_floor_arm_2k.jpg
+  Textures/forest_floor_disp_1k.png
+
+forest_ground_05
+  Source: https://polyhaven.com/a/forest_ground_05
+  Authors: Charlotte Baglioni (All)
+  License: CC0-1.0
+  Textures/forest_ground_05_diff_2k.jpg
+  Textures/forest_ground_05_nor_gl_2k.jpg
+  Textures/forest_ground_05_arm_2k.jpg
+  Textures/forest_ground_05_disp_1k.png
+
+forest_ground_06
+  Source: https://polyhaven.com/a/forest_ground_06
+  Authors: Charlotte Baglioni (All)
+  License: CC0-1.0
+  Textures/forest_ground_06_diff_2k.jpg
+  Textures/forest_ground_06_nor_gl_2k.jpg
+  Textures/forest_ground_06_arm_2k.jpg
+  Textures/forest_ground_06_disp_1k.png
+
+mud_forest
+  Source: https://polyhaven.com/a/mud_forest
+  Authors: eye-candy.xyz (All)
+  License: CC0-1.0
+  Textures/mud_forest_diff_2k.jpg
+  Textures/mud_forest_nor_gl_2k.jpg
+  Textures/mud_forest_arm_2k.jpg
+  Textures/mud_forest_disp_1k.png
+
+forest_leaves_02
+  Source: https://polyhaven.com/a/forest_leaves_02
+  Authors: Rob Tuytel (All)
+  License: CC0-1.0
+  Textures/forest_leaves_02_diffuse_2k.jpg
+  Textures/forest_leaves_02_nor_gl_2k.jpg
+  Textures/forest_leaves_02_arm_2k.jpg
+  Textures/forest_leaves_02_disp_1k.png
+
+farm_soil
+  Source: https://polyhaven.com/a/farm_soil
+  Authors: Amal Kumar (All)
+  License: CC0-1.0
+  Textures/farm_soil_diff_2k.jpg
+  Textures/farm_soil_nor_gl_2k.jpg
+  Textures/farm_soil_arm_2k.jpg
+  Textures/farm_soil_disp_1k.png
+
+raked_dirt
+  Source: https://polyhaven.com/a/raked_dirt
+  Authors: Dario Barresi (Processing); Dimitrios Savva (Photography)
+  License: CC0-1.0
+  Textures/raked_dirt_diff_2k.jpg
+  Textures/raked_dirt_nor_gl_2k.jpg
+  Textures/raked_dirt_arm_2k.jpg
+  Textures/raked_dirt_disp_1k.png
+
+wood_chip_path
+  Source: https://polyhaven.com/a/wood_chip_path
+  Authors: Dimitrios Savva (All)
+  License: CC0-1.0
+  Textures/wood_chip_path_diff_2k.jpg
+  Textures/wood_chip_path_nor_gl_2k.jpg
+  Textures/wood_chip_path_arm_2k.jpg
+  Textures/wood_chip_path_disp_1k.png
+
+mossy_rock
+  Source: https://polyhaven.com/a/mossy_rock
+  Authors: Rob Tuytel (All)
+  License: CC0-1.0
+  Textures/mossy_rock_diff_2k.jpg
+  Textures/mossy_rock_nor_gl_2k.jpg
+  Textures/mossy_rock_arm_2k.jpg
+  Textures/mossy_rock_disp_1k.png
+
+rock_pitted_mossy
+  Source: https://polyhaven.com/a/rock_pitted_mossy
+  Authors: Dimitrios Savva (Photography); Rico Cilliers (Processing)
+  License: CC0-1.0
+  Textures/rock_pitted_mossy_diff_2k.jpg
+  Textures/rock_pitted_mossy_nor_gl_2k.jpg
+  Textures/rock_pitted_mossy_arm_2k.jpg
+  Textures/rock_pitted_mossy_disp_1k.png
+
+mossy_cobblestone
+  Source: https://polyhaven.com/a/mossy_cobblestone
+  Authors: Sơn Nguyễn (All)
+  License: CC0-1.0
+  Textures/mossy_cobblestone_diff_2k.jpg
+  Textures/mossy_cobblestone_nor_gl_2k.jpg
+  Textures/mossy_cobblestone_arm_2k.jpg
+  Textures/mossy_cobblestone_disp_1k.png
+
+grey_stone_path
+  Source: https://polyhaven.com/a/grey_stone_path
+  Authors: Amal Kumar (All)
+  License: CC0-1.0
+  Textures/grey_stone_path_diff_2k.jpg
+  Textures/grey_stone_path_nor_gl_2k.jpg
+  Textures/grey_stone_path_arm_2k.jpg
+  Textures/grey_stone_path_disp_1k.png
+
+stone_pathway_02
+  Source: https://polyhaven.com/a/stone_pathway_02
+  Authors: Amal Kumar (All)
+  License: CC0-1.0
+  Textures/stone_pathway_02_diff_2k.jpg
+  Textures/stone_pathway_02_nor_gl_2k.jpg
+  Textures/stone_pathway_02_arm_2k.jpg
+  Textures/stone_pathway_02_disp_1k.png
+
+moss_wood
+  Source: https://polyhaven.com/a/moss_wood
+  Authors: Rob Tuytel (All)
+  License: CC0-1.0
+  Textures/moss_wood_diff_2k.jpg
+  Textures/moss_wood_nor_gl_2k.jpg
+  Textures/moss_wood_arm_2k.jpg
+  Textures/moss_wood_disp_1k.png
+
+rock_path
+  Source: https://polyhaven.com/a/rock_path
+  Authors: Amal Kumar (All)
+  License: CC0-1.0
+  Textures/rock_path_diff_2k.jpg
+  Textures/rock_path_nor_gl_2k.jpg
+  Textures/rock_path_arm_2k.jpg
+  Textures/rock_path_disp_1k.png
+
+wood_stone_pathway
+  Source: https://polyhaven.com/a/wood_stone_pathway
+  Authors: Dimitrios Savva (All)
+  License: CC0-1.0
+  Textures/wood_stone_pathway_diff_2k.jpg
+  Textures/wood_stone_pathway_nor_gl_2k.jpg
+  Textures/wood_stone_pathway_arm_2k.jpg
+  Textures/wood_stone_pathway_disp_1k.png
+
+Exact file URLs, original MD5 checksums and byte lengths are retained in
+Validation/download-manifest.json. SHA256 delivery hashes are in Validation/sha256.json.

@@ -1,0 +1,74 @@
+MATERIAL CHOICES FOR A GREEN OREGON DOME COMMUNITY
+
+WOOD WALKWAYS AND DECKS
+japanese_cedar_planks — warm maintained wood; already used on dome details.
+oak_wood_planks — a lighter wood option for sheltered decks and furniture.
+wood_floor_deck — darker boards with visible use.
+wood_planks_grey — weathered boards for trails and older structures.
+rough_wood — irregular grain on rustic accents and timber.
+
+GRAVEL PATHS
+gravel_ground_01 and gravel_floor_04 — pale, relatively quiet path surfaces.
+gravel_stones — darker visible gravel.
+gravel_road — a dirt-and-gravel surface for service access.
+stony_dirt_path — woodland paths and mixed soil/stone edges.
+leaf_scattered_gravel — leafier sections beneath the canopy.
+
+YARDS AND PATH EDGES
+leafy_grass — green ground base with scattered litter; combine with grass clumps.
+sparse_grass — exposed soil and thin grass, for worn margins.
+grass_path_2 and grass_path_3 — mixed grassy/earthy pedestrian routes.
+grassy_cobblestone — irregular paving with vegetation between stones.
+
+FOREST FLOOR
+forest_floor — visible leaf litter for shaded margins and deciduous pockets.
+forest_ground_05 and forest_ground_06 — earth and small woody material.
+mud_forest — dark, damp-looking woodland ground.
+forest_leaves_02 — mossy/leafy ground for patches under trees.
+Use these in patches beneath green vegetation rather than covering the whole
+village with brown ground if the goal is a lush, thriving summer forest.
+
+GARDEN AND MULCH
+farm_soil — garden beds and exposed growing soil.
+raked_dirt — tended beds and small yard areas.
+wood_chip_path — mulched paths, garden borders and planting areas.
+
+STONE AND MOSS
+mossy_rock and rock_pitted_mossy — rock surfaces; also on ForestDetails boulders.
+mossy_cobblestone — greener formal paving near commons or gardens.
+grey_stone_path — gray irregular stone paths.
+stone_pathway_02 — dark square paving.
+moss_wood — moss-covered old boards and woody surfaces.
+rock_path — rough, irregular stone walking surface.
+wood_stone_pathway — a contrasting wood/stone walkway option.
+
+USEFUL EXISTING 3D VEGETATION (paths relative to this folder)
+../PolyHaven/grass_medium_01/grass_medium_01_2k.gltf
+  Grass clumps to give yard/path edges real blade silhouettes.
+../PolyHaven/grass_medium_02/grass_medium_02_2k.gltf
+  Supplemental grass variation; inspect its colors for the shot.
+../PolyHaven/fern_02/fern_02_2k.gltf
+  Scanned fern detail for woodland shade.
+../ForestDetails/Models/swordfern_clump_01.gltf through 06.gltf
+  Original fern clumps for repeated understory placement.
+../PolyHaven/dandelion_01/dandelion_01_2k.gltf
+  Occasional flowers in informal village lawns and path margins.
+../PolyHaven/nettle_plant/nettle_plant_2k.gltf
+  Additional leafy understory shape.
+
+These are artistic placement suggestions, not assertions that every scanned
+plant is an Oregon native. The downloaded Nature category also contains tropical
+plants and other unsuitable species; the entire catalog should not be scattered
+randomly into this forest scene. Keep the dominant trees to cedar, Douglas-fir
+and hemlock, with the regional additions described in OregonForest/README.txt.
+
+STARTER COMBINATIONS
+Home entrance: japanese_cedar_planks + gravel_ground_01 + leafy_grass + grass clumps.
+Garden: wood_chip_path + farm_soil + wooden planters from Domes/ForestVillage.
+Forest trail: stony_dirt_path + forest_ground_06 + ferns + moss-covered boulders.
+Commons courtyard: mossy_cobblestone + wooden benches + planted edge greenery.
+
+Source URLs, authors and complete image names are in PROVENANCE.txt and the
+download manifest. Every suggested material has a glTF tile in MaterialTiles.
+
+Copyright (c) 2026 Jeremy Ellis and contributors

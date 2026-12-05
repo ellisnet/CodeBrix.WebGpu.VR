@@ -1,0 +1,15 @@
+FOREST DETAILS (subset) - licence note
+
+Copyright (c) 2026 Jeremy Ellis and contributors
+
+The prop geometry (Models/*.gltf and *.bin: sword ferns, mossy boulders, fallen cedar logs, cedar
+stumps, forest-floor patches) is the author's own work, from the ForestDetails collection of the
+Oasys repository (Assets/ForestCommunity/Nature/ForestDetails). It is covered by this repository's
+licence, the Apache License, Version 2.0 (the LICENSE file at the repository's root).
+
+Every image in Textures/ is an unchanged Poly Haven texture under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/); authors and sources are in PROVENANCE.txt.
+
+README.txt and PROVENANCE.txt are copied from the source collection (the only changes: the author's first name replaced by "the author", and temporary
+working-folder paths and a working note taken out); they describe the
+whole collection (only 17 of its 40 props were copied here).

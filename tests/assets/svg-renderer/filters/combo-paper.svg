@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="160" viewBox="0 0 240 160">
+  <!-- Turbulence used as a bump map for lighting: an embossed paper texture, multiplied over a
+       warm paper colour, with a pressed-in mark lit by the same light. -->
+  <defs>
+    <filter id="paper" filterUnits="userSpaceOnUse" x="0" y="0" width="240" height="160">
+      <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="4" seed="21" result="fibres"/>
+      <feDiffuseLighting in="fibres" surfaceScale="2.5" diffuseConstant="1" lighting-color="#ffffff" result="relief">
+        <feDistantLight azimuth="235" elevation="55"/>
+      </feDiffuseLighting>
+      <feFlood flood-color="#efe2c4" result="tint"/>
+      <feBlend in="relief" in2="tint" mode="multiply" result="sheet"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="mark"/>
+      <feDiffuseLighting in="mark" surfaceScale="-4" diffuseConstant="1" lighting-color="#ffffff" result="pressed">
+        <feDistantLight azimuth="235" elevation="55"/>
+      </feDiffuseLighting>
+      <feComposite in="pressed" in2="SourceAlpha" operator="in" result="pressedMark"/>
+      <feBlend in="pressedMark" in2="sheet" mode="multiply"/>
+    </filter>
+  </defs>
+  <g filter="url(#paper)">
+    <rect width="240" height="160" fill="none"/>
+    <circle cx="120" cy="80" r="40" fill="none" stroke="#000" stroke-width="7"/>
+    <path d="M 98 80 L 114 96 L 144 64" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

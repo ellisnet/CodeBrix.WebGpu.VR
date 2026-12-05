@@ -1,0 +1,40 @@
+{
+  "number": 6,
+  "name": "Lotus of the First Ember",
+  "family": "lotus_open",
+  "radius": 19,
+  "height": 14,
+  "palette": 0,
+  "solar": true,
+  "theme": "A broad eight-petalled lotus opens toward the forest. Low orange petals and magenta ribs surround a domed sanctuary; solar strips occupy the outer petal shoulders.",
+  "signature": "Exactly eight open lotus petals; low spreading solar flower",
+  "id": "T06_Lotus_of_the_First_Ember",
+  "gltf": "T06_Lotus_of_the_First_Ember/T06_Lotus_of_the_First_Ember.gltf",
+  "triangles": 327155,
+  "bounds_min_m": [
+    -21.829,
+    0.0,
+    -21.829
+  ],
+  "bounds_max_m": [
+    21.829,
+    11.4727,
+    24.0044
+  ],
+  "interior_camera_m": [
+    0,
+    2.7,
+    11.78
+  ],
+  "interior_target_m": [
+    0,
+    3.2,
+    -3.42
+  ],
+  "animations": [
+    "SacredFlame"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "front_axis": "+Z"
+}

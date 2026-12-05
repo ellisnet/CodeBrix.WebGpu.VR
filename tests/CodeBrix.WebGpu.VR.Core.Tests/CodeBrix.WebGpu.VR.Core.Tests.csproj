@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CodeBrix.WebGpu.VR.Core\CodeBrix.WebGpu.VR.Core.csproj" />
+    <!--
+      The native library for the session tests: the LinuxX64 project copies the ADOPTED
+      runtimes/linux-x64/native/libcodebrix_hmd.so (the container-built file the package ships) into this project's
+      output under runtimes/linux-x64/native/, where Core's library resolution finds it. For the development loop,
+      set the environment variable CODEBRIX_HMD_NATIVE_LIBRARY to a library built from the working tree
+      (hmd-native-tools/target/release/libcodebrix_hmd.so) instead; see MAINTAINER-README.txt.
+    -->
+    <ProjectReference Include="..\..\src\CodeBrix.WebGpu.VR.LinuxX64\CodeBrix.WebGpu.VR.LinuxX64.csproj" />
+  </ItemGroup>
+
+  <!--
+    Real profiles for the reader's tests, copied to the test output from their one home each: the Samsung HMD
+    Odyssey's (shipped by the SamsungOdyssey package) and the untested paper profile of the Odyssey+ (a test
+    fixture of the native profile loader, never shipped).
+  -->
+  <ItemGroup>
+    <None Include="..\..\src\CodeBrix.WebGpu.VR.SamsungOdyssey\Profiles\samsung-hmd-odyssey.profile.json" Link="profiles\samsung-hmd-odyssey.profile.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\hmd-native-tools\crates\codebrix-hmd-profile\tests\fixtures\samsung-hmd-odyssey-plus.UNTESTED-paper.profile.json" Link="profiles\samsung-hmd-odyssey-plus.UNTESTED-paper.profile.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+    <PackageReference Include="SilverAssertions.ApacheLicenseForever" Version="1.0.335.145" />
+  </ItemGroup>
+
+</Project>

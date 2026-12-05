@@ -1,0 +1,31 @@
+CBDS 1.2, 4688 bytes
+  STRG x 42 (1 bytes each)
+  SESN x 1 (64 bytes each)
+  LAYR x 2 (108 bytes each)
+  ELEM x 18 (88 bytes each)
+  KCIR x 8 (32 bytes each)
+  KREC x 10 (40 bytes each)
+  TRCK x 1 (16 bytes each)
+  KEYF x 2 (60 bytes each)
+  TRAN x 1 (56 bytes each)
+  FONT x 2 (28 bytes each)
+layer 'one': 9 elements
+  element 1: Rectangle
+  element 2: Circle
+  element 3: Circle
+  element 4: Circle
+  element 5: Circle
+  element 6: Circle
+  element 7: Circle
+  element 8: Circle
+  element 9: Circle
+layer 'two': 9 elements
+  element 10: Rectangle
+  element 11: Rectangle
+  element 12: Rectangle
+  element 13: Rectangle
+  element 14: Rectangle
+  element 15: Rectangle
+  element 16: Rectangle
+  element 17: Rectangle
+  element 18: Rectangle

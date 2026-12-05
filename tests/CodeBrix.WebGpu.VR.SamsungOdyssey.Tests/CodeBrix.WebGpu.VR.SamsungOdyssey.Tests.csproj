@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CodeBrix.WebGpu.VR.SamsungOdyssey\CodeBrix.WebGpu.VR.SamsungOdyssey.csproj" />
+  </ItemGroup>
+
+  <!--
+    The profile and the udev rules as files, copied to the test output from the project that ships them, so the
+    tests can prove the embedded copies are those files byte for byte; and the udev rules beside the native tools,
+    which must be the same file (both are what `hmd-tool udev-rules` writes from the profile).
+  -->
+  <ItemGroup>
+    <None Include="..\..\src\CodeBrix.WebGpu.VR.SamsungOdyssey\Profiles\samsung-hmd-odyssey.profile.json" Link="files\samsung-hmd-odyssey.profile.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\src\CodeBrix.WebGpu.VR.SamsungOdyssey\udev\70-odyssey-hmd.rules" Link="files\70-odyssey-hmd.rules" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\hmd-native-tools\setup\70-odyssey-hmd.rules" Link="files\setup-70-odyssey-hmd.rules" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+    <PackageReference Include="SilverAssertions.ApacheLicenseForever" Version="1.0.335.145" />
+  </ItemGroup>
+
+</Project>

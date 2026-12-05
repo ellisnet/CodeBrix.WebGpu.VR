@@ -1,0 +1,91 @@
+GODDESS TEMPLES — PROVENANCE
+Copyright (c) 2026 Jeremy Ellis and contributors
+
+Original contributions: procedural architectural geometry, furnishings,
+flame meshes and animation, collection scripts, documentation and previews.
+Source/meshkit.py was carried forward from the author's ForestVillage dome kit.
+
+THE OCTAQUETRA
+The designs are based on the Octaquetra: an eight-petalled rosette, a symbol
+that is ancient and sacred. “Octaquetra” is the author's name for it. Its
+pointed eight-leaf forms, woven outlines, leaf veins and central spiral
+informed independently constructed geometry, worked from reference images
+of the symbol. No reference image is redistributed or used as a texture.
+
+ARCHITECTURAL AND SACRED REFERENCES
+Consulted 2026-10-17. These are sources of inspiration; no museum photographs,
+architectural plans, building logos or website text are included in the assets.
+
+Eanna, Inanna and ancient Uruk:
+https://www.metmuseum.org/art/collection/search/325092
+  Inscribed stele associated with Eanna and Inanna; cultural context.
+https://www.metmuseum.org/art/collection/search/325524
+  Mosaic cone; geometric architectural ornament.
+https://search.smb.museum/object/obj-1744361
+  Cone-mosaic architectural remains from the Eanna precinct.
+
+Sacred Hindu forms:
+https://www.britishmuseum.org/collection/object/A_M-653
+  Linga/yoni form; context for the ceremonial basin and outlet motif.
+
+Modern flower and shell architecture:
+https://news.bahai.org/story/611/in-shadow-lotus-peace-calm-prevail
+  Lotus Temple; general floral architectural inspiration.
+https://www.sydneyoperahouse.com/our-story/the-spherical-solution
+  Sydney Opera House shell geometry; general roof-form inspiration.
+The temples here are original, speculative designs, not replicas, endorsed
+religious buildings, engineering proposals or faithful historical reconstructions.
+
+TEXTURES
+The nine JPEG maps under _Shared/Textures were copied unchanged from the
+existing ForestVillage collection. Poly Haven distributes these under CC0:
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+
+japanese_cedar_planks — Charlotte Baglioni (Scanning), Rico Cilliers (Processing)
+https://polyhaven.com/a/japanese_cedar_planks
+  japanese_cedar_planks_diff_2k.jpg
+  japanese_cedar_planks_nor_gl_2k.jpg
+  japanese_cedar_planks_arm_2k.jpg
+
+rough_wood — Rob Tuytel (All)
+https://polyhaven.com/a/rough_wood
+  rough_wood_diff_2k.jpg
+  rough_wood_nor_gl_2k.jpg
+  rough_wood_arm_2k.jpg
+
+white_plaster_02 — Rob Tuytel (All)
+https://polyhaven.com/a/white_plaster_02
+  white_plaster_02_diff_1k.jpg
+  white_plaster_02_nor_gl_1k.jpg
+  white_plaster_02_arm_1k.jpg
+
+The wood is an artistic Oregon forest interpretation. The cedar texture's
+source name does not imply a botanical scan of Oregon-grown cedar.
+_Shared/WOOD_TEXTURE_PROVENANCE.txt preserves the prior collection's provenance
+verbatim; its dome-specific inspirations and lettering notes apply to that
+source collection. The temple-specific references are the ones listed above.
+
+TOOLS
+Geometry: Python/NumPy; previews: Blender bpy 5.2.2; contact sheets: Pillow.
+Gallery/contact lettering uses the system DejaVu Sans typeface as raster text;
+font software is not bundled. Rendered frames use the actual exported model.
+Validation: CodeBrix.Graphics3D.Gltf2 1.0.290.996 and CodeBrix.WebGpu.Graphics
+1.0.287.390 via their MitLicenseForever packages. No library source is bundled.
+
+CONTEXT IMAGE
+PreviewGallery/04_Forest_Community_Context.png also renders the author's existing
+ForestVillage dome homes and OregonForest trees at their delivered scale.
+Those source assets are not duplicated into the temple model files.
+Their provenance remains in ../Domes/ForestVillage/PROVENANCE.txt and
+../Nature/OregonForest/PROVENANCE.txt. The trees use previously generated
+foliage atlases and Poly Haven CC0 conifer bark from Fir Tree 01, photographed
+by Rob Tuytel and modeled by Rico Cilliers:
+https://polyhaven.com/a/fir_tree_01
+Context placements and the rendering source are included for reproducibility.
+
+T05 SANCTUARY AND WATER GARDEN (2026-11-01)
+The Goddess statue, rainbow quartz crystals, bouquets, flowering planters,
+benches, water channel and fountains added to T05 are original procedural
+geometry in Source/build_temples.py. They add no images or third-party
+content; their colours are material factors.

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Everything about the forest game's sound: the WAV assets read by their manifest, the game's
+    sound scheduler, and a port of the Rust game's binaural spatialiser and mixer, producing the
+    stereo stream that CodeBrix.Audio plays (or that is rendered offline, with no device).
+    Not a published package.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>ForestGame.Sound</AssemblyName>
+    <RootNamespace>ForestGame.Sound</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ForestGame.Rules\ForestGame.Rules.csproj" />
+  </ItemGroup>
+
+  <!--
+    LOCAL-FEED PIN: the local CodeBrix.Audio repository has a commit after the newest version on
+    nuget.org, so this is a package built from it into the local feed named in ../../nuget.config.
+    When a newer CodeBrix.Audio is published, pin that instead.
+  -->
+  <ItemGroup>
+    <PackageReference Include="CodeBrix.Audio.MitLicenseForever" Version="1.0.337.550" />
+  </ItemGroup>
+
+</Project>

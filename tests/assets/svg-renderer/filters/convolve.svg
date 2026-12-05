@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="160" viewBox="0 0 240 160">
+  <!-- feConvolveMatrix: an emboss kernel with bias, an edge-detect kernel with preserveAlpha, a
+       box blur whose edges wrap, and an off-centre kernel (targetX/targetY) with edgeMode none. -->
+  <defs>
+    <g id="art">
+      <rect x="-45" y="-30" width="90" height="60" rx="8" fill="#f4d35e"/>
+      <circle cx="-15" cy="0" r="16" fill="#ee964b"/>
+      <path d="M 5 -20 L 35 0 L 5 20 Z" fill="#0d3b66"/>
+    </g>
+    <filter id="emboss" color-interpolation-filters="sRGB">
+      <feConvolveMatrix order="3" kernelMatrix="-2 -1 0 -1 1 1 0 1 2" bias="0.15"/>
+    </filter>
+    <filter id="edges" color-interpolation-filters="sRGB">
+      <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 4 -1 0 -1 0" divisor="1" preserveAlpha="true"/>
+    </filter>
+    <filter id="wrapBlur">
+      <feConvolveMatrix order="5 1" kernelMatrix="1 1 1 1 1" edgeMode="wrap"/>
+    </filter>
+    <filter id="shifted">
+      <feConvolveMatrix order="3" kernelMatrix="1 0 0 0 0 0 0 0 1" targetX="0" targetY="0" edgeMode="none"/>
+    </filter>
+  </defs>
+  <rect width="240" height="160" fill="#ffffff"/>
+  <use xlink:href="#art" x="62" y="42" filter="url(#emboss)"/>
+  <use xlink:href="#art" x="178" y="42" filter="url(#edges)"/>
+  <use xlink:href="#art" x="62" y="118" filter="url(#shifted)"/>
+  <use xlink:href="#art" x="178" y="118" filter="url(#wrapBlur)"/>
+</svg>

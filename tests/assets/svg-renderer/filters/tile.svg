@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="160" viewBox="0 0 240 160">
+  <!-- feTile: a small motif built inside the filter (two floods and an offset copy of the
+       element) repeated across the filter region; the right panel tiles a corner of a drawing. -->
+  <defs>
+    <filter id="motif" filterUnits="userSpaceOnUse" x="10" y="10" width="105" height="140">
+      <feFlood flood-color="#f2e6c9" x="10" y="10" width="20" height="20" result="paper"/>
+      <feFlood flood-color="#3a6ea5" x="12" y="12" width="7" height="7" result="dot"/>
+      <feOffset in="dot" dx="7" dy="7" x="10" y="10" width="20" height="20" result="dot2"/>
+      <feMerge x="10" y="10" width="20" height="20" result="cell">
+        <feMergeNode in="paper"/>
+        <feMergeNode in="dot"/>
+        <feMergeNode in="dot2"/>
+      </feMerge>
+      <feTile in="cell"/>
+    </filter>
+    <filter id="corner" filterUnits="userSpaceOnUse" x="125" y="10" width="105" height="140">
+      <feOffset in="SourceGraphic" x="125" y="10" width="30" height="24" result="piece"/>
+      <feTile in="piece"/>
+    </filter>
+  </defs>
+  <rect x="10" y="10" width="105" height="140" fill="#000" filter="url(#motif)"/>
+  <g filter="url(#corner)">
+    <rect x="125" y="10" width="105" height="140" fill="#fbfaf5"/>
+    <circle cx="135" cy="20" r="8" fill="#d9534f"/>
+    <path d="M 145 14 L 154 30 L 136 30 Z" fill="#5cb85c"/>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The forest game: the application that joins the game's rules (ForestGame.Rules) and sound
+    (ForestGame.Sound) to the VR library. It opens the headset described by the Samsung HMD
+    Odyssey profile, builds the forest and the temples from the glTF assets under ../../assets,
+    and runs the frame loop of "C# describes, the native library renders". Not a published
+    package.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>ForestGame</AssemblyName>
+    <RootNamespace>ForestGame</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- A frame loop that must never wait for a full garbage collection. -->
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <TieredPGO>true</TieredPGO>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ForestGame.Rules\ForestGame.Rules.csproj" />
+    <ProjectReference Include="..\ForestGame.Sound\ForestGame.Sound.csproj" />
+  </ItemGroup>
+
+  <!--
+    The VR library BY PROJECT REFERENCE: its packages are not published yet. Once they are, these
+    three lines become
+      <PackageReference Include="CodeBrix.WebGpu.VR.Core.ApacheLicenseForever" Version="..." />
+      <PackageReference Include="CodeBrix.WebGpu.VR.LinuxX64.ApacheLicenseForever" Version="..." />
+      <PackageReference Include="CodeBrix.WebGpu.VR.SamsungOdyssey.ApacheLicenseForever" Version="..." />
+    (see README.md).
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\CodeBrix.WebGpu.VR.Core\CodeBrix.WebGpu.VR.Core.csproj" />
+    <ProjectReference Include="..\..\..\..\src\CodeBrix.WebGpu.VR.LinuxX64\CodeBrix.WebGpu.VR.LinuxX64.csproj" />
+    <ProjectReference Include="..\..\..\..\src\CodeBrix.WebGpu.VR.SamsungOdyssey\CodeBrix.WebGpu.VR.SamsungOdyssey.csproj" />
+  </ItemGroup>
+
+</Project>

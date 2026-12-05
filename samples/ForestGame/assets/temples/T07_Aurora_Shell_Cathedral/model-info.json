@@ -1,0 +1,40 @@
+{
+  "number": 7,
+  "name": "Aurora Shell Cathedral",
+  "family": "shells",
+  "radius": 19,
+  "height": 21,
+  "palette": 3,
+  "solar": false,
+  "theme": "Three pairs of ascending timber shells make a long nave with crystal end windows. The sweeping shell vocabulary is inspired by the Sydney Opera House, reimagined for the forest.",
+  "signature": "Six asymmetric-height shell sails; elongated nave",
+  "id": "T07_Aurora_Shell_Cathedral",
+  "gltf": "T07_Aurora_Shell_Cathedral/T07_Aurora_Shell_Cathedral.gltf",
+  "triangles": 283119,
+  "bounds_min_m": [
+    -19.8,
+    0.0,
+    -19.8
+  ],
+  "bounds_max_m": [
+    19.8,
+    21.0878,
+    24.0044
+  ],
+  "interior_camera_m": [
+    0,
+    2.7,
+    11.78
+  ],
+  "interior_target_m": [
+    0,
+    3.2,
+    -3.42
+  ],
+  "animations": [
+    "SacredFlame"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "front_axis": "+Z"
+}

@@ -1,0 +1,97 @@
+# ==============================================================================
+# .gitattributes (repository root)
+# ==============================================================================
+#
+# ORDER MATTERS: git applies the LAST matching line, so the general rules come
+# first and the byte-exact rules for the shipped native, the vendored crate
+# sources and the sample's assets come last.
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Everything: LF on every platform. A Windows checkout with core.autocrlf=true
+# would otherwise rewrite every text file to CRLF, and the first solution open /
+# `dotnet test` there misbehaves (the headset profile and udev rules are read
+# and compared as text, shell scripts stop running, vendored sources stop
+# matching their checksums). The committed blobs are LF; this only stops a
+# checkout from changing them.
+# ------------------------------------------------------------------------------
+* text=auto eol=lf
+
+# Never touched by newline translation, wherever they live.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.bmp   binary
+*.tga   binary
+*.tif   binary
+*.tiff  binary
+*.webp  binary
+*.hdr   binary
+*.exr   binary
+*.ktx2  binary
+*.glb   binary
+*.bin   binary
+*.so    binary
+*.dll   binary
+*.dylib binary
+*.pdb   binary
+*.a     binary
+*.lib   binary
+*.nupkg binary
+*.snupkg binary
+*.xz    binary
+*.gz    binary
+*.zip   binary
+*.wav   binary
+*.mp3   binary
+*.flac  binary
+*.ogg   binary
+*.opus  binary
+*.ttf   binary
+*.otf   binary
+# This repository's own binary formats: CBDS drawing descriptions and CBMD model-data blobs
+# (test fixtures).
+*.cbds  binary
+*.cbmd  binary
+
+# ------------------------------------------------------------------------------
+# The shipped native and the licence text beside it.
+#
+# src/CodeBrix.WebGpu.VR.LinuxX64/runtimes/linux-x64/native/ holds the native
+# library (libcodebrix_hmd.so) and the composed licence text beside it
+# (LICENSE-CodeBrixHmd.txt). Both are packed into the NuGet package exactly as
+# they are on disk, so they must be byte-identical on every checkout, whichever
+# operating system did the checkout and whichever one runs `dotnet pack`. With
+# core.autocrlf=true (the Git for Windows default) and no rule here, a Windows
+# checkout would rewrite the licence text with CRLF line endings and a package
+# built there would ship different licence bytes from one built on Linux. -text
+# switches every conversion off - stronger than the text=auto eol=lf above,
+# which would still normalise them. These lines must stay BELOW the "*" rule,
+# or that rule overrides them.
+#
+# The binary is marked explicitly too, so no diff or merge driver ever treats it
+# as text.
+# ------------------------------------------------------------------------------
+src/CodeBrix.WebGpu.VR.LinuxX64/runtimes/**            -text
+src/CodeBrix.WebGpu.VR.LinuxX64/runtimes/**/*.so       binary
+
+# ------------------------------------------------------------------------------
+# Vendored third-party Rust crate sources.
+#
+# Every crate the native library is built from is vendored under
+# hmd-native-tools/vendor/ and nothing is fetched from crates.io. Cargo checks
+# each vendored crate against the checksums recorded beside it
+# (.cargo-checksum.json), so a single changed byte - a CRLF from a Windows
+# checkout, say - fails the offline build. Some crates also ship CRLF files
+# upstream; they must stay exactly as published. -text keeps every file byte
+# for byte.
+# ------------------------------------------------------------------------------
+hmd-native-tools/vendor/**                             -text
+
+# ------------------------------------------------------------------------------
+# The sample game's assets (models, textures, sounds, fonts and their licence
+# texts), kept byte for byte as their authors published them.
+# ------------------------------------------------------------------------------
+samples/ForestGame/assets/**                           -text

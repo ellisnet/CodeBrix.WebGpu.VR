@@ -1,0 +1,27 @@
+T06_Lotus_of_the_First_Ember — Lotus of the First Ember
+Copyright (c) 2026 Jeremy Ellis and contributors
+
+A broad eight-petalled lotus opens toward the forest. Low orange petals and magenta ribs surround a domed sanctuary; solar strips occupy the outer petal shoulders.
+
+Distinctive architecture: Exactly eight open lotus petals; low spreading solar flower.
+
+Original imaginative architecture, not a reconstruction or a manufacturer's plan.
+Eightfold rosettes follow the Octaquetra, the ancient and sacred eight-petalled
+rosette (see PROVENANCE.txt).
+
+Exterior and interior: furnished sanctuary with seating, books, planters,
+a ceremonial yoni-inspired basin, crystal altar details and modeled braziers.
+Entrances face +Z. Scale is metres, +Y up. Raised main floor: 0.65 m.
+Animation: SacredFlame, seamless 4-second loop, node scale/rotation.
+The flames are geometry with emissive materials; they do not cast light.
+Crystal is faceted PBR geometry and alpha-blended glass, without transmission
+or angle-dependent iridescence. Timber is artistically interpreted Oregon
+forest wood; the CC0 texture source is identified in the collection provenance.
+
+Keep this folder with ../_Shared/Textures. The model uses core glTF 2.0
+with external .bin and JPEG textures. No Draco, meshopt or required extensions.
+No collision meshes or automatic LOD; navigation belongs to the application.
+
+Geometry: 327,155 triangles.
+Previews are renders of this delivered model. Preview lights and ground
+are presentation scenery, not part of the exported temple.

@@ -1,0 +1,122 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>CodeBrix.WebGpu.VR.LinuxX64</AssemblyName>
+    <RootNamespace>CodeBrix.WebGpu.VR.LinuxX64</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!--
+      Keep runtimes/ out of the SDK's default item globs. The native library and its licence text are named once,
+      explicitly, below; without this exclusion they would also arrive as metadata-less None items, and the
+      README.txt placeholder in that folder would be picked up too.
+    -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);runtimes\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <!--
+    Package / assembly version: date-stamped and auto-incrementing.
+
+    Format:  1.<x>.<y>.<z>   (every field is derived from UTC "now")
+
+      1  (major)     Always 1 for this library.
+      x  (minor)     Whole years since $(_VersionBaseYear).
+                     With base 2026: 2026=0, 2027=1, 2028=2, ...
+      y  (build)     Day of year, 1-based inclusive, UTC.
+                     Jan 1 = 1, Feb 1 = 32, Dec 31 = 365 (366 in a leap year).
+      z  (revision)  Minute of day, UTC, range 0 to 1439.
+                     00:00 = 0, 23:59 = 1439.
+
+    The version is always strictly increasing over time:
+      * within a day, z grows;
+      * at a day boundary, y increments and outranks z resetting to 0;
+      * at a (UTC) year boundary, x increments and outranks y and z resetting.
+
+    Notes / caveats:
+      * All fields read from System.DateTime.UtcNow, so a local dev build and a
+        UTC CI build agree on the value. Math.Floor on the minutes keeps z in
+        0..1439 (plain rounding could land on 1440 late in the day).
+      * Because the value depends on the clock, every build produces a NEW
+        version. With GeneratePackageOnBuild=true that means a fresh .nupkg on
+        each build, and two builds in the SAME UTC minute produce the SAME
+        version (so do not publish two packages from within one minute).
+      * This is date-stamp versioning, not SemVer: minor encodes the year and
+        major is pinned to 1, so major/minor do not signal API compatibility.
+      * To re-baseline the minor number, change _VersionBaseYear below.
+  -->
+  <PropertyGroup>
+    <_VersionBaseYear>2026</_VersionBaseYear>
+    <_VersionYears>$([MSBuild]::Subtract($([System.DateTime]::UtcNow.Year), $(_VersionBaseYear)))</_VersionYears>
+    <_VersionDayOfYear>$([System.DateTime]::UtcNow.DayOfYear)</_VersionDayOfYear>
+    <_VersionMinuteOfDay>$([System.Convert]::ToInt32($([System.Math]::Floor($([System.DateTime]::UtcNow.TimeOfDay.TotalMinutes)))))</_VersionMinuteOfDay>
+    <BuildVersion>1.$(_VersionYears).$(_VersionDayOfYear).$(_VersionMinuteOfDay)</BuildVersion>
+    <Version>$(BuildVersion)</Version>
+    <AssemblyVersion>$(BuildVersion)</AssemblyVersion>
+    <FileVersion>$(BuildVersion)</FileVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>CodeBrix.WebGpu.VR.LinuxX64.ApacheLicenseForever</PackageId>
+    <Product>CodeBrix.WebGpu.VR.LinuxX64</Product>
+    <Title>CodeBrix.WebGpu.VR.LinuxX64</Title>
+    <Authors>Jeremy Ellis</Authors>
+    <Description>The Linux x64 platform package of CodeBrix.WebGpu.VR, virtual reality for .NET applications: the native library an application needs to run VR on Linux x64 - it talks to the headset, its cameras and its controllers, tracks them, and does all rendering through WebGPU - with its licence text beside it, in the standard runtimes/linux-x64/native/ layout. Use it with CodeBrix.WebGpu.VR.Core and a headset profile package such as CodeBrix.WebGpu.VR.SamsungOdyssey. On Linux the headset's udev rules (shipped in the headset profile package) must be installed before anything works.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/ellisnet/CodeBrix.WebGpu.VR</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/ellisnet/CodeBrix.WebGpu.VR</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageIcon>icon-codebrix-128.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <Copyright>Copyright (c) 2026 Jeremy Ellis and contributors</Copyright>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+    <IsPackable>true</IsPackable>
+    <PackageTags>vr;virtual-reality;headset;hmd;webgpu;native;linux;linux-x64;CodeBrix</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\icon-codebrix-128.png" Pack="true" PackagePath="" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="" />
+    <None Include="..\..\AGENT-README.txt" Pack="true" PackagePath="" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+  <!--
+    CodeBrix.WebGpu.VR.Core comes in as a ProjectReference while nothing from this repository has been published.
+    At pack time a ProjectReference becomes a package dependency on the version the Core project computes in that
+    same run (its date-stamped minute). Before the first publish, follow MAINTAINER-README.txt (PACKAGE-TO-PACKAGE
+    REFERENCES): publish Core first and switch this to a PackageReference pinned to the published Core version, as
+    the other multi-package CodeBrix repositories do.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\CodeBrix.WebGpu.VR.Core\CodeBrix.WebGpu.VR.Core.csproj" />
+  </ItemGroup>
+
+  <!--
+    The native library and the composed licence text beside it. Both are built by
+    hmd-native-tools/linux/build.sh (a manylinux_2_28 container build with the network off), adopted into
+    runtimes/linux-x64/native/ and committed there; nothing in this project builds them. Each is included only
+    WHEN PRESENT, so the project builds and packs cleanly - with no warning - before the first native build lands.
+
+      * Pack: into the standard NuGet runtimes/linux-x64/native/ folder. NuGet gives an application the files of
+        that folder when it runs on Linux x64 and copies them to its output (under runtimes/linux-x64/native/ in a
+        build for any runtime, directly into the output folder in a build or publish for linux-x64). The items are
+        named explicitly (no wildcard), so the package path is the folder itself and NuGet appends only the file
+        name. Check the package after any change to these lines (MAINTAINER-README.txt, PACKAGING).
+      * Copy: into this project's own output under runtimes/linux-x64/native/ and, through the usual
+        copy-to-output flow, into the output of any project in this repository that references this one by
+        ProjectReference (which receives no NuGet runtimes/ assets).
+
+    The README.txt placeholder in that folder is never packed or copied.
+  -->
+  <ItemGroup>
+    <_HmdNativeFile Include="runtimes\linux-x64\native\libcodebrix_hmd.so" Condition="Exists('runtimes\linux-x64\native\libcodebrix_hmd.so')" />
+    <_HmdNativeFile Include="runtimes\linux-x64\native\LICENSE-CodeBrixHmd.txt" Condition="Exists('runtimes\linux-x64\native\LICENSE-CodeBrixHmd.txt')" />
+    <None Include="@(_HmdNativeFile)" Pack="true" PackagePath="runtimes\linux-x64\native\" Link="runtimes\linux-x64\native\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- A plain message (never a warning) while the native library has not been adopted yet. -->
+  <Target Name="_ReportHmdNativeLibraryAbsent" BeforeTargets="Build" Condition="!Exists('runtimes\linux-x64\native\libcodebrix_hmd.so')">
+    <Message Importance="normal" Text="CodeBrix.WebGpu.VR.LinuxX64: runtimes/linux-x64/native/libcodebrix_hmd.so is not present yet; the package is built without the native library (see runtimes/linux-x64/native/README.txt)." />
+  </Target>
+
+</Project>

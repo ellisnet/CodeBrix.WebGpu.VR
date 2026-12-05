@@ -1,0 +1,204 @@
+{
+  "schemaVersion": 1,
+  "id": "samsung-hmd-odyssey",
+  "name": "Samsung HMD Odyssey",
+  "manufacturer": "Samsung",
+  "model": "Samsung HMD Odyssey (the 2017 model, not the Odyssey+) and its two motion controllers",
+  "protocolFamily": "wmr",
+  "status": "supported",
+  "headset": {
+    "sensorDevice": {
+      "bus": "usb",
+      "vendorId": "045e",
+      "productId": "0659",
+      "description": "Microsoft \"HoloLens Sensors\": motion sensor, stored calibration and tracking cameras"
+    },
+    "controlDevice": {
+      "bus": "usb",
+      "vendorId": "04e8",
+      "productId": "7310",
+      "description": "Samsung headset control device: wear sensor, lens-separation dial, volume buttons",
+      "hideInputFromDesktop": true
+    },
+    "audioDevice": {
+      "bus": "usb",
+      "vendorId": "04e8",
+      "productId": "7083",
+      "description": "the headset's USB audio device (headphones), which also presents a \"Consumer Control\" input",
+      "hideInputFromDesktop": true
+    },
+    "calibrationNames": [
+      "Samsung Windows Mixed Reality XE700X3AI",
+      "Samsung Windows Mixed Reality 800ZAA"
+    ],
+    "motionSensor": {
+      "procedure": "wmr-hololens-sensors"
+    },
+    "controlReports": {
+      "volumeButtons": {
+        "reportId": 1,
+        "length": 2,
+        "up": { "byte": 1, "mask": 1 },
+        "down": { "byte": 1, "mask": 2 }
+      },
+      "wearSensor": {
+        "reportId": 2,
+        "length": 4,
+        "byte": 1
+      },
+      "lensSeparation": {
+        "reportId": 2,
+        "length": 4,
+        "byte": 2,
+        "bits": 12,
+        "rawMin": 0,
+        "rawMax": 1856,
+        "minMicrometres": 59499,
+        "maxMicrometres": 72215,
+        "preferDescriptor": true
+      },
+      "statusReportId": 5
+    },
+    "activation": [
+      { "op": "wait", "ms": 300 },
+      { "op": "readFeature", "device": "control", "reportId": 22, "length": 64, "onlyIfDeclared": true },
+      { "op": "readFeature", "device": "control", "reportId": 21, "length": 64, "onlyIfDeclared": true },
+      { "op": "readFeature", "device": "control", "reportId": 20, "length": 64, "onlyIfDeclared": true }
+    ],
+    "screenOn": [
+      { "op": "sendFeature", "device": "control", "bytes": "12 01" }
+    ],
+    "screenOff": [
+      { "op": "sendFeature", "device": "control", "bytes": "12 00" }
+    ]
+  },
+  "display": {
+    "output": {
+      "edid": { "manufacturer": "SEC", "productCode": "144a", "monitorName": "SEC144A" }
+    },
+    "nativeMode": { "width": 2880, "height": 1600, "refreshRateHz": 90 },
+    "eyeLayout": "sideBySideLeftEyeLeft",
+    "scanout": "rollingTopToBottom"
+  },
+  "calibration": {
+    "source": "device",
+    "procedure": "wmr-stored-calibration"
+  },
+  "cameras": {
+    "frameTransport": "uvc",
+    "commandChannel": { "interface": 3, "endpoint": 5 },
+    "frameLayout": "wmr-side-by-side",
+    "metadataRow": {
+      "size": 90,
+      "gain": 3,
+      "exposure": 6,
+      "width": 15,
+      "height": 17,
+      "frameLines": 19,
+      "lineLength": 21,
+      "sequence": 89
+    },
+    "pixelClockHz": 48000000,
+    "firstPayloadImageBytes": 24542,
+    "frameRates": [30, 90],
+    "controllerFrames": {
+      "frameRate": 90,
+      "cycle": ["room", "controller", "controller"],
+      "cameraIds": { "HT0": 2, "HT1": 3 },
+      "powerUp": { "exposureUs": 0, "gain": 16 }
+    }
+  },
+  "controllers": {
+    "connection": "bluetooth",
+    "models": [
+      {
+        "name": "Samsung HMD Odyssey Controller",
+        "bus": "bluetooth",
+        "vendorId": "045e",
+        "productId": "065d"
+      },
+      {
+        "name": "Windows Mixed Reality Motion Controller",
+        "bus": "bluetooth",
+        "vendorId": "045e",
+        "productId": "065b"
+      }
+    ],
+    "reportLayout": "wmr-og",
+    "calibration": {
+      "source": "device",
+      "procedure": "wmr-controller-firmware"
+    },
+    "ledModel": "calibration",
+    "ledSync": {
+      "procedure": "wmr-og-timesync"
+    },
+    "buttons": {
+      "thumbstickClick": 1,
+      "system": 2,
+      "menu": 4,
+      "grip": 8,
+      "trackpadClick": 16,
+      "pairing": 32,
+      "trackpadTouch": 64
+    },
+    "battery": { "rawFull": 255 },
+    "ledPulse": {
+      "trainType": 1,
+      "exposureUs": 400,
+      "points": [[-1625, 0], [-875, 1], [875, 1], [1375, 0.09], [4500, 0.09]]
+    }
+  },
+  "tracking": {
+    "cameraTimeOffsetMs": 0,
+    "motionSensorNoise": {
+      "gyroNoise": 1.2e-4,
+      "accelNoise": 6.0e-4,
+      "gyroBiasWalk": 2.0e-5,
+      "accelBiasWalk": 3.0e-4
+    },
+    "controllerTracking": {
+      "frames": "short",
+      "exposure_us": 400,
+      "gain": 24,
+      "time_offset_ms": -11,
+      "led_sync": true,
+      "led_intensity": 120,
+      "led_offset_us": -3550,
+      "led_train_type": 1
+    }
+  },
+  "notes": {
+    "headset.sensorDevice": "FROM THE REFERENCE DRIVER (Monado, wmr_common.h): the Microsoft \"HoloLens Sensors\" device of every Windows Mixed Reality headset.",
+    "headset.controlDevice": "FROM THE REFERENCE DRIVER (Monado, wmr_common.h: SAMSUNG_VID, ODYSSEY_PID); confirmed on the development headset (USB 04e8:7310).",
+    "headset.audioDevice": "MEASURED: the development headset's USB audio device; its \"Consumer Control\" input sends the volume buttons to the desktop as volume keys.",
+    "headset.calibrationNames": "FROM THE REFERENCE DRIVER: Monado lists \"XE700X3AI\" for this model and \"800ZAA\" for the Odyssey+; MEASURED: the development 2017 Odyssey (revision date 2017-10-08) stores \"800ZAA\". Informational only: the model is recognised by the control device's identifiers.",
+    "headset.controlReports": "MEASURED: read from the HID report descriptor the control device declares (report 1: two consumer-control bits; report 2: a human-presence byte and a 12-bit value with logical range 0..1856 and physical range 59499..72215), and seen to follow the headset live. Monado decodes another layout (its report 1: proximity and IPD), which this model does not use.",
+    "headset.controlReports.lensSeparation": "MEASURED: the descriptor declares no unit for the physical range; micrometres is an interpretation, borne out by the dial's end stops (raw 181 and 1768 on the development headset) coming out at 60.7 mm and 71.6 mm. preferDescriptor: the range the device's own descriptor declares is used when it can be read; these values otherwise.",
+    "headset.controlReports.statusReportId": "FROM THE REFERENCE DRIVER: Monado's device status report; this model declares no report 5, so it is never expected.",
+    "headset.activation": "FROM THE REFERENCE DRIVER (Monado, wmr_hmd_activate_odyssey_plus): a 300 ms pause, then feature reports 0x16, 0x15 and 0x14. MEASURED: this model's control device declares no feature reports, so every read is skipped (asking for an undeclared report only runs into a USB timeout of several seconds). Nothing was found to need the activation.",
+    "headset.screenOn": "FROM THE REFERENCE DRIVER (Monado, wmr_hmd_screen_enable_odyssey_plus): feature report 0x12 with 0x01. Whether it does anything on this model is unknown: the panels light whenever the computer sends a video signal; the write was accepted without an error at every logged start of the development headset.",
+    "headset.screenOff": "FROM THE REFERENCE DRIVER: feature report 0x12 with 0x00.",
+    "display.output.edid": "MEASURED: the EDID the development headset presents (manufacturer SEC, product code 0x144a, monitor name SEC144A). Monado's compositor lists \"SEC144A\" among the known headset panels.",
+    "display.nativeMode": "MEASURED: the mode the development headset was driven at (2880 x 1600 at 90 Hz, both eyes on one panel).",
+    "display.scanout": "FROM THE REFERENCE DRIVER (Monado, get_compositor_info_wmr): rolling, top to bottom, for both Samsung models. Never measured here; only the direction is used, the row times come from the display mode.",
+    "calibration": "FROM THE REFERENCE DRIVER (Monado, wmr_read_config): the stored configuration block of the HoloLens Sensors device; works unchanged on this model.",
+    "cameras.frameTransport": "MEASURED: this model's camera images arrive through the standard USB video interface (kernel uvcvideo, 8-bit grey frames of 1280 x 481 at 30 or 90 frames per second), not through Monado's bulk endpoint, which stays silent on it.",
+    "cameras.commandChannel": "FROM THE REFERENCE DRIVER (Monado, wmr_camera.c): the exposure-and-gain command goes to bulk OUT endpoint 0x05 of interface 3; confirmed on this model, where it takes effect on the USB video stream within a few frames.",
+    "cameras.metadataRow": "Exposure (bytes 6-7) and the frame counter (byte 89) FROM THE REFERENCE DRIVER; gain (byte 3), image width (15-16), height (17-18), frame length in lines (19-20) and line length in pixel clocks (21-22) MEASURED on this model (big-endian).",
+    "cameras.pixelClockHz": "MEASURED: the clock the device's USB video descriptor declares; with it the metadata's frame and line lengths give exactly the frame periods (33.33 ms, 11.10 ms) and the commanded exposures.",
+    "cameras.firstPayloadImageBytes": "INFERRED on this model: a 0x6000-byte USB video payload less its 34-byte header; with it the payload arrival times match the sensor's line timing. Used to estimate the middle of each exposure.",
+    "cameras.frameRates": "MEASURED: the frame rates the camera node offers.",
+    "cameras.controllerFrames": "MEASURED on this model: at 90 frames per second one room frame is followed by two controller frames (only the first frame or two after a start break the order); the controller frames of HT0 and HT1 are addressed by camera ids 2 and 3 (the device picks the target by the command's second camera-id field); after power-up they have no exposure (0 lines, gain 16), so they are black.",
+    "controllers.models": "FROM THE REFERENCE DRIVER (Monado, wmr_common.h and wmr_prober.c): the Odyssey controller (045e:065d) and the generic Windows Mixed Reality controller (045e:065b), driven by the same code, Odyssey controllers preferred. MEASURED: the development controllers are 065d (firmware revision 0x006bb2c4) and connect over Bluetooth by themselves when switched on with their Windows button, once paired and trusted.",
+    "controllers.reportLayout": "FROM THE REFERENCE DRIVER (Monado, wmr_controller_og.c); MEASURED: the layout matches on this model's controllers (45-byte status reports, 200 per second).",
+    "controllers.ledModel": "Each controller's own stored calibration supplies its LED positions (32 per ring on the development controllers, irregularly spaced, left and right mirror images); no shared model is used.",
+    "controllers.ledSync": "FROM THE REFERENCE DRIVER (a development branch of Monado): the timesync and keepalive packets. MEASURED: it works on this model's controllers (one pulse per 11.1 ms camera frame period with LED train type 1).",
+    "controllers.buttons": "FROM THE REFERENCE DRIVER (Monado, wmr_controller_og.c): the bits of the status report's first payload byte.",
+    "controllers.battery": "MEASURED: the battery byte runs from 0 to 255 on this model's controllers (212 read while the kernel's own battery report said 83 %). It is a loaded reading: it falls with the LEDs' load.",
+    "controllers.ledPulse": "MEASURED (a guided recording of both controllers held in view, LED intensity 120, both controllers alike): energy per LED against the offset of a 400 us exposure's middle from the plateau's centre, microseconds: dark until 1.625 ms before the centre, a straight rise over 0.75 ms, a lit plateau 1.75 ms wide, a fall over 0.5 ms to a dim tail at 9 % that ends 4.5 ms after the centre (a second guided recording still found poses there). Used by simulations and offline comparisons, never by live tracking.",
+    "tracking.cameraTimeOffsetMs": "CHOSEN: no correction. The visual-inertial tracker estimates the remaining offset online (about +0.5 ms on the development headset).",
+    "tracking.motionSensorNoise": "White noise MEASURED on the development headset lying still (a recording of it at rest: per-sample, per-axis standard deviations of 0.002 to 0.003 rad/s and 0.014 to 0.016 m/s^2 at 1000 samples per second, about 9e-5 rad/s/sqrt(Hz) and 5e-4 m/s^2/sqrt(Hz)), rounded up for margin. The bias random walks are CHOSEN (from the stored calibration's BiasUncertainty read as variances). The stored calibration's own Noise figures are lower than the measurement.",
+    "tracking.controllerTracking": "The keys are those of the settings file's controller_tracking section. frames and led_sync: the synchronised short frames, judged good on this model in guided LED checks and in play. exposure_us 400: FROM THE REFERENCE DRIVER (a development branch of Monado). gain 24: CHOSEN (the gain of every LED-sync recording). time_offset_ms -11: MEASURED offline over seven guided controller recordings (best range -9.5 to -12.5 ms). led_intensity 120: the start of the brightness loop. led_offset_us -3550: MEASURED, inside every lit plateau seen (in one guided recording -3525 left and -3586 right, in another about -3300 left). led_train_type 1: the reference's; types 2 and 3 were tried only on still hands."
+  }
+}

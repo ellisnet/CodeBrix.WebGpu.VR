@@ -1,0 +1,47 @@
+ForestDetails — source provenance
+
+Original code, procedural geometry and documentation:
+Copyright (c) 2026 Jeremy Ellis and contributors
+
+Downloaded images are unchanged Poly Haven CC0 assets.
+License: https://polyhaven.com/license
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+
+mossy_rock
+  Source: https://polyhaven.com/a/mossy_rock
+  Authors: Rob Tuytel (All)
+  License: CC0-1.0
+  Textures/mossy_rock_diff_2k.jpg
+  Textures/mossy_rock_nor_gl_2k.jpg
+  Textures/mossy_rock_arm_2k.jpg
+
+rock_pitted_mossy
+  Source: https://polyhaven.com/a/rock_pitted_mossy
+  Authors: Dimitrios Savva (Photography); Rico Cilliers (Processing)
+  License: CC0-1.0
+  Textures/rock_pitted_mossy_diff_2k.jpg
+  Textures/rock_pitted_mossy_nor_gl_2k.jpg
+  Textures/rock_pitted_mossy_arm_2k.jpg
+
+moss_wood
+  Source: https://polyhaven.com/a/moss_wood
+  Authors: Rob Tuytel (All)
+  License: CC0-1.0
+  Textures/moss_wood_diff_2k.jpg
+  Textures/moss_wood_nor_gl_2k.jpg
+  Textures/moss_wood_arm_2k.jpg
+
+fir_tree_01_bark
+  Source: https://polyhaven.com/a/fir_tree_01
+  Authors: Rob Tuytel (photography); Rico Cilliers (modeling)
+  License: CC0-1.0
+  Note: Unchanged fir bark maps used as a generic rough conifer surface on original log meshes.
+  Textures/cedar_log_bark_diff_2k.jpg
+    Original: textures/fir_tree_01_bark_diff_2k.jpg
+  Textures/cedar_log_bark_nor_gl_2k.jpg
+    Original: textures/fir_tree_01_bark_nor_gl_2k.jpg
+  Textures/cedar_log_bark_arm_2k.jpg
+    Original: textures/fir_tree_01_bark_arm_2k.jpg
+
+Exact file URLs, original MD5 checksums and byte lengths are retained in
+Validation/material-sources.json. SHA256 delivery hashes are in Validation/sha256.json.

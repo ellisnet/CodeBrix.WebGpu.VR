@@ -1,0 +1,68 @@
+OREGON FOREST — origin and references
+Copyright (c) 2026 Jeremy Ellis and contributors
+
+ORIGINAL WORK
+Procedural tree geometry, animation rigs and clips, glTF exporter, preview
+scripts and validation code were created for the author's Oregon forest scenes.
+Foliage images were made for the collection, not copied from the reference
+websites. They are artistic approximations.
+
+CC0 BARK TEXTURES — copied unchanged from the verified local Poly Haven set
+
+Textures/conifer_bark_cc0.jpg
+  Original: fir_tree_01/textures/fir_tree_01_bark_diff_2k.jpg
+  Asset: Fir Tree 01 — https://polyhaven.com/a/fir_tree_01
+  Authors: Rob Tuytel (photography), Rico Cilliers (modeling).
+
+Textures/pine_bark_cc0.jpg
+  Original: pine_tree_01/textures/pine_tree_01_bark_diff_2k.jpg
+  Asset: Pine Tree 01 — https://polyhaven.com/a/pine_tree_01
+  Authors: Rob Tuytel (photography), Rico Cilliers (modeling).
+
+Poly Haven licensing: https://polyhaven.com/license
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+Original asset metadata and download checksums are retained in the sibling
+../PolyHaven/_metadata directory. Only the bark images are reused; this
+collection's meshes and animation are independently generated.
+
+SPECIES AND HABITAT REFERENCES — USDA Forest Service, consulted 2026-10-13
+
+Forests of Western Oregon: An Overview
+https://research.fs.usda.gov/download/treesearch/3243.pdf
+Supports using Douglas-fir, hemlock and redcedar for western Oregon scenes.
+
+Douglas-Fir — Silvics of North America
+https://research.fs.usda.gov/silvics/douglas-fir
+
+Western Redcedar — Silvics of North America
+https://research.fs.usda.gov/silvics/western-redcedar
+
+Western Hemlock — Fire Effects Information System
+https://research.fs.usda.gov/feis/species-reviews/tsuhet
+
+Red Alder — Fire Effects Information System
+https://research.fs.usda.gov/feis/species-reviews/alnrub
+Red alder occurs with native conifers and along Oregon rivers with bigleaf maple.
+
+Bigleaf Maple — Silvics of North America
+https://research.fs.usda.gov/silvics/bigleaf-maple
+Western Oregon native with a broad crown; suitable for mixed forest openings.
+
+Sitka Spruce — Silvics of North America
+https://research.fs.usda.gov/silvics/sitka-spruce
+Associated especially with the narrow coastal belt in Oregon.
+
+Paper Birch — Silvics of North America
+https://research.fs.usda.gov/silvics/paper-birch
+Its Oregon native range includes the northeastern mountains. It is included
+as a supplemental option, not represented as common in western rainforests.
+
+Forests of eastern Oregon: an overview
+https://research.fs.usda.gov/treesearch/5343
+Ponderosa pine is a principal eastern Oregon forest tree.
+
+Ponderosa Pine — Silvics of North America
+https://research.fs.usda.gov/silvics/ponderosa-pine
+
+References informed species choice and general growth forms. No reference
+photographs, article text, or third-party model geometry are redistributed.

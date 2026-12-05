@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="60" viewBox="0 0 100 60">
+  <!-- A separate document of the external-documents proof (this repository's own test document): a badge, a ring that
+       reaches past its view box, and an embedded 4 x 4 checkerboard picture. -->
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#e76f51"/>
+    </linearGradient>
+  </defs>
+  <rect x="5" y="10" width="90" height="40" rx="10" fill="url(#gold)"/>
+  <circle cx="25" cy="30" r="12" fill="#2a9d8f"/>
+  <circle cx="50" cy="30" r="40" fill="none" stroke="#ef233c" stroke-width="4"/>
+  <image x="55" y="18" width="24" height="24" image-rendering="optimizeSpeed" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAGUlEQVR42mP4DwQaUSf+w2gGZA4IMBBUAQCeIjIpgnaTQQAAAABJRU5ErkJggg=="/>
+</svg>

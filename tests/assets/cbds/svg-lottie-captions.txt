@@ -1,0 +1,28 @@
+CBDS 1.2, 79392 bytes
+  STRG x 466 (1 bytes each)
+  U32S x 1 (4 bytes each)
+  BLOB x 74688 (1 bytes each)
+  SESN x 1 (64 bytes each)
+  LAYR x 2 (108 bytes each)
+  ELEM x 5 (88 bytes each)
+  TRCK x 2 (16 bytes each)
+  KEYF x 4 (60 bytes each)
+  BIND x 2 (56 bytes each)
+  RSRC x 5 (32 bytes each)
+  FONT x 3 (28 bytes each)
+  SVGD x 1 (24 bytes each)
+  KSVG x 2 (108 bytes each)
+  SPRT x 2 (56 bytes each)
+  LIMG x 3 (12 bytes each)
+  LOTD x 2 (12 bytes each)
+  KLOT x 2 (92 bytes each)
+  KCAP x 1 (40 bytes each)
+  CCUE x 2 (84 bytes each)
+  CSTY x 1 (116 bytes each)
+layer 'documents': 4 elements
+  element 1: Svg
+  element 2: Svg
+  element 3: Lottie
+  element 4: Lottie
+layer 'captions': 1 elements
+  element 5: Captions

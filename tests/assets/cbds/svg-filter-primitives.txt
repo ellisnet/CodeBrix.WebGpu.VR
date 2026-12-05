@@ -1,0 +1,12 @@
+CBDS 1.2, 7264 bytes
+  STRG x 33 (1 bytes each)
+  BLOB x 4851 (1 bytes each)
+  SESN x 1 (64 bytes each)
+  LAYR x 1 (108 bytes each)
+  ELEM x 1 (88 bytes each)
+  RSRC x 1 (32 bytes each)
+  FONT x 2 (28 bytes each)
+  SVGD x 1 (24 bytes each)
+  KSVG x 1 (108 bytes each)
+layer 'svg': 1 elements
+  element 1: Svg

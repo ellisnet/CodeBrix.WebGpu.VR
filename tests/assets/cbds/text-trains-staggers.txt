@@ -1,0 +1,36 @@
+CBDS 1.2, 8400 bytes
+  STRG x 129 (1 bytes each)
+  U32S x 9 (4 bytes each)
+  F32S x 16 (4 bytes each)
+  SESN x 1 (64 bytes each)
+  LAYR x 2 (108 bytes each)
+  ELEM x 14 (88 bytes each)
+  KCIR x 5 (32 bytes each)
+  KREC x 6 (40 bytes each)
+  KPTH x 1 (56 bytes each)
+  KTBK x 2 (72 bytes each)
+  TRUN x 4 (36 bytes each)
+  TLOP x 2 (52 bytes each)
+  PATH x 2 (20 bytes each)
+  STRK x 2 (36 bytes each)
+  TRCK x 19 (16 bytes each)
+  KEYF x 38 (60 bytes each)
+  BIND x 19 (56 bytes each)
+  PTRN x 1 (60 bytes each)
+  FONT x 2 (28 bytes each)
+layer 'text': 2 elements
+  element 1: TextBlock
+  element 2: TextBlock
+layer 'shapes': 12 elements
+  element 3: Rectangle
+  element 4: Rectangle
+  element 5: Rectangle
+  element 6: Rectangle
+  element 7: Rectangle
+  element 8: Rectangle
+  element 9: Path
+  element 10: Circle
+  element 11: Circle
+  element 12: Circle
+  element 13: Circle
+  element 14: Circle

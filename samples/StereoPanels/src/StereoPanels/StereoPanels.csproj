@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    StereoPanels: a small program that shows, side by side in the world, a MONO panel and STEREO
+    panels of each of the library's three forms (two pictures, a pair of drawings, one drawing with
+    depth from its layers' parallax), so that a person wearing the headset can judge the depth and
+    its comfort. The separation can be changed with a controller's thumbstick. A second sample of
+    the library (no game code). Not a published package.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>StereoPanels</AssemblyName>
+    <RootNamespace>StereoPanels</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+  <!--
+    The VR library BY PROJECT REFERENCE: its packages are not published yet. Once they are, these
+    three lines become PackageReferences to CodeBrix.WebGpu.VR.Core.ApacheLicenseForever,
+    CodeBrix.WebGpu.VR.LinuxX64.ApacheLicenseForever and
+    CodeBrix.WebGpu.VR.SamsungOdyssey.ApacheLicenseForever.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\..\src\CodeBrix.WebGpu.VR.Core\CodeBrix.WebGpu.VR.Core.csproj" />
+    <ProjectReference Include="..\..\..\..\src\CodeBrix.WebGpu.VR.LinuxX64\CodeBrix.WebGpu.VR.LinuxX64.csproj" />
+    <ProjectReference Include="..\..\..\..\src\CodeBrix.WebGpu.VR.SamsungOdyssey\CodeBrix.WebGpu.VR.SamsungOdyssey.csproj" />
+  </ItemGroup>
+
+</Project>

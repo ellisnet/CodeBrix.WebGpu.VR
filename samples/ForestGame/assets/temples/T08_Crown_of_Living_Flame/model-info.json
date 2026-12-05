@@ -1,0 +1,40 @@
+{
+  "number": 8,
+  "name": "Crown of Living Flame",
+  "family": "flame",
+  "radius": 16,
+  "height": 25,
+  "palette": 0,
+  "solar": false,
+  "theme": "Eight twisting architectural flames encircle a tall crystal zome. The indoor altar and entry braziers contain animated modeled flames.",
+  "signature": "Twisted flame spires; pointed zome; ember crown",
+  "id": "T08_Crown_of_Living_Flame",
+  "gltf": "T08_Crown_of_Living_Flame/T08_Crown_of_Living_Flame.gltf",
+  "triangles": 311911,
+  "bounds_min_m": [
+    -16.9756,
+    0.0,
+    -16.9844
+  ],
+  "bounds_max_m": [
+    16.9756,
+    24.9487,
+    21.0044
+  ],
+  "interior_camera_m": [
+    0,
+    2.7,
+    9.92
+  ],
+  "interior_target_m": [
+    0,
+    3.2,
+    -2.88
+  ],
+  "animations": [
+    "SacredFlame"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "front_axis": "+Z"
+}

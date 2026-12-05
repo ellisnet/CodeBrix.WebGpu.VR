@@ -1,0 +1,9 @@
+Cube Pets 1.1-custom
+
+This is Kenney's Cube Pets pack (www.kenney.nl, CC0) with one addition made for the Hakunaverse project:
+
+  animal-raccoon  - derived from Kenney's animal-fox: grey fur, charcoal bandit mask, dark paws,
+                    smaller ears, ringed tail with a dark tip. Uses the same shared colormap.png and
+                    keeps the fox rig, so all 8 animations play unchanged. Provided in GLB and OBJ form.
+
+The addition is released under the same CC0 license as the rest of the pack.

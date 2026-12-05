@@ -1,0 +1,906 @@
+{
+  "reference": "Spatialisation and mixing reference renderings of the Rust forest game's audio engine (hmd-audio), for the C# port's tests",
+  "generator": "sound-dump --spatial-reference, in the original Rust game's workspace",
+  "sample_rate": 48000,
+  "output_config": "OutputConfig::default() (rear cue 8 dB high cut, 2 dB level; latency and target ignored offline), forest birds off",
+  "conventions": "World: metres, +X right, +Y up, -Z forward. A listener is given as position, yaw and pitch: orientation = Quat::from_euler(EulerRot::YXZ, yaw, pitch, 0). *_bits fields hold the exact f32 bit patterns. Commands are given before the chunk named (chunk k starts at frame k x chunk); the engine applies them at the start of its next render call. One-shots are numbered in play order: the engine's n-th play has seed n x 0x2545F4914F6CDD1D (wrapping). Dry files start at the source's first sample (one-shots: their score rendered by the same code, trailing silence removed; the emitter: the TestNoise generator from the frame it was created).",
+  "scenes": [
+    {
+      "name": "front",
+      "what": "a pink-noise burst 2 m straight ahead of a listener at the origin facing -Z",
+      "frames": 48000,
+      "chunk": 480,
+      "engine_file": "front.engine.wav",
+      "dry_files": [
+        "front.dry-0.wav"
+      ],
+      "commands": [
+        {
+          "chunk": 0,
+          "command": "listener",
+          "listener": {
+            "position": [0, 0, 0],
+            "position_bits": [0, 0, 0],
+            "yaw": 0,
+            "yaw_bits": 0,
+            "pitch": 0,
+            "pitch_bits": 0
+          }
+        },
+        {
+          "chunk": 0,
+          "command": "one-shot",
+          "source": 0,
+          "signal": "test noise burst, 0.9 s",
+          "busy_frames": 43200,
+          "position": [0, 0, -2],
+          "position_bits": [0, 0, 3221225472]
+        }
+      ]
+    },
+    {
+      "name": "left",
+      "what": "the burst 2 m to the left",
+      "frames": 48000,
+      "chunk": 480,
+      "engine_file": "left.engine.wav",
+      "dry_files": [
+        "left.dry-0.wav"
+      ],
+      "commands": [
+        {
+          "chunk": 0,
+          "command": "listener",
+          "listener": {
+            "position": [0, 0, 0],
+            "position_bits": [0, 0, 0],
+            "yaw": 0,
+            "yaw_bits": 0,
+            "pitch": 0,
+            "pitch_bits": 0
+          }
+        },
+        {
+          "chunk": 0,
+          "command": "one-shot",
+          "source": 0,
+          "signal": "test noise burst, 0.9 s",
+          "busy_frames": 43200,
+          "position": [-2, 0, 0],
+          "position_bits": [3221225472, 0, 0]
+        }
+      ]
+    },
+    {
+      "name": "right",
+      "what": "the burst 2 m to the right",
+      "frames": 48000,
+      "chunk": 480,
+      "engine_file": "right.engine.wav",
+      "dry_files": [
+        "right.dry-0.wav"
+      ],
+      "commands": [
+        {
+          "chunk": 0,
+          "command": "listener",
+          "listener": {
+            "position": [0, 0, 0],
+            "position_bits": [0, 0, 0],
+            "yaw": 0,
+            "yaw_bits": 0,
+            "pitch": 0,
+            "pitch_bits": 0
+          }
+        },
+        {
+          "chunk": 0,
+          "command": "one-shot",
+          "source": 0,
+          "signal": "test noise burst, 0.9 s",
+          "busy_frames": 43200,
+          "position": [2, 0, 0],
+          "position_bits": [1073741824, 0, 0]
+        }
+      ]
+    },
+    {
+      "name": "behind",
+      "what": "the burst 2 m behind",
+      "frames": 48000,
+      "chunk": 480,
+      "engine_file": "behind.engine.wav",
+      "dry_files": [
+        "behind.dry-0.wav"
+      ],
+      "commands": [
+        {
+          "chunk": 0,
+          "command": "listener",
+          "listener": {
+            "position": [0, 0, 0],
+            "position_bits": [0, 0, 0],
+            "yaw": 0,
+            "yaw_bits": 0,
+            "pitch": 0,
+            "pitch_bits": 0
+          }
+        },
+        {
+          "chunk": 0,
+          "command": "one-shot",
+          "source": 0,
+          "signal": "test noise burst, 0.9 s",
+          "busy_frames": 43200,
+          "position": [0, 0, 2],
+          "position_bits": [0, 0, 1073741824]
+        }
+      ]
+    },
+    {
+      "name": "above",
+      "what": "the burst ahead and above (45 degrees up)",
+      "frames": 48000,
+      "chunk": 480,
+      "engine_file": "above.engine.wav",
+      "dry_files": [
+        "above.dry-0.wav"
+      ],
+      "commands": [
+        {
+          "chunk": 0,
+          "command": "listener",
+          "listener": {
+            "position": [0, 0, 0],
+            "position_bits": [0, 0, 0],
+            "yaw": 0,
+            "yaw_bits": 0,
+            "pitch": 0,
+            "pitch_bits": 0
+          }
+        },
+        {
+          "chunk": 0,
+          "command": "one-shot",
+          "source": 0,
+          "signal": "test noise burst, 0.9 s",
+          "busy_frames": 43200,
+          "position": [0, 1.5, -1.5],
+          "position_bits": [0, 1069547520, 3217031168]
+        }
+      ]
+    },
+    {
+      "name": "near",
+      "what": "the burst 0.25 m away, ahead-right (closer than the 0.5 m limit of the distance law; loud enough for the limiter)",
+      "frames": 48000,
+      "chunk": 480,
+      "engine_file": "near.engine.wav",
+      "dry_files": [
+        "near.dry-0.wav"
+      ],
+      "commands": [
+        {
+          "chunk": 0,
+          "command": "listener",
+          "listener": {
+            "position": [0, 0, 0],
+            "position_bits": [0, 0, 0],
+            "yaw": 0,
+            "yaw_bits": 0,
+            "pitch": 0,
+            "pitch_bits": 0
+          }
+        },
+        {
+          "chunk": 0,
+          "command": "one-shot",
+          "source": 0,
+          "signal": "test noise burst, 0.9 s",
+          "busy_frames": 43200,
+          "position": [0.15, 0, -0.2],
+          "position_bits": [1041865114, 0, 3192704205]
+        }
+      ]
+    },
+    {
+      "name": "far",
+      "what": "the burst 40 m ahead (distance law past the 12 m knee, air absorption)",
+      "frames": 48000,
+      "chunk": 480,
+      "engine_file": "far.engine.wav",
+      "dry_files": [
+        "far.dry-0.wav"
+      ],
+      "commands": [
+        {
+          "chunk": 0,
+          "command": "listener",
+          "listener": {
+            "position": [0, 0, 0],
+            "position_bits": [0, 0, 0],
+            "yaw": 0,
+            "yaw_bits": 0,
+            "pitch": 0,
+            "pitch_bits": 0
+          }
+        },
+        {
+          "chunk": 0,
+          "command": "one-shot",
+          "source": 0,
+          "signal": "test noise burst, 0.9 s",
+          "busy_frames": 43200,
+          "position": [0, 0, -40],
+          "position_bits": [0, 0, 3256877056]
+        }
+      ]
+    },
+    {
+      "name": "head-turned",
+      "what": "a listener at (1, 1.6, 2) turned 0.7 rad left and looking 0.25 rad down; the burst at (-1, 0.5, -3)",
+      "frames": 48000,
+      "chunk": 480,
+      "engine_file": "head-turned.engine.wav",
+      "dry_files": [
+        "head-turned.dry-0.wav"
+      ],
+      "commands": [
+        {
+          "chunk": 0,
+          "command": "listener",
+          "listener": {
+            "position": [1, 1.6, 2],
+            "position_bits": [1065353216, 1070386381, 1073741824],
+            "yaw": 0.7,
+            "yaw_bits": 1060320051,
+            "pitch": -0.25,
+            "pitch_bits": 3196059648
+          }
+        },
+        {
+          "chunk": 0,
+          "command": "one-shot",
+          "source": 0,
+          "signal": "test noise burst, 0.9 s",
+          "busy_frames": 43200,
+          "position": [-1, 0.5, -3],
+          "position_bits": [3212836864, 1056964608, 3225419776]
+        }
+      ]
+    },
+    {
+      "name": "moving",
+      "what": "a test-noise emitter (Voice::TestNoise, seed 17) circling the listener at 3 m once in 0.8 s, moved every chunk, then removed",
+      "frames": 48000,
+      "chunk": 480,
+      "engine_file": "moving.engine.wav",
+      "dry_files": [
+        "moving.dry-0.wav"
+      ],
+      "commands": [
+        {
+          "chunk": 0,
+          "command": "listener",
+          "listener": {
+            "position": [0, 0, 0],
+            "position_bits": [0, 0, 0],
+            "yaw": 0,
+            "yaw_bits": 0,
+            "pitch": 0,
+            "pitch_bits": 0
+          }
+        },
+        {
+          "chunk": 0,
+          "command": "emitter",
+          "source": 0,
+          "signal": "Voice::TestNoise, variation seed 17",
+          "position": [0, 0, -3],
+          "position_bits": [0, 0, 3225419776]
+        },
+        {
+          "chunk": 1,
+          "command": "move",
+          "position": [-0.235377, 0.3, -2.990752],
+          "position_bits": [3195078335, 1050253722, 3225380987]
+        },
+        {
+          "chunk": 2,
+          "command": "move",
+          "position": [-0.469303, 0.3, -2.963065],
+          "position_bits": [3203418250, 1050253722, 3225264860]
+        },
+        {
+          "chunk": 3,
+          "command": "move",
+          "position": [-0.700336, 0.3, -2.91711],
+          "position_bits": [3207809339, 1050253722, 3225072109]
+        },
+        {
+          "chunk": 4,
+          "command": "move",
+          "position": [-0.927051, 0.3, -2.85317],
+          "position_bits": [3211612983, 1050253722, 3224803925]
+        },
+        {
+          "chunk": 5,
+          "command": "move",
+          "position": [-1.14805, 0.3, -2.771638],
+          "position_bits": [3214078800, 1050253722, 3224461958]
+        },
+        {
+          "chunk": 6,
+          "command": "move",
+          "position": [-1.361972, 0.3, -2.67302],
+          "position_bits": [3215873302, 1050253722, 3224048321]
+        },
+        {
+          "chunk": 7,
+          "command": "move",
+          "position": [-1.567496, 0.3, -2.55792],
+          "position_bits": [3217597362, 1050253722, 3223565560]
+        },
+        {
+          "chunk": 8,
+          "command": "move",
+          "position": [-1.763356, 0.3, -2.427051],
+          "position_bits": [3219240356, 1050253722, 3223016654]
+        },
+        {
+          "chunk": 9,
+          "command": "move",
+          "position": [-1.948344, 0.3, -2.281218],
+          "position_bits": [3220792151, 1050253722, 3222404985]
+        },
+        {
+          "chunk": 10,
+          "command": "move",
+          "position": [-2.12132, 0.3, -2.12132],
+          "position_bits": [3221734326, 1050253722, 3221734326]
+        },
+        {
+          "chunk": 11,
+          "command": "move",
+          "position": [-2.281218, 0.3, -1.948344],
+          "position_bits": [3222404986, 1050253722, 3220792151]
+        },
+        {
+          "chunk": 12,
+          "command": "move",
+          "position": [-2.427051, 0.3, -1.763355],
+          "position_bits": [3223016654, 1050253722, 3219240354]
+        },
+        {
+          "chunk": 13,
+          "command": "move",
+          "position": [-2.55792, 0.3, -1.567496],
+          "position_bits": [3223565560, 1050253722, 3217597364]
+        },
+        {
+          "chunk": 14,
+          "command": "move",
+          "position": [-2.67302, 0.3, -1.361972],
+          "position_bits": [3224048321, 1050253722, 3215873302]
+        },
+        {
+          "chunk": 15,
+          "command": "move",
+          "position": [-2.771638, 0.3, -1.14805],
+          "position_bits": [3224461958, 1050253722, 3214078800]
+        },
+        {
+          "chunk": 16,
+          "command": "move",
+          "position": [-2.85317, 0.3, -0.927051],
+          "position_bits": [3224803925, 1050253722, 3211612982]
+        },
+        {
+          "chunk": 17,
+          "command": "move",
+          "position": [-2.91711, 0.3, -0.700336],
+          "position_bits": [3225072109, 1050253722, 3207809335]
+        },
+        {
+          "chunk": 18,
+          "command": "move",
+          "position": [-2.963065, 0.3, -0.469303],
+          "position_bits": [3225264860, 1050253722, 3203418252]
+        },
+        {
+          "chunk": 19,
+          "command": "move",
+          "position": [-2.990752, 0.3, -0.235377],
+          "position_bits": [3225380987, 1050253722, 3195078332]
+        },
+        {
+          "chunk": 20,
+          "command": "move",
+          "position": [-3, 0.3, 0],
+          "position_bits": [3225419776, 1050253722, 873254370]
+        },
+        {
+          "chunk": 21,
+          "command": "move",
+          "position": [-2.990752, 0.3, 0.235377],
+          "position_bits": [3225380987, 1050253722, 1047594678]
+        },
+        {
+          "chunk": 22,
+          "command": "move",
+          "position": [-2.963065, 0.3, 0.469304],
+          "position_bits": [3225264859, 1050253722, 1055934611]
+        },
+        {
+          "chunk": 23,
+          "command": "move",
+          "position": [-2.91711, 0.3, 0.700336],
+          "position_bits": [3225072109, 1050253722, 1060325691]
+        },
+        {
+          "chunk": 24,
+          "command": "move",
+          "position": [-2.853169, 0.3, 0.927051],
+          "position_bits": [3224803924, 1050253722, 1064129342]
+        },
+        {
+          "chunk": 25,
+          "command": "move",
+          "position": [-2.771638, 0.3, 1.148051],
+          "position_bits": [3224461958, 1050253722, 1066595154]
+        },
+        {
+          "chunk": 26,
+          "command": "move",
+          "position": [-2.67302, 0.3, 1.361971],
+          "position_bits": [3224048322, 1050253722, 1068389650]
+        },
+        {
+          "chunk": 27,
+          "command": "move",
+          "position": [-2.55792, 0.3, 1.567496],
+          "position_bits": [3223565559, 1050253722, 1070113718]
+        },
+        {
+          "chunk": 28,
+          "command": "move",
+          "position": [-2.427051, 0.3, 1.763355],
+          "position_bits": [3223016654, 1050253722, 1071756706]
+        },
+        {
+          "chunk": 29,
+          "command": "move",
+          "position": [-2.281218, 0.3, 1.948345],
+          "position_bits": [3222404984, 1050253722, 1073308508]
+        },
+        {
+          "chunk": 30,
+          "command": "move",
+          "position": [-2.12132, 0.3, 2.12132],
+          "position_bits": [3221734326, 1050253722, 1074250678]
+        },
+        {
+          "chunk": 31,
+          "command": "move",
+          "position": [-1.948344, 0.3, 2.281218],
+          "position_bits": [3220792151, 1050253722, 1074921338]
+        },
+        {
+          "chunk": 32,
+          "command": "move",
+          "position": [-1.763355, 0.3, 2.427051],
+          "position_bits": [3219240354, 1050253722, 1075533006]
+        },
+        {
+          "chunk": 33,
+          "command": "move",
+          "position": [-1.567495, 0.3, 2.557921],
+          "position_bits": [3217597361, 1050253722, 1076081913]
+        },
+        {
+          "chunk": 34,
+          "command": "move",
+          "position": [-1.361971, 0.3, 2.67302],
+          "position_bits": [3215873298, 1050253722, 1076564674]
+        },
+        {
+          "chunk": 35,
+          "command": "move",
+          "position": [-1.14805, 0.3, 2.771639],
+          "position_bits": [3214078796, 1050253722, 1076978312]
+        },
+        {
+          "chunk": 36,
+          "command": "move",
+          "position": [-0.927051, 0.3, 2.853169],
+          "position_bits": [3211612984, 1050253722, 1077320276]
+        },
+        {
+          "chunk": 37,
+          "command": "move",
+          "position": [-0.700335, 0.3, 2.91711],
+          "position_bits": [3207809326, 1050253722, 1077588462]
+        },
+        {
+          "chunk": 38,
+          "command": "move",
+          "position": [-0.469303, 0.3, 2.963065],
+          "position_bits": [3203418247, 1050253722, 1077781212]
+        },
+        {
+          "chunk": 39,
+          "command": "move",
+          "position": [-0.235377, 0.3, 2.990752],
+          "position_bits": [3195078323, 1050253722, 1077897340]
+        },
+        {
+          "chunk": 40,
+          "command": "move",
+          "position": [0, 0.3, 3],
+          "position_bits": [881642978, 1050253722, 1077936128]
+        },
+        {
+          "chunk": 41,
+          "command": "move",
+          "position": [0.235378, 0.3, 2.990752],
+          "position_bits": [1047594711, 1050253722, 1077897339]
+        },
+        {
+          "chunk": 42,
+          "command": "move",
+          "position": [0.469303, 0.3, 2.963065],
+          "position_bits": [1055934592, 1050253722, 1077781212]
+        },
+        {
+          "chunk": 43,
+          "command": "move",
+          "position": [0.700337, 0.3, 2.917109],
+          "position_bits": [1060325699, 1050253722, 1077588460]
+        },
+        {
+          "chunk": 44,
+          "command": "move",
+          "position": [0.927052, 0.3, 2.853169],
+          "position_bits": [1064129346, 1050253722, 1077320275]
+        },
+        {
+          "chunk": 45,
+          "command": "move",
+          "position": [1.14805, 0.3, 2.771638],
+          "position_bits": [1066595152, 1050253722, 1076978310]
+        },
+        {
+          "chunk": 46,
+          "command": "move",
+          "position": [1.361972, 0.3, 2.67302],
+          "position_bits": [1068389654, 1050253722, 1076564673]
+        },
+        {
+          "chunk": 47,
+          "command": "move",
+          "position": [1.567495, 0.3, 2.557921],
+          "position_bits": [1070113712, 1050253722, 1076081914]
+        },
+        {
+          "chunk": 48,
+          "command": "move",
+          "position": [1.763357, 0.3, 2.42705],
+          "position_bits": [1071756716, 1050253722, 1075533003]
+        },
+        {
+          "chunk": 49,
+          "command": "move",
+          "position": [1.948344, 0.3, 2.281218],
+          "position_bits": [1073308506, 1050253722, 1074921336]
+        },
+        {
+          "chunk": 50,
+          "command": "move",
+          "position": [2.121321, 0.3, 2.12132],
+          "position_bits": [1074250680, 1050253722, 1074250677]
+        },
+        {
+          "chunk": 51,
+          "command": "move",
+          "position": [2.281218, 0.3, 1.948344],
+          "position_bits": [1074921339, 1050253722, 1073308500]
+        },
+        {
+          "chunk": 52,
+          "command": "move",
+          "position": [2.427051, 0.3, 1.763356],
+          "position_bits": [1075533004, 1050253722, 1071756712]
+        },
+        {
+          "chunk": 53,
+          "command": "move",
+          "position": [2.557921, 0.3, 1.567495],
+          "position_bits": [1076081914, 1050253722, 1070113708]
+        },
+        {
+          "chunk": 54,
+          "command": "move",
+          "position": [2.67302, 0.3, 1.361971],
+          "position_bits": [1076564674, 1050253722, 1068389646]
+        },
+        {
+          "chunk": 55,
+          "command": "move",
+          "position": [2.771639, 0.3, 1.148049],
+          "position_bits": [1076978313, 1050253722, 1066595144]
+        },
+        {
+          "chunk": 56,
+          "command": "move",
+          "position": [2.853169, 0.3, 0.927051],
+          "position_bits": [1077320276, 1050253722, 1064129340]
+        },
+        {
+          "chunk": 57,
+          "command": "move",
+          "position": [2.91711, 0.3, 0.700336],
+          "position_bits": [1077588461, 1050253722, 1060325694]
+        },
+        {
+          "chunk": 58,
+          "command": "move",
+          "position": [2.963065, 0.3, 0.469302],
+          "position_bits": [1077781212, 1050253722, 1055934558]
+        },
+        {
+          "chunk": 59,
+          "command": "move",
+          "position": [2.990752, 0.3, 0.235377],
+          "position_bits": [1077897339, 1050253722, 1047594690]
+        },
+        {
+          "chunk": 60,
+          "command": "move",
+          "position": [3, 0.3, 0],
+          "position_bits": [1077936128, 1050253722, 3004802722]
+        },
+        {
+          "chunk": 61,
+          "command": "move",
+          "position": [2.990752, 0.3, -0.235377],
+          "position_bits": [1077897339, 1050253722, 3195078342]
+        },
+        {
+          "chunk": 62,
+          "command": "move",
+          "position": [2.963065, 0.3, -0.469304],
+          "position_bits": [1077781211, 1050253722, 3203418256]
+        },
+        {
+          "chunk": 63,
+          "command": "move",
+          "position": [2.91711, 0.3, -0.700336],
+          "position_bits": [1077588461, 1050253722, 3207809343]
+        },
+        {
+          "chunk": 64,
+          "command": "move",
+          "position": [2.853169, 0.3, -0.927051],
+          "position_bits": [1077320276, 1050253722, 3211612989]
+        },
+        {
+          "chunk": 65,
+          "command": "move",
+          "position": [2.771638, 0.3, -1.148051],
+          "position_bits": [1076978310, 1050253722, 3214078804]
+        },
+        {
+          "chunk": 66,
+          "command": "move",
+          "position": [2.673019, 0.3, -1.361972],
+          "position_bits": [1076564671, 1050253722, 3215873305]
+        },
+        {
+          "chunk": 67,
+          "command": "move",
+          "position": [2.557921, 0.3, -1.567495],
+          "position_bits": [1076081914, 1050253722, 3217597358]
+        },
+        {
+          "chunk": 68,
+          "command": "move",
+          "position": [2.427051, 0.3, -1.763356],
+          "position_bits": [1075533004, 1050253722, 3219240362]
+        },
+        {
+          "chunk": 69,
+          "command": "move",
+          "position": [2.281217, 0.3, -1.948345],
+          "position_bits": [1074921335, 1050253722, 3220792157]
+        },
+        {
+          "chunk": 70,
+          "command": "move",
+          "position": [2.12132, 0.3, -2.121321],
+          "position_bits": [1074250675, 1050253722, 3221734329]
+        },
+        {
+          "chunk": 71,
+          "command": "move",
+          "position": [1.948344, 0.3, -2.281218],
+          "position_bits": [1073308506, 1050253722, 3222404984]
+        },
+        {
+          "chunk": 72,
+          "command": "move",
+          "position": [1.763356, 0.3, -2.427051],
+          "position_bits": [1071756710, 1050253722, 3223016653]
+        },
+        {
+          "chunk": 73,
+          "command": "move",
+          "position": [1.567495, 0.3, -2.557921],
+          "position_bits": [1070113706, 1050253722, 3223565563]
+        },
+        {
+          "chunk": 74,
+          "command": "move",
+          "position": [1.36197, 0.3, -2.67302],
+          "position_bits": [1068389643, 1050253722, 3224048323]
+        },
+        {
+          "chunk": 75,
+          "command": "move",
+          "position": [1.14805, 0.3, -2.771639],
+          "position_bits": [1066595152, 1050253722, 3224461959]
+        },
+        {
+          "chunk": 76,
+          "command": "move",
+          "position": [0.927051, 0.3, -2.85317],
+          "position_bits": [1064129332, 1050253722, 3224803925]
+        },
+        {
+          "chunk": 77,
+          "command": "move",
+          "position": [0.700336, 0.3, -2.91711],
+          "position_bits": [1060325686, 1050253722, 3225072109]
+        },
+        {
+          "chunk": 78,
+          "command": "move",
+          "position": [0.469303, 0.3, -2.963065],
+          "position_bits": [1055934590, 1050253722, 3225264860]
+        },
+        {
+          "chunk": 79,
+          "command": "move",
+          "position": [0.235377, 0.3, -2.990752],
+          "position_bits": [1047594657, 1050253722, 3225380988]
+        },
+        {
+          "chunk": 80,
+          "command": "remove"
+        }
+      ]
+    },
+    {
+      "name": "two-sources",
+      "what": "the burst ahead-left at (-1.5, 0, -1.5) and, from chunk 20, a 440 Hz test tone behind-right at (2, 0.5, 1)",
+      "frames": 48000,
+      "chunk": 480,
+      "engine_file": "two-sources.engine.wav",
+      "dry_files": [
+        "two-sources.dry-0.wav",
+        "two-sources.dry-1.wav"
+      ],
+      "commands": [
+        {
+          "chunk": 0,
+          "command": "listener",
+          "listener": {
+            "position": [0, 0, 0],
+            "position_bits": [0, 0, 0],
+            "yaw": 0,
+            "yaw_bits": 0,
+            "pitch": 0,
+            "pitch_bits": 0
+          }
+        },
+        {
+          "chunk": 0,
+          "command": "one-shot",
+          "source": 0,
+          "signal": "test noise burst, 0.9 s",
+          "busy_frames": 43200,
+          "position": [-1.5, 0, -1.5],
+          "position_bits": [3217031168, 0, 3217031168]
+        },
+        {
+          "chunk": 20,
+          "command": "one-shot",
+          "source": 1,
+          "signal": "test tone, 440 Hz, 0.6 s",
+          "busy_frames": 28800,
+          "position": [2, 0.5, 1],
+          "position_bits": [1073741824, 1056964608, 1065353216]
+        }
+      ]
+    },
+    {
+      "name": "head-locked",
+      "what": "the burst head-locked, panned -0.5 (equal-power), with the master volume raised to 1.5 (30 ms smoothing)",
+      "frames": 48000,
+      "chunk": 480,
+      "engine_file": "head-locked.engine.wav",
+      "dry_files": [
+        "head-locked.dry-0.wav"
+      ],
+      "commands": [
+        {
+          "chunk": 0,
+          "command": "master",
+          "gain": 1.5
+        },
+        {
+          "chunk": 0,
+          "command": "one-shot",
+          "source": 0,
+          "signal": "test noise burst, 0.9 s",
+          "busy_frames": 43200,
+          "head_locked_pan": -0.5,
+          "pan_bits": 3204448256
+        }
+      ]
+    },
+    {
+      "name": "forest-reverb",
+      "what": "the burst (0.4 s) at (2, 0, -3) with the forest ambience switched on at the start (birds off): the file is the engine's output minus its output for the same scene without the burst, i.e. the burst's direct sound and reverberation (the send and the reverberation glide in from silent over about a second); linear, so the port renders the burst alone with the forest's reverberation settings",
+      "frames": 72000,
+      "chunk": 480,
+      "engine_file": "forest-reverb.engine.wav",
+      "dry_files": [
+        "forest-reverb.dry-0.wav"
+      ],
+      "commands": [
+        {
+          "chunk": 0,
+          "command": "listener",
+          "listener": {
+            "position": [0, 0, 0],
+            "position_bits": [0, 0, 0],
+            "yaw": 0,
+            "yaw_bits": 0,
+            "pitch": 0,
+            "pitch_bits": 0
+          }
+        },
+        {
+          "chunk": 0,
+          "command": "ambience",
+          "ambience": "forest"
+        },
+        {
+          "chunk": 0,
+          "command": "one-shot",
+          "source": 0,
+          "signal": "test noise burst, 0.4 s",
+          "busy_frames": 19200,
+          "position": [2, 0, -3],
+          "position_bits": [1073741824, 0, 3225419776]
+        }
+      ]
+    },
+    {
+      "name": "reverb-forest",
+      "what": "hmd-audio's reverberator (reverb.rs) alone, with the forest settings (rt60 1.1 s, damping 3500 Hz, wet 0.6), fed the input file in blocks of 32",
+      "frames": 72000,
+      "block": 32,
+      "engine_file": "reverb-forest.engine.wav",
+      "input_file": "reverb-input.wav"
+    },
+    {
+      "name": "reverb-glide",
+      "what": "hmd-audio's reverberator (reverb.rs) alone, created with the forest settings (rt60 1.1 s, damping 3500 Hz, wet 0.6), fed the input file in blocks of 32; at frame 24000 set to the temple settings (rt60 4.5 s, damping 6000 Hz, wet 0.9), which it glides to",
+      "frames": 72000,
+      "block": 32,
+      "engine_file": "reverb-glide.engine.wav",
+      "input_file": "reverb-input.wav"
+    }
+  ]
+}

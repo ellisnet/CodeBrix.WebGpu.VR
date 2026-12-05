@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- A separate document of the external-documents proof (this repository's own test document): no width or height
+       of its own, only a view box. -->
+  <circle cx="50" cy="50" r="46" fill="#6a4c93"/>
+  <polygon points="50,8 61,38 94,38 67,57 77,90 50,70 23,90 33,57 6,38 39,38" fill="#ffb703" stroke="#fb8500" stroke-width="3" stroke-linejoin="round"/>
+</svg>

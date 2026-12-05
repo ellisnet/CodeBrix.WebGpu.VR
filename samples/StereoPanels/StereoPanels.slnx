@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="nuget.config" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/StereoPanels.Tests/StereoPanels.Tests.csproj" />
+  </Folder>
+  <Project Path="src/StereoPanels/StereoPanels.csproj" />
+</Solution>

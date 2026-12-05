@@ -1,0 +1,104 @@
+CBDS 1.2, 13232 bytes
+  STRG x 121 (1 bytes each)
+  U32S x 2 (4 bytes each)
+  F32S x 14 (4 bytes each)
+  SESN x 1 (64 bytes each)
+  LAYR x 4 (108 bytes each)
+  ELEM x 74 (88 bytes each)
+  KCIR x 1 (32 bytes each)
+  KREC x 62 (40 bytes each)
+  KPLY x 1 (32 bytes each)
+  KTXT x 1 (60 bytes each)
+  FILL x 1 (36 bytes each)
+  STOP x 2 (8 bytes each)
+  FONT x 2 (28 bytes each)
+  KBST x 9 (44 bytes each)
+  FROP x 1 (60 bytes each)
+  SFIN x 1 (44 bytes each)
+  WSRC x 2 (32 bytes each)
+  WREF x 1 (72 bytes each)
+  WRFL x 1 (36 bytes each)
+  RIPL x 2 (128 bytes each)
+  RDRP x 2 (24 bytes each)
+  SWEL x 8 (20 bytes each)
+  SAFE x 1 (36 bytes each)
+  SGDE x 3 (68 bytes each)
+  SCRP x 1 (16 bytes each)
+layer 'scene': 3 elements
+  element 1: Rectangle
+  element 2: Circle
+  element 3: Polyline
+layer 'painted': 9 elements
+  element 4: BrushStroke
+  element 5: BrushStroke
+  element 6: BrushStroke
+  element 7: BrushStroke
+  element 8: BrushStroke
+  element 9: BrushStroke
+  element 10: BrushStroke
+  element 11: BrushStroke
+  element 12: BrushStroke
+layer 'pool': 60 elements
+  element 13: Rectangle
+  element 14: Rectangle
+  element 15: Rectangle
+  element 16: Rectangle
+  element 17: Rectangle
+  element 18: Rectangle
+  element 19: Rectangle
+  element 20: Rectangle
+  element 21: Rectangle
+  element 22: Rectangle
+  element 23: Rectangle
+  element 24: Rectangle
+  element 25: Rectangle
+  element 26: Rectangle
+  element 27: Rectangle
+  element 28: Rectangle
+  element 29: Rectangle
+  element 30: Rectangle
+  element 31: Rectangle
+  element 32: Rectangle
+  element 33: Rectangle
+  element 34: Rectangle
+  element 35: Rectangle
+  element 36: Rectangle
+  element 37: Rectangle
+  element 38: Rectangle
+  element 39: Rectangle
+  element 40: Rectangle
+  element 41: Rectangle
+  element 42: Rectangle
+  element 43: Rectangle
+  element 44: Rectangle
+  element 45: Rectangle
+  element 46: Rectangle
+  element 47: Rectangle
+  element 48: Rectangle
+  element 49: Rectangle
+  element 50: Rectangle
+  element 51: Rectangle
+  element 52: Rectangle
+  element 53: Rectangle
+  element 54: Rectangle
+  element 55: Rectangle
+  element 56: Rectangle
+  element 57: Rectangle
+  element 58: Rectangle
+  element 59: Rectangle
+  element 60: Rectangle
+  element 61: Rectangle
+  element 62: Rectangle
+  element 63: Rectangle
+  element 64: Rectangle
+  element 65: Rectangle
+  element 66: Rectangle
+  element 67: Rectangle
+  element 68: Rectangle
+  element 69: Rectangle
+  element 70: Rectangle
+  element 71: Rectangle
+  element 72: Rectangle
+layer 'mirror': 2 elements
+  element 73: Rectangle
+  element 74: Text

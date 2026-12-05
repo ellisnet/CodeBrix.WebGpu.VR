@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="270" viewBox="0 0 480 270">
+  <!-- The 2D renderer's pattern proof (this repository's own test document): pattern units, content units, viewBox,
+       patternTransform, an inherited pattern (href), a nested pattern and a pattern stroke. -->
+  <defs>
+    <pattern id="checks" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#264653"/>
+      <rect width="10" height="10" fill="#e9c46a"/>
+      <rect x="10" y="10" width="10" height="10" fill="#e9c46a"/>
+    </pattern>
+    <pattern id="dots-box" width="0.25" height="0.5" patternContentUnits="objectBoundingBox">
+      <circle cx="0.125" cy="0.25" r="0.1" fill="#e76f51"/>
+    </pattern>
+    <pattern id="view" width="30" height="30" patternUnits="userSpaceOnUse" viewBox="0 0 10 10" preserveAspectRatio="xMidYMid meet">
+      <path d="M0 10 L5 0 L10 10 Z" fill="#2a9d8f"/>
+    </pattern>
+    <pattern id="turned" href="#checks" patternTransform="rotate(30) scale(0.75)"/>
+    <pattern id="inner" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="3" height="3" fill="#ffffff"/>
+    </pattern>
+    <pattern id="outer" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#8338ec"/>
+      <circle cx="20" cy="20" r="16" fill="url(#inner)"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="270" fill="#11151c"/>
+  <rect x="20" y="20" width="130" height="110" fill="url(#checks)"/>
+  <rect x="170" y="20" width="130" height="110" fill="url(#dots-box)"/>
+  <circle cx="395" cy="75" r="60" fill="url(#view)"/>
+  <rect x="20" y="150" width="130" height="100" fill="url(#turned)"/>
+  <rect x="170" y="150" width="130" height="100" fill="url(#outer)"/>
+  <circle cx="395" cy="200" r="45" fill="none" stroke="url(#checks)" stroke-width="18"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100">
+  <!-- A separate document of the external-documents proof (this repository's own test document): it names the badge
+       beside it (an href relative to this document), the page that names it (a reference back: not drawn) and a picture. -->
+  <rect width="200" height="100" fill="#264653"/>
+  <rect x="4" y="4" width="192" height="92" fill="none" stroke="#8ecae6" stroke-width="2"/>
+  <image x="10" y="10" width="110" height="80" href="badge.svg"/>
+  <image x="130" y="10" width="60" height="80" href="../page.svg"/>
+  <path d="M130 10 h60 v80 h-60 z" fill="none" stroke="#8ecae6" stroke-dasharray="3 3"/>
+  <!-- The page's picture again, named relative to this document. -->
+  <image id="frame-tile" x="145" y="35" width="30" height="30" href="tile.png"/>
+</svg>

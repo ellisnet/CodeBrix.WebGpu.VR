@@ -1,0 +1,30 @@
+CBDS 1.2, 15824 bytes
+  STRG x 92 (1 bytes each)
+  U32S x 515 (4 bytes each)
+  BLOB x 8192 (1 bytes each)
+  SESN x 1 (64 bytes each)
+  LAYR x 1 (108 bytes each)
+  ELEM x 11 (88 bytes each)
+  KREC x 3 (40 bytes each)
+  KTBK x 6 (72 bytes each)
+  TRUN x 6 (36 bytes each)
+  TLOP x 6 (52 bytes each)
+  KIMG x 1 (52 bytes each)
+  TRCK x 6 (16 bytes each)
+  KEYF x 12 (60 bytes each)
+  BIND x 6 (56 bytes each)
+  RSRC x 1 (32 bytes each)
+  FONT x 2 (28 bytes each)
+  KOWN x 1 (60 bytes each)
+layer 'pictures': 11 elements
+  element 1: Image
+  element 2: Rectangle
+  element 3: Rectangle
+  element 4: Rectangle
+  element 5: Ownership
+  element 6: TextBlock
+  element 7: TextBlock
+  element 8: TextBlock
+  element 9: TextBlock
+  element 10: TextBlock
+  element 11: TextBlock

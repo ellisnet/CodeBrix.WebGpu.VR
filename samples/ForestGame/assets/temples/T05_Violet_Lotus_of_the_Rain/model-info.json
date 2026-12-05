@@ -1,0 +1,40 @@
+{
+  "number": 5,
+  "name": "Violet Lotus of the Rain",
+  "family": "lotus",
+  "radius": 17,
+  "height": 20,
+  "palette": 1,
+  "solar": false,
+  "theme": "Eight upright lotus petals rise from a low circular hall, their cedar veins carrying purple crystal scales. A domed crystal sanctuary sits at the heart of the flower.",
+  "signature": "Exactly eight upright lotus petals; central crystal dome",
+  "id": "T05_Violet_Lotus_of_the_Rain",
+  "gltf": "T05_Violet_Lotus_of_the_Rain/T05_Violet_Lotus_of_the_Rain.gltf",
+  "triangles": 400856,
+  "bounds_min_m": [
+    -22.18,
+    0.0,
+    -22.18
+  ],
+  "bounds_max_m": [
+    22.18,
+    19.9773,
+    26.575
+  ],
+  "interior_camera_m": [
+    0,
+    2.4,
+    9.6
+  ],
+  "interior_target_m": [
+    0,
+    2.6,
+    0
+  ],
+  "animations": [
+    "SacredFlame"
+  ],
+  "units": "metres",
+  "up_axis": "+Y",
+  "front_axis": "+Z"
+}

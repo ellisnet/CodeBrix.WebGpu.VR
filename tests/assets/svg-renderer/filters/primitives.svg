@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="270" viewBox="0 0 480 270">
+  <!-- The 2D renderer's filter proof (this repository's own test document): feColorMatrix (matrix, saturate,
+       hueRotate, luminanceToAlpha), feComponentTransfer (table, discrete, linear, gamma), feComposite operators,
+       feBlend modes, feFlood + feOffset + feMerge, feDropShadow, feImage of an element, and the same blur in
+       linearRGB and in sRGB. -->
+  <defs>
+    <linearGradient id="spectrum" x1="0" x2="1">
+      <stop offset="0" stop-color="#ff0000"/><stop offset="0.33" stop-color="#ffff00"/>
+      <stop offset="0.66" stop-color="#00ffff"/><stop offset="1" stop-color="#0000ff"/>
+    </linearGradient>
+    <filter id="matrix"><feColorMatrix type="matrix" values="0 0 1 0 0  0 1 0 0 0  1 0 0 0 0  0 0 0 1 0"/></filter>
+    <filter id="saturate"><feColorMatrix type="saturate" values="0.2"/></filter>
+    <filter id="hue"><feColorMatrix type="hueRotate" values="120"/></filter>
+    <filter id="l2a" x="0" y="0" width="1" height="1"><feFlood flood-color="#202020" result="bg"/><feColorMatrix in="SourceGraphic" type="luminanceToAlpha" result="a"/><feComposite in="a" in2="bg" operator="over"/></filter>
+    <filter id="table"><feComponentTransfer><feFuncR type="table" tableValues="1 0"/><feFuncG type="discrete" tableValues="0 0.5 1"/><feFuncB type="linear" slope="0.5" intercept="0.25"/><feFuncA type="gamma" amplitude="1" exponent="1" offset="0"/></feComponentTransfer></filter>
+    <filter id="ops" x="-0.2" y="-0.2" width="1.4" height="1.4">
+      <feFlood flood-color="#3366ff" result="blue"/>
+      <feComposite in="blue" in2="SourceGraphic" operator="in" result="inside"/>
+      <feOffset in="SourceGraphic" dx="8" dy="8" result="moved"/>
+      <feComposite in="inside" in2="moved" operator="xor" result="x"/>
+      <feComposite in="x" in2="SourceAlpha" operator="arithmetic" k1="0.5" k2="0.5" k3="0.3" k4="0"/>
+    </filter>
+    <filter id="multiply"><feFlood flood-color="#ff8000" result="f"/><feBlend in="SourceGraphic" in2="f" mode="multiply"/></filter>
+    <filter id="screen"><feFlood flood-color="#004080" result="f"/><feBlend in="SourceGraphic" in2="f" mode="screen"/></filter>
+    <filter id="difference"><feFlood flood-color="#808080" result="f"/><feBlend in="SourceGraphic" in2="f" mode="difference"/></filter>
+    <filter id="merge" x="-0.3" y="-0.3" width="1.6" height="1.6">
+      <feFlood flood-color="#ffffff" flood-opacity="0.5" result="w"/>
+      <feOffset in="SourceAlpha" dx="6" dy="6" result="o"/>
+      <feComposite in="w" in2="o" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="drop" x="-0.4" y="-0.4" width="1.8" height="1.8"><feDropShadow dx="5" dy="7" stdDeviation="4" flood-color="#000000" flood-opacity="0.8"/></filter>
+    <circle id="dot" cx="20" cy="20" r="14" fill="#e9c46a"/>
+    <filter id="image" x="0" y="0" width="1" height="1"><feImage href="#dot"/><feComposite in2="SourceGraphic" operator="atop"/></filter>
+    <filter id="blur-linear" x="-0.5" y="-0.5" width="2" height="2"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="blur-srgb" x="-0.5" y="-0.5" width="2" height="2" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="480" height="270" fill="#1b1f27"/>
+  <g font-size="0">
+    <rect x="10" y="10" width="100" height="40" fill="url(#spectrum)" filter="url(#matrix)"/>
+    <rect x="125" y="10" width="100" height="40" fill="url(#spectrum)" filter="url(#saturate)"/>
+    <rect x="240" y="10" width="100" height="40" fill="url(#spectrum)" filter="url(#hue)"/>
+    <rect x="355" y="10" width="100" height="40" fill="url(#spectrum)" filter="url(#l2a)"/>
+    <rect x="10" y="65" width="100" height="40" fill="url(#spectrum)" filter="url(#table)"/>
+    <circle cx="170" cy="85" r="22" fill="#e76f51" filter="url(#ops)"/>
+    <rect x="240" y="65" width="60" height="40" fill="url(#spectrum)" filter="url(#multiply)"/>
+    <rect x="310" y="65" width="60" height="40" fill="url(#spectrum)" filter="url(#screen)"/>
+    <rect x="380" y="65" width="60" height="40" fill="url(#spectrum)" filter="url(#difference)"/>
+    <path d="M60 130 L95 200 L25 200 Z" fill="#2a9d8f" filter="url(#merge)"/>
+    <rect x="130" y="135" width="70" height="60" rx="10" fill="#f4a261" filter="url(#drop)"/>
+    <rect x="230" y="135" width="60" height="60" fill="#264653" filter="url(#image)"/>
+    <rect x="320" y="140" width="50" height="50" fill="#e63946" filter="url(#blur-linear)"/>
+    <rect x="400" y="140" width="50" height="50" fill="#e63946" filter="url(#blur-srgb)"/>
+    <g transform="rotate(-20 240 235)"><rect x="200" y="215" width="80" height="30" fill="#8ecae6" filter="url(#drop)"/></g>
+  </g>
+</svg>

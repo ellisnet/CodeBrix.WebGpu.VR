@@ -1,0 +1,95 @@
+CBDS 1.2, 32000 bytes
+  STRG x 40 (1 bytes each)
+  U32S x 40 (4 bytes each)
+  F32S x 3665 (4 bytes each)
+  SESN x 1 (64 bytes each)
+  LAYR x 2 (108 bytes each)
+  ELEM x 80 (88 bytes each)
+  KCIR x 40 (32 bytes each)
+  KREC x 40 (40 bytes each)
+  FONT x 2 (28 bytes each)
+  FORM x 1 (8 bytes each)
+  FMEM x 40 (104 bytes each)
+  FSWY x 8 (104 bytes each)
+layer 'rest': 40 elements
+  element 1: Circle
+  element 2: Circle
+  element 3: Circle
+  element 4: Circle
+  element 5: Circle
+  element 6: Circle
+  element 7: Circle
+  element 8: Circle
+  element 9: Circle
+  element 10: Circle
+  element 11: Circle
+  element 12: Circle
+  element 13: Circle
+  element 14: Circle
+  element 15: Circle
+  element 16: Circle
+  element 17: Circle
+  element 18: Circle
+  element 19: Circle
+  element 20: Circle
+  element 21: Circle
+  element 22: Circle
+  element 23: Circle
+  element 24: Circle
+  element 25: Circle
+  element 26: Circle
+  element 27: Circle
+  element 28: Circle
+  element 29: Circle
+  element 30: Circle
+  element 31: Circle
+  element 32: Circle
+  element 33: Circle
+  element 34: Circle
+  element 35: Circle
+  element 36: Circle
+  element 37: Circle
+  element 38: Circle
+  element 39: Circle
+  element 40: Circle
+layer 'travel': 40 elements
+  element 41: Rectangle
+  element 42: Rectangle
+  element 43: Rectangle
+  element 44: Rectangle
+  element 45: Rectangle
+  element 46: Rectangle
+  element 47: Rectangle
+  element 48: Rectangle
+  element 49: Rectangle
+  element 50: Rectangle
+  element 51: Rectangle
+  element 52: Rectangle
+  element 53: Rectangle
+  element 54: Rectangle
+  element 55: Rectangle
+  element 56: Rectangle
+  element 57: Rectangle
+  element 58: Rectangle
+  element 59: Rectangle
+  element 60: Rectangle
+  element 61: Rectangle
+  element 62: Rectangle
+  element 63: Rectangle
+  element 64: Rectangle
+  element 65: Rectangle
+  element 66: Rectangle
+  element 67: Rectangle
+  element 68: Rectangle
+  element 69: Rectangle
+  element 70: Rectangle
+  element 71: Rectangle
+  element 72: Rectangle
+  element 73: Rectangle
+  element 74: Rectangle
+  element 75: Rectangle
+  element 76: Rectangle
+  element 77: Rectangle
+  element 78: Rectangle
+  element 79: Rectangle
+  element 80: Rectangle

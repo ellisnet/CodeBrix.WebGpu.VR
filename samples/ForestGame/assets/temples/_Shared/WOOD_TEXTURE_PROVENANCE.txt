@@ -1,0 +1,48 @@
+ForestVillage — source provenance
+
+Original code, procedural geometry and documentation:
+Copyright (c) 2026 Jeremy Ellis and contributors
+
+Downloaded images are unchanged Poly Haven CC0 assets.
+License: https://polyhaven.com/license
+CC0: https://creativecommons.org/publicdomain/zero/1.0/
+
+INSPIRATION REFERENCES (consulted 2026-10-13)
+Trillium Domes: https://trilliumdomes.com/
+Pacific Domes: https://pacificdomes.com/
+Dome home reference: https://landing.pacificdomes.com/dome-homes/
+Geoship: https://geoship.is/
+These informed general form and material choices. Geometry is independently
+generated; brand plans, logos, website photos and copy are not redistributed.
+
+LETTERING
+DejaVu Sans glyph outlines were baked into original sign geometry.
+Source/DejaVu-font-license.txt preserves the font copyright and license.
+The typeface is not claimed as the author's original artwork.
+
+japanese_cedar_planks
+  Source: https://polyhaven.com/a/japanese_cedar_planks
+  Authors: Charlotte Baglioni (Scanning); Rico Cilliers (Processing)
+  License: CC0-1.0
+  Textures/japanese_cedar_planks_diff_2k.jpg
+  Textures/japanese_cedar_planks_nor_gl_2k.jpg
+  Textures/japanese_cedar_planks_arm_2k.jpg
+
+rough_wood
+  Source: https://polyhaven.com/a/rough_wood
+  Authors: Rob Tuytel (All)
+  License: CC0-1.0
+  Textures/rough_wood_diff_2k.jpg
+  Textures/rough_wood_nor_gl_2k.jpg
+  Textures/rough_wood_arm_2k.jpg
+
+white_plaster_02
+  Source: https://polyhaven.com/a/white_plaster_02
+  Authors: Rob Tuytel (All)
+  License: CC0-1.0
+  Textures/white_plaster_02_diff_1k.jpg
+  Textures/white_plaster_02_nor_gl_1k.jpg
+  Textures/white_plaster_02_arm_1k.jpg
+
+Exact file URLs, original MD5 checksums and byte lengths are retained in
+Validation/material-sources.json. SHA256 delivery hashes are in Validation/sha256.json.

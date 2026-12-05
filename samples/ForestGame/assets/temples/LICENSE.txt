@@ -1,0 +1,16 @@
+GODDESS TEMPLES (T05-T08) - licence note
+
+Copyright (c) 2026 Jeremy Ellis and contributors
+
+The four temple models (geometry, materials, flame animation; each folder's .gltf and .bin) and
+their ABOUT.txt and model-info.json are the author's own work, from the Temples collection of the
+Oasys repository (Assets/ForestCommunity/Temples). They are covered by this repository's licence,
+the Apache License, Version 2.0 (the LICENSE file at the repository's root).
+
+The six images in _Shared/Textures are unchanged Poly Haven textures under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/); authors and sources are in PROVENANCE.txt
+and _Shared/WOOD_TEXTURE_PROVENANCE.txt.
+
+README.txt and PROVENANCE.txt are copied from the source collection (the only changes: the author's first name replaced by "the author", and temporary
+working-folder paths and a working note taken out); they describe all
+twenty temples (previews, gallery and source scripts were not copied).

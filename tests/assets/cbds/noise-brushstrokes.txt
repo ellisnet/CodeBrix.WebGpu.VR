@@ -1,0 +1,29 @@
+CBDS 1.2, 33520 bytes
+  STRG x 40 (1 bytes each)
+  BLOB x 29366 (1 bytes each)
+  SESN x 1 (64 bytes each)
+  LAYR x 2 (108 bytes each)
+  ELEM x 7 (88 bytes each)
+  KREC x 1 (40 bytes each)
+  FILL x 1 (36 bytes each)
+  STOP x 7 (8 bytes each)
+  TRCK x 2 (16 bytes each)
+  KEYF x 4 (60 bytes each)
+  BIND x 2 (56 bytes each)
+  RSRC x 4 (32 bytes each)
+  FONT x 2 (28 bytes each)
+  KNOI x 2 (88 bytes each)
+  KBST x 2 (44 bytes each)
+  KBSS x 2 (84 bytes each)
+  BSAN x 2 (36 bytes each)
+  PICK x 1 (32 bytes each)
+  RULE x 1 (40 bytes each)
+layer 'noise': 2 elements
+  element 1: Noise
+  element 2: Noise
+layer 'brush': 5 elements
+  element 3: BrushStroke
+  element 4: BrushStroke
+  element 5: BrushStrokes
+  element 6: Rectangle
+  element 7: BrushStrokes

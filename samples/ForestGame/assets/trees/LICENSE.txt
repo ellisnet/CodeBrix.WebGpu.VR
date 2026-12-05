@@ -1,0 +1,19 @@
+OREGON FOREST (subset) - licence note
+
+Copyright (c) 2026 Jeremy Ellis and contributors
+
+The tree geometry, rigs and wind animation clips (every .gltf and .bin file here) and the three
+foliage atlases (Textures/broadleaf_foliage_atlas.png, Textures/conifer_foliage_atlas.png and
+Textures/pine_spruce_foliage_atlas.png) are the author's own work, from the OregonForest collection
+of the Oasys repository (Assets/ForestCommunity/Nature/OregonForest). They are covered by this
+repository's licence, the Apache License, Version 2.0 (the LICENSE file at the repository's root).
+The foliage atlases were made for the collection (not copied from reference websites).
+
+The two bark images, Textures/conifer_bark_cc0.jpg and Textures/pine_bark_cc0.jpg, are unchanged
+Poly Haven textures under CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/); their
+authors and sources are in PROVENANCE.txt.
+
+README.txt and PROVENANCE.txt are copied from the source collection (the only changes: the author's first name replaced by "the author", and temporary
+working-folder paths and a working note taken out); they describe the
+whole collection (only 35 of its 200 tree variants were copied here; Previews, Source and Validation
+were not).

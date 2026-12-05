@@ -1,0 +1,28 @@
+CBDS 1.2, 13296 bytes
+  STRG x 60 (1 bytes each)
+  BLOB x 9216 (1 bytes each)
+  SESN x 1 (64 bytes each)
+  LAYR x 1 (108 bytes each)
+  ELEM x 15 (88 bytes each)
+  KLIN x 14 (28 bytes each)
+  KTXT x 1 (60 bytes each)
+  RSRC x 1 (32 bytes each)
+  FONT x 2 (28 bytes each)
+  WSRC x 1 (32 bytes each)
+  WREF x 1 (72 bytes each)
+layer 'pool': 15 elements
+  element 1: Line
+  element 2: Line
+  element 3: Line
+  element 4: Line
+  element 5: Line
+  element 6: Line
+  element 7: Line
+  element 8: Line
+  element 9: Line
+  element 10: Line
+  element 11: Line
+  element 12: Line
+  element 13: Line
+  element 14: Line
+  element 15: Text

@@ -1,0 +1,102 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+
+CodeBrix.WebGpu.VR is virtual reality for .NET applications: a managed
+library for the application, a native library that drives the headset and
+renders, and a profile package for each supported headset.
+Apart from the colour-interpolation code listed in section 1 below and the
+logic of the Radiance .hdr decoder credited in section 2, the managed
+assemblies of CodeBrix.WebGpu.VR (CodeBrix.WebGpu.VR.Core,
+CodeBrix.WebGpu.VR.LinuxX64 and CodeBrix.WebGpu.VR.SamsungOdyssey) do not
+incorporate any third-party source code. The 2D drawing contract of
+CodeBrix.WebGpu.VR.Core (namespace CodeBrix.WebGpu.VR.Animation) and its 3D
+graphics contract were copied from the CodeBrix.Imaging.Drawing and
+CodeBrix.WebGpu libraries, earlier projects of the same author under the
+same licence. The headset profile and udev rules carried by
+CodeBrix.WebGpu.VR.SamsungOdyssey are this project's own work. Some of the facts the profile states (device identifiers, command
+bytes, report positions) were learnt from the reference headset drivers
+credited in hmd-native-tools/THIRD-PARTY-NOTICES.txt; the profile's own
+"notes" name the source of each fact.
+
+The native library shipped by CodeBrix.WebGpu.VR.LinuxX64
+(runtimes/linux-x64/native/libcodebrix_hmd.so) is built from the Rust
+workspace in hmd-native-tools/ together with third-party Rust crates that are
+vendored into this repository, from code ported from reference headset
+drivers, in its 2D renderer from code taken from the vello renderer (with a
+few lines vello marks as Skia's) and the feTurbulence reference code of the
+W3C SVG 1.1 specification, and in its 3D scene's tone mapping from three
+published tone curves (Stephen Hill's ACES fit, MIT; Krzysztof Narkowicz's
+ACES curve, CC0; Khronos PBR Neutral, Apache-2.0). The notices for that
+library, for the ported code and for every
+crate compiled into it are kept in hmd-native-tools/
+(THIRD-PARTY-NOTICES.txt and licenses/ there) and are composed into
+LICENSE-CodeBrixHmd.txt, which ships beside the native library in the
+package.
+
+Jeremy Ellis and contributors license the CodeBrix.WebGpu.VR project
+to you under the terms set forth in the LICENSE file, which is located at
+the root of this repository.
+
+The tests and the sample applications are never packed into a package.
+The test fonts in tests/assets/fonts (Doto, Roboto and Open Sans, each under
+the SIL Open Font License 1.1, with its OFL.txt beside it) are test assets
+only; tests/assets/README.txt records where every test asset came from. The
+ForestGame sample's assets (models and textures by Kenney and Poly Haven
+under CC0 1.0, the Doto font under the SIL Open Font License 1.1, and the
+author's own models, textures and sounds) are recorded in
+samples/ForestGame/assets/THIRD-PARTY-NOTICES.txt and ASSETS.txt there. The
+StereoPanels sample uses no asset files.
+
+If you have any questions about any third-party code or services referenced
+here, or if you believe that any third-party code has been included in
+CodeBrix.WebGpu.VR in error, please open a new issue at:
+https://github.com/ellisnet/CodeBrix.WebGpu.VR/issues
+
+================================================================================
+
+CodeBrix.WebGpu.VR.Core
+
+1. Color interpolation. The color-space mixing in
+   src/CodeBrix.WebGpu.VR.Core/Animation/Fills/ColorMix.cs (sRGB transfer
+   curve, Oklab and Oklch conversions, premultiplied interpolation and the
+   shorter-arc hue fix-up), copied from CodeBrix.Imaging.Drawing, is a C#
+   port of the corresponding code of the "color" Rust crate, version 0.3.3
+   (Copyright 2024 the Color Authors; https://github.com/linebender/color),
+   dual-licensed under the Apache License 2.0 or the MIT license, used here
+   under the MIT license:
+
+     Permission is hereby granted, free of charge, to any person obtaining a
+     copy of this software and associated documentation files (the
+     "Software"), to deal in the Software without restriction, including
+     without limitation the rights to use, copy, modify, merge, publish,
+     distribute, sublicense, and/or sell copies of the Software, and to
+     permit persons to whom the Software is furnished to do so, subject to
+     the following conditions:
+
+     The above copyright notice and this permission notice shall be included
+     in all copies or substantial portions of the Software.
+
+     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+     OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+     MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+     IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+     CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+     TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+     SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+   The Oklab matrices are Björn Ottosson's
+   (https://bottosson.github.io/posts/oklab/), published under the MIT
+   license and as public domain; the stroke colour pickup
+   (Animation/Strokes/StrokeColorMath.cs) uses the same matrices.
+
+2. Radiance .hdr decoding. The decoding logic of
+   src/CodeBrix.WebGpu.VR.Core/Graphics/Lighting/RadianceHdrDecoder.cs (the
+   header, flat and run-length encoded scanlines, the RGBE to float
+   conversion), copied from CodeBrix.WebGpu.Graphics, follows the HDR loader
+   of stb_image.h by Sean Barrett (https://github.com/nothings/stb),
+   rewritten in C#. stb_image.h is offered under the MIT License or as public
+   domain (the Unlicense), at the user's choice; it is used here under the
+   public-domain choice, which asks for no notice. Listed as a credit.
+
+================================================================================
+
+END OF THIRD-PARTY SOFTWARE NOTICES AND INFORMATION

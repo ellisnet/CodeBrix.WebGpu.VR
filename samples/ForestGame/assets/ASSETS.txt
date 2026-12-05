@@ -1,0 +1,119 @@
+FOREST GAME ASSETS
+
+What the ForestGame sample loads, where each group came from, and its licence. Every model and
+texture was copied unchanged, byte for byte, from the author's collections (nothing was edited,
+converted or downscaled; textures are reduced, when wanted, as they are loaded). Each group keeps
+its source layout, so the glTF files find their .bin buffers and textures by their relative URIs.
+Beside each group are the source collection's own README, PROVENANCE and licence texts (copied
+unchanged, except for small edits to the author's own texts: the author's first name was
+replaced by "the author", temporary working-folder paths and working notes were taken out, and
+the description of the temples' design references was reworded), and a LICENSE.txt
+note for the group. Every asset is either the author's own work or
+CC0 1.0 (Kenney.nl, Poly Haven); the font is under the SIL Open Font License 1.1. The third-party
+assets are listed with their notices in THIRD-PARTY-NOTICES.txt beside this file.
+
+"The repository's licence" below is the Apache License, Version 2.0, in the LICENSE file at the
+root of this repository.
+
+
+trees/
+  What:     35 of the 200 tree variants of the OregonForest collection: douglas_fir,
+            western_redcedar and western_hemlock 01 05 09 15 22 28, red_alder and bigleaf_maple 01 02 03 05,
+            sitka_spruce, ponderosa_pine and paper_birch 01 02 05; each as its main model (13 wind
+            joints) and its _distant model (5 joints), .gltf with .bin, all with the Breeze (16 s)
+            and GentleGust (24 s) wind clips. Textures/: the collection's three foliage atlases
+            (broadleaf, conifer, pine_spruce; alpha-tested PNG) and two bark images (JPEG).
+  From:     the Oasys repository, collection Assets/ForestCommunity/Nature/OregonForest.
+  Licence:  the geometry, rigs, wind clips and the three foliage atlases are the author's own work,
+            Copyright (c) 2026 Jeremy Ellis and contributors, covered by the repository's licence
+            (Apache-2.0). The foliage atlases were made for the collection (not copied from the
+            reference websites the collection's PROVENANCE.txt lists) and are artistic
+            approximations. The two bark images (conifer_bark_cc0.jpg, pine_bark_cc0.jpg) are Poly Haven
+            textures under CC0 1.0: Fir Tree 01 and Pine Tree 01, by Rob Tuytel (photography) and
+            Rico Cilliers (modeling), as PROVENANCE.txt records.
+
+details/
+  What:     17 of the 40 forest-floor props of the ForestDetails collection, Models/*.gltf with
+            .bin: swordfern_clump_01-06, mossy_boulder_01-04, fallen_cedar_log_01-03,
+            cedar_stump_01-02, forest_floor_patch_01-02. Textures/: the 12 images those props name
+            (colour, OpenGL normal and ARM maps of mossy_rock, rock_pitted_mossy, moss_wood and
+            cedar_log_bark; 2048 x 2048 JPEG).
+  From:     the Oasys repository, collection Assets/ForestCommunity/Nature/ForestDetails.
+  Licence:  the prop geometry is the author's own work, Copyright (c) 2026 Jeremy Ellis and
+            contributors, covered by the repository's licence (Apache-2.0). The textures are
+            Poly Haven textures under CC0 1.0, as PROVENANCE.txt records: mossy_rock by Rob Tuytel;
+            rock_pitted_mossy by Dimitrios Savva (photography) and Rico Cilliers (processing);
+            moss_wood by Rob Tuytel; cedar_log_bark = Fir Tree 01's bark maps, by Rob Tuytel
+            (photography) and Rico Cilliers (modeling).
+
+ground/
+  What:     Textures/: four ground materials, each its colour, OpenGL normal and ARM map, 2048 x
+            2048 JPEG: forest_floor (leaf-litter forest floor), forest_ground_05 (woodland soil),
+            forest_leaves_02 (mossy leaf litter; its colour map is named _diffuse_), leafy_grass
+            (the temples' meadow). The game loads them directly, not through a model.
+  From:     the Oasys repository, collection Assets/ForestCommunity/Nature/PolyHavenTextures.
+  Licence:  Poly Haven textures under CC0 1.0, as PROVENANCE.txt records: forest_floor by
+            eye-candy.xyz; forest_ground_05 by Charlotte Baglioni; forest_leaves_02 by Rob Tuytel;
+            leafy_grass by Charlotte Baglioni. The collection's README.txt, PROVENANCE.txt and
+            MATERIAL_GUIDE.txt are the author's own text, Copyright (c) 2026 Jeremy Ellis and
+            contributors, covered by the repository's licence (Apache-2.0).
+
+temples/
+  What:     four of the twenty Goddess temples, each folder its .gltf, .bin, ABOUT.txt and
+            model-info.json, each with the SacredFlame animation: T05_Violet_Lotus_of_the_Rain,
+            T06_Lotus_of_the_First_Ember, T07_Aurora_Shell_Cathedral, T08_Crown_of_Living_Flame.
+            _Shared/Textures/: the six images the temples name (japanese_cedar_planks and
+            rough_wood: colour, OpenGL normal, ARM; 2048 x 2048 JPEG), with
+            _Shared/WOOD_TEXTURE_PROVENANCE.txt.
+  From:     the Oasys repository, collection Assets/ForestCommunity/Temples.
+  Licence:  the temple models (geometry, materials, flame animation) and their texts are the
+            author's own work, Copyright (c) 2026 Jeremy Ellis and contributors, covered by the
+            repository's licence (Apache-2.0). The six wood textures are Poly Haven textures
+            under CC0 1.0, as PROVENANCE.txt and _Shared/WOOD_TEXTURE_PROVENANCE.txt record:
+            japanese_cedar_planks by Charlotte Baglioni (scanning) and Rico Cilliers (processing);
+            rough_wood by Rob Tuytel.
+
+avian/
+  What:     avian.glb, the Avian, a winged humanoid character (node animations static, idle, fly,
+            take-off, land, create, nod-yes, nod-no), and Textures/colormap.png (named by the .glb
+            as an external file); LICENSE-JeremyEllis-crystals-and-avian.txt, the pack's licence.
+  From:     the CodeBrix.WebGpu repository, samples/WebGpuModelViewer/Assets/crystals-and-avian
+            (the Crystals and Avian pack made for the Hakunaverse project, in the style of the
+            Kenney 3D kits; not a Kenney product).
+  Licence:  CC0 1.0, the author's own work (Jeremy Ellis), as the pack's licence file beside it
+            records.
+
+animals/
+  What:     animal-raccoon.glb, animal-bunny.glb, animal-fox.glb, animal-deer.glb and
+            animal-beaver.glb (node animations static, idle, walk, run, eat, dance,
+            gesture-positive, gesture-negative) and Textures/colormap.png, shared by all five;
+            Kenney's License.txt and the custom archive's Custom-Additions.txt beside them.
+  From:     the Hakunaverse repository, assets/kenney/kenney_cube-pets_1.1-custom.zip, folder
+            Models/GLB format/: Kenney's Cube Pets pack (www.kenney.nl) with one addition made by
+            the author for the Hakunaverse project, the raccoon (derived from Kenney's fox; see
+            Custom-Additions.txt). Every other file is Kenney's, unchanged.
+  Licence:  CC0 1.0, Kenney (www.kenney.nl), as License.txt records; the raccoon is released under
+            the same CC0 licence, as Custom-Additions.txt records.
+
+sounds/
+  What:     every sound the game makes, as WAV files: the animals' calls (calling and carried),
+            the Avian's wing beats and presence (one loop per state), the forest and temple
+            ambiences (loops) with their birds and bells, footsteps, and the interface sounds;
+            sounds.json describes each file and how the game uses it; SOUNDS.txt explains them.
+  From:     generated from the author's own synthesis code, the Rust forest game's audio crate
+            (hmd-audio), by the tool sound-dump in the original Rust game's workspace (offline;
+            the dry signals before spatialisation). No recorded or third-party audio. That
+            audio crate is part of this repository as hmd-native-tools/crates/codebrix-hmd-audio
+            (its synth module generates these sounds; its OfflineRenderer renders them).
+  Licence:  the author's own work, Copyright (c) 2026 Jeremy Ellis and contributors, covered by the
+            repository's licence (Apache-2.0).
+
+fonts/Doto/
+  What:     the Doto font family as published: the variable font Doto-VariableFont_ROND,wght.ttf,
+            the static weights in static/ (Doto and Doto Rounded, Thin to Black), OFL.txt and
+            README.txt, copied unchanged. The game hands the font file to the library as bytes.
+  From:     the Doto family by The Doto Project Authors (https://github.com/oliverlalan/Doto),
+            downloaded as the family's package of variable and static fonts.
+  Licence:  SIL Open Font License, Version 1.1; Copyright 2024 The Doto Project Authors
+            (https://github.com/oliverlalan/Doto); the licence text is OFL.txt beside the fonts.
+            A sample and test asset only: never packed into a published package.

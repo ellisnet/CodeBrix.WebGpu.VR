@@ -1,0 +1,108 @@
+FOREST GAME SOUNDS
+
+Copyright (c) 2026 Jeremy Ellis and contributors
+Covered by this repository's licence, the Apache License, Version 2.0 (the LICENSE file at the
+repository's root).
+
+Every file in this folder was generated from the author's own synthesis code: the Rust forest game
+synthesises all of its sounds in code (its audio crate, hmd-audio: oscillators, noise, envelopes
+and filters; no recorded or third-party audio anywhere), and the tool sound-dump, written for this
+purpose in the original Rust game's workspace, rendered each sound offline through that same code
+and wrote it here. Before writing, the tool proves its rendering is the engine's own: one-shots,
+single animal calls, footsteps and the forest ambience played through the engine's offline
+renderer equal the tool's rendering sample for sample.
+
+WHAT THE FILES ARE
+
+Each file is the DRY SOURCE SIGNAL, before spatialisation, mixing, reverberation and the output
+limiter: mono, except the two ambience beds, which are stereo by design. 48 kHz. Levels are NOT
+normalised: the files' levels relative to each other are the game's. 16-bit PCM (with triangular
+dither), except the distant birds (peak -54 dBFS), which are 32-bit float so that their quiet
+signal keeps its resolution. Nothing clips (the loudest file peaks at -4.8 dBFS).
+
+  animals/<species>/   <species>-call-NN.wav: single calls of an animal waiting to be found
+                       (8 variants per species); <species>-held-NN.wav: the calmer calls while it
+                       is carried (1 to 5 variants). Raccoon, bunny, fox, deer, beaver.
+  avian/               avian-wings-<state>.wav: the Avian's wing beats and Her shimmering
+                       presence, one seamless loop per state (glide, roam, return, descend, carry,
+                       hover), each whole wing beats starting at the top of the stroke.
+  ambience/            forest-bed.wav (30 s stereo loop), temple-drone.wav (60 s stereo loop),
+                       bird-phrase-NN.wav (8 faint distant bird phrases for the forest),
+                       temple-bell-<note>.wav (the temple's four soft bells).
+  footsteps/           footstep-NN.wav: 8 footsteps (the game's first eight).
+  interface/           pick-up, hand-over, points-05/08/12/15 (one per possible score), win, and
+                       the six tones (volume, menu open, menu move, menu close, refused,
+                       straightened).
+
+sounds.json describes every file: its numbers (duration, format, peak, RMS), loop and variant
+details (seeds, and weights giving the game's odds for random choices), the game event that plays
+it, whether and where the game positions it, the gain the game gives it, how it varies in the
+game, and, where one fixed file cannot capture the game's sound, what the files hold and how the
+C# port should approximate the rest. It also records the engine's mixing, reverberation and
+spatialisation numerically.
+
+NOT CAPTURABLE AS ONE FIXED FILE (how the files approximate the game)
+
+  - Animal calls: the engine shifts each animal's pitch (+-1.5 semitones per individual, +-0.5 per
+    call) by transposing the synthesis; play the files at playback rate 2^(semitones/12) (which
+    also changes their length by up to 12 %). The engine stretches the syllable spacing within a
+    call by the individual's tempo (0.85 to 1.15); the files cannot, so apply the tempo to the
+    pauses only. Loudness (individual level, intensity) is a gain; the call timing is a scheduler
+    in the port (the rule is in sounds.json).
+  - The Avian: the engine locks the whooshes continuously to Her animation's wing phase; the
+    files are one loop per state, to be played with their position locked to the wing phase and
+    switched at phase 0.
+  - Forest bed and temple drone: endless and never repeating in the game; here seamless loops.
+  - Birds, temple bells and footsteps: the engine chooses their timing, pan and (for the steps)
+    pace at random or from the walking speed; the files are the individual events.
+  - Interface one-shots: the engine shifts each play by up to +-0.15 semitones (playback rate).
+
+HOW THE RUST GAME SPATIALISES (to be reproduced by the C# port; numbers also in sounds.json)
+
+A parametric binaural model for headphones, without measured head-related transfer functions,
+for every positional source (the animals, the Avian, the hand-over sound). Head coordinates: rel =
+inverse(head orientation) x (source - head centre), +X right, +Y up, -Z forward; d = |rel| (at
+least 0.05 m), u = rel / d. Head radius a = 0.0875 m, speed of sound c = 343 m/s, 48 kHz.
+
+Per sample, in this order:
+  1. Air absorption: one-pole low-pass, y += (x - y)(1 - p), p = exp(-2 pi fc / 48000), corner
+     fc = max(20000 exp(-d / 35), 2500) Hz.
+  2. Colouring, four RBJ-cookbook biquads in series: peak +2.5 front dB at 3500 Hz, Q 1.2; peak
+     +2 back dB at 1100 Hz, Q 1.0; high shelf -(8 w) dB at 2000 Hz, shelf slope 1 (the rear cue);
+     peak +4 up dB at 7500 Hz, Q 1.5. forward = -u.z, front = max(forward, 0), back =
+     max(-forward, 0), up = max(u.y, 0), w = b^1.5 with b = clamp(-forward, 0, 1).
+     The reverberation send is taken here: this signal x sqrt(distance gain at distance d).
+  3. Pinna notch, a feed-forward comb: y = (x + 0.35 x[n - D]) / 1.35, D = 48000 / (2 f) samples,
+     f = 7600 + 2400 clamp(elevation / 60 degrees, -1, 1) Hz, elevation = asin(u.y).
+  4. Interaural time difference (Woodworth): ITD = (a / c)(psi + sin psi) s, psi = asin(u.x)
+     (positive on the right; at most 0.656 ms). One delay line read twice with Catmull-Rom
+     interpolation: left delay 20 + ITD x 48000 / 2 samples, right 20 - ITD x 48000 / 2.
+  5. Head shadow per ear (Brown and Duda, 1998): H(s) = (alpha s + 2 w0) / (s + 2 w0), w0 = c / a,
+     bilinear transform: w2 = 2c / a, k = 96000, b0 = (w2 + alpha k) / (w2 + k), b1 = (w2 - alpha
+     k) / (w2 + k), a1 = (w2 - k) / (w2 + k), y = b0 x + b1 x[-1] - a1 y[-1]. alpha(theta) = 1.05 +
+     0.95 cos(theta / 150 degrees x 180 degrees); theta_right = acos(u.x), theta_left = acos(-u.x).
+  6. Distance gain per ear, from each ear's own distance (ears at (+-a, 0, 0)): 1 / max(d, 0.5) up
+     to 12 m (1 at 1 m), beyond 12 m (1 / 12) sqrt(12 / d), times a linear fade to 0 from 70 to
+     80 m; times the rear level drop 10^(-2 w / 20).
+Updates: the targets are recomputed every 32 samples from the newest head pose and source
+position and approached with an 8 ms time constant (k = 1 - exp(-32 / 384) per 32 samples; the
+first block takes the target at once); within a block every gain, delay, alpha, filter coefficient
+and the notch delay is interpolated linearly per sample. The game sends the head pose every frame
+(90 Hz) and an emitter's position when it moved more than 1 cm; the engine uses each at the start
+of its next block, without prediction. There is no Doppler shift and no occlusion.
+
+Head-locked sounds (interface one-shots, footsteps, birds, bells) use equal-power panning: a =
+(pan + 1) pi / 4, left x cos a, right x sin a (pan 0: 0.70711 each).
+
+Reverberation: an 8-line feedback delay network (lengths 1031, 1327, 1523, 1801, 2053, 2311,
+2633, 2953 samples, Hadamard mixing scaled by 1/sqrt(8), per-line gain 10^(-3 length / (rt60 x
+48000)) and one-pole damping low-pass, a 9 kHz input low-pass and a 12.5 ms pre-delay; even lines
+to the left, odd to the right, x wet x 0.5). Forest: rt60 1.1 s, damping 3500 Hz, wet 0.6, send
+level 0.15; temple: 4.5 s, 6000 Hz, 0.9, send level 0.35; changes glide over about a second.
+
+Mixing: effects bus (emitters, one-shots, footsteps) and ambience bus, each with its gain, the
+reverberation, then the master volume (0 to 2 in ten steps, 1 by default), then a limiter at -1
+dBFS (1 ms attack, 150 ms release) and a clip at +-0.99. While the menu is open the effects bus is
+at 0.15; for 3.5 s after a hand-over the ambience bus is at 0.35. Voices: at most 48 emitters, 24
+one-shots (the oldest is replaced) and 12 simultaneous syllables within a voice; the game itself
+keeps at most two calling animals, the carried one(s) and the Avian sounding.

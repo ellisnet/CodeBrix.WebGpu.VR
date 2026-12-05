@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The rules of the forest game: a port of the Rust game's simulation core (world, animals, the
+    Avian, scoring, the win and the temple, the menu), its settings file, and the two interfaces it
+    talks to the outside through (visuals and sounds), with the presenter that keeps them in step.
+    No dependency on any VR, graphics or audio package. Not a published package.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>ForestGame.Rules</AssemblyName>
+    <RootNamespace>ForestGame.Rules</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+</Project>

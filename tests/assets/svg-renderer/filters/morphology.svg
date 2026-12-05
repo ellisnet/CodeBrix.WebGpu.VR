@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="160" viewBox="0 0 240 160">
+  <!-- feMorphology: the same outlined star unfiltered, eroded, dilated, and dilated along x only
+       (radius "4 0" leaves y alone); the semi-transparent ring shows the premultiplied rule. -->
+  <defs>
+    <g id="star">
+      <path d="M 0 -30 L 8 -10 L 29 -9 L 12 4 L 18 25 L 0 13 L -18 25 L -12 4 L -29 -9 L -8 -10 Z"
+            fill="#e8a33d" stroke="#7a3b10" stroke-width="3"/>
+      <circle r="9" fill="none" stroke="#2b6cb0" stroke-width="2" stroke-opacity="0.6"/>
+    </g>
+    <filter id="erode"><feMorphology operator="erode" radius="1.5"/></filter>
+    <filter id="dilate"><feMorphology operator="dilate" radius="3"/></filter>
+    <filter id="dilateX" x="-30%" y="-30%" width="160%" height="160%"><feMorphology operator="dilate" radius="4 0"/></filter>
+  </defs>
+  <rect width="240" height="160" fill="#f7f7f2"/>
+  <use xlink:href="#star" x="40" y="45"/>
+  <use xlink:href="#star" x="120" y="45" filter="url(#erode)"/>
+  <use xlink:href="#star" x="200" y="45" filter="url(#dilate)"/>
+  <use xlink:href="#star" x="80" y="115" filter="url(#dilateX)"/>
+  <g filter="url(#dilate)">
+    <rect x="140" y="95" width="60" height="40" rx="6" fill="#4a9d8f" fill-opacity="0.5"/>
+    <rect x="160" y="105" width="20" height="20" fill="#ffffff"/>
+  </g>
+</svg>

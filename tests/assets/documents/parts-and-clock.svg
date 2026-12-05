@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect x="0" y="0" width="400" height="300" fill="#203040"/>
+  <g id="wheel">
+    <rect x="50" y="140" width="120" height="20" fill="#f0c040"/>
+    <rect x="100" y="90" width="20" height="120" fill="#f0c040"/>
+    <animateTransform attributeName="transform" type="rotate" from="0 110 150" to="360 110 150" dur="4s" repeatCount="2"/>
+  </g>
+  <circle id="dot" cx="300" cy="80" r="30" fill="#e05050"/>
+  <rect id="glow" x="270" y="40" width="90" height="60" fill="#40a0ff" style="mix-blend-mode:screen"/>
+  <path id="line" d="M 200 230 C 250 160 320 280 380 200" fill="none" stroke="#60d0a0" stroke-width="8"/>
+  <image x="230" y="120" width="64" height="64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAJ0lEQVR42mP4VaHxHxlrRN1BwYTkGYaBAaRqQJcfDgaMpoPRdADEAHYXex8i3Qv2AAAAAElFTkSuQmCC"/>
+  <text x="20" y="285" font-family="Roboto" font-size="28" fill="#ffffff">SVG TEXT</text>
+</svg>

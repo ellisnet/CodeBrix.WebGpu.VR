@@ -1,0 +1,12 @@
+GROUND MATERIALS (subset of the forest community material library) - licence note
+
+Every image in Textures/ is an unchanged Poly Haven texture under CC0 1.0
+(https://creativecommons.org/publicdomain/zero/1.0/); authors and sources are in PROVENANCE.txt
+(entries forest_floor, forest_ground_05, forest_leaves_02 and leafy_grass).
+
+README.txt, PROVENANCE.txt and MATERIAL_GUIDE.txt are copied unchanged from the source collection,
+PolyHavenTextures in the Oasys repository (Assets/ForestCommunity/Nature/PolyHavenTextures). Their
+text is the author's own work, Copyright (c) 2026 Jeremy Ellis and contributors, covered by this
+repository's licence, the Apache License, Version 2.0 (the LICENSE file at the repository's root).
+Only 4 of the collection's 32 sets, and only their colour, normal and ARM maps, were copied here;
+the material tiles were not.

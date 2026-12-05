@@ -1,0 +1,29 @@
+T05_Violet_Lotus_of_the_Rain — Violet Lotus of the Rain
+Copyright (c) 2026 Jeremy Ellis and contributors
+
+Eight upright lotus petals rise from a low circular hall, their cedar veins carrying purple crystal scales. A domed crystal sanctuary sits at the heart of the flower.
+
+Distinctive architecture: Exactly eight upright lotus petals; central crystal dome.
+
+Original imaginative architecture, not a reconstruction or a manufacturer's plan.
+Eightfold rosettes follow the Octaquetra, the ancient and sacred eight-petalled
+rosette (see PROVENANCE.txt).
+
+Exterior and interior: a sanctuary of concentric bench rows facing a golden Goddess with raised
+arms, embraced by an organ-like arc of rainbow quartz crystals and surrounded by flower bouquets;
+flowering planters in the outer ring; a water channel with eight fountains
+beneath the petal tips in the ground around the temple, and modeled braziers.
+Entrances face +Z. Scale is metres, +Y up. Raised main floor: 0.65 m.
+Animation: SacredFlame, seamless 4-second loop, node scale/rotation.
+The flames are geometry with emissive materials; they do not cast light.
+Crystal is faceted PBR geometry and alpha-blended glass, without transmission
+or angle-dependent iridescence. Timber is artistically interpreted Oregon
+forest wood; the CC0 texture source is identified in the collection provenance.
+
+Keep this folder with ../_Shared/Textures. The model uses core glTF 2.0
+with external .bin and JPEG textures. No Draco, meshopt or required extensions.
+No collision meshes or automatic LOD; navigation belongs to the application.
+
+Geometry: 400,856 triangles.
+Previews are renders of this delivered model. Preview lights and ground
+are presentation scenery, not part of the exported temple.
