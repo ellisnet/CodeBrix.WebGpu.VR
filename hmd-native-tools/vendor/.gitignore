@@ -1,0 +1,7 @@
+# Every file of a vendored crate is tracked exactly as published (cargo checks each one
+# against .cargo-checksum.json). Patterns of the repository's root .gitignore meant for
+# .NET build output (x86/, [Aa][Rr][Mm]/, [Dd]ebug/, ...) also match source folders of
+# some crates, so they are switched off here. Cargo skips this file (dot files in a
+# directory source are ignored).
+!*
+!*/

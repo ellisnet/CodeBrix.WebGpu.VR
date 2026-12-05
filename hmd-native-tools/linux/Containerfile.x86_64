@@ -1,0 +1,94 @@
+# =============================================================================================
+# Containerfile.x86_64 - the build machine of libcodebrix_hmd.so for linux-x64
+# =============================================================================================
+#
+# WHAT THIS IS
+#   The digest-pinned manylinux_2_28_x86_64 image (AlmaLinux 8, gcc-toolset, glibc 2.28) with
+#   exactly one thing added: rustup and the pinned Rust toolchain (RUST_TOOLCHAIN in pins.env;
+#   profile minimal: rustc, cargo and the standard library of x86_64-unknown-linux-gnu, nothing
+#   else), under CARGO_HOME=/usr/local/cargo and RUSTUP_HOME=/usr/local/rustup.
+#
+#   Building this image is the ONE step of the Linux build that uses the network (rustup and the
+#   toolchain). Nothing else is installed: no vendored crate compiles C code or runs bindgen or
+#   pkg-config, so the base image's own C toolchain (cc as Rust's linker driver, binutils for
+#   strip and the checks) is all the build needs. (CodeBrix.WebGpu's image adds clang/libclang
+#   for wgpu-native's bindgen step; this repository does not build wgpu-native.)
+#
+#   The image build PROBES the result: the installed rustc must be RUST_TOOLCHAIN with commit
+#   RUST_TOOLCHAIN_COMMIT, the cargo home must hold no registry, no git checkouts and no config,
+#   and the versions are recorded in /usr/local/share/codebrix-hmd-build/toolchain.txt, which
+#   every BUILD-INFO.txt copies.
+#
+#   The library build itself runs in this image with --network none (linux/build.sh), reading
+#   only the repository's vendored crates; no cargo cache volume exists.
+#
+#   build.sh builds this image the first time it is needed and reuses it after that.
+#   To rebuild deliberately:   FORCE_IMAGE_REBUILD=1 ./build.sh
+#
+# The default ARGs exist only so a hand-run build works; build.sh passes them from pins.env.
+# =============================================================================================
+
+ARG BASE_IMAGE=quay.io/pypa/manylinux_2_28_x86_64@sha256:a61875a2f84cab7df8de222ff12cabc08ff86eb4ad402ac90ba7bdaed9600cca
+FROM ${BASE_IMAGE}
+ARG RUST_TOOLCHAIN=1.100.0
+ARG RUST_TOOLCHAIN_COMMIT=0ef1bc386059596dada8fb65b50425aab2ea637a
+ARG RUSTUP_PROFILE=minimal
+ARG RUST_TARGET=x86_64-unknown-linux-gnu
+
+LABEL org.opencontainers.image.title="codebrix-hmd-build-x86_64"
+LABEL org.opencontainers.image.description="libcodebrix_hmd.so build machine: manylinux_2_28_x86_64 + Rust (minimal profile)"
+LABEL org.opencontainers.image.source="CodeBrix.WebGpu.VR/hmd-native-tools/linux/Containerfile.x86_64"
+LABEL codebrix.webgpu.vr.natives=1
+LABEL codebrix.webgpu.vr.rust-toolchain="${RUST_TOOLCHAIN}"
+
+ENV RUSTUP_HOME=/usr/local/rustup \
+    CARGO_HOME=/usr/local/cargo \
+    PATH=/usr/local/cargo/bin:$PATH \
+    CARGO_TERM_COLOR=never \
+    CARGO_NET_OFFLINE=true \
+    RUSTUP_AUTO_INSTALL=0
+
+# --- Rust (network) ---------------------------------------------------------------------------------
+RUN set -eu; \
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs -o /tmp/rustup-init.sh; \
+    sh /tmp/rustup-init.sh -y --no-modify-path --profile "${RUSTUP_PROFILE}" \
+        --default-toolchain "${RUST_TOOLCHAIN}" --default-host "${RUST_TARGET}"; \
+    rm -f /tmp/rustup-init.sh; \
+    chmod -R a+rwX /usr/local/cargo /usr/local/rustup
+
+# --- probe: the toolchain is the pinned one, the cargo home is clean, versions recorded --------------
+RUN set -eu; \
+    for t in cc ld cargo rustc rustup file nm objdump objcopy readelf strip strings ldd sha256sum find sort xargs; do \
+        command -v "$t" > /dev/null 2>&1 || { echo "ERROR: $t is missing from the image." >&2; exit 1; }; \
+    done; \
+    got="$(rustc -vV | sed -n 's/^commit-hash: //p')"; \
+    [ "$got" = "${RUST_TOOLCHAIN_COMMIT}" ] || { echo "ERROR: rustc commit $got, pinned ${RUST_TOOLCHAIN_COMMIT}" >&2; exit 1; }; \
+    [ "$(rustc -vV | sed -n 's/^release: //p')" = "${RUST_TOOLCHAIN}" ] || { echo "ERROR: rustc is not ${RUST_TOOLCHAIN}" >&2; exit 1; }; \
+    for d in registry git; do [ ! -e "/usr/local/cargo/$d" ] || { echo "ERROR: /usr/local/cargo/$d exists in a fresh image" >&2; exit 1; }; done; \
+    for f in config config.toml credentials credentials.toml; do [ ! -e "/usr/local/cargo/$f" ] || { echo "ERROR: /usr/local/cargo/$f exists" >&2; exit 1; }; done; \
+    mkdir -p /tmp/probe/src; \
+    printf '[package]\nname = "probe"\nversion = "0.0.0"\nedition = "2024"\n[lib]\ncrate-type = ["cdylib"]\n' > /tmp/probe/Cargo.toml; \
+    printf '#[unsafe(no_mangle)]\npub extern "C" fn probe(x: f64) -> f64 { x.sqrt() }\n' > /tmp/probe/src/lib.rs; \
+    ( cd /tmp/probe && cargo build --release --offline --quiet ); \
+    file /tmp/probe/target/release/libprobe.so; \
+    rm -rf /tmp/probe; \
+    rm -rf /usr/local/cargo/registry /usr/local/cargo/.package-cache /usr/local/cargo/.global-cache; \
+    mkdir -p /usr/local/share/codebrix-hmd-build; \
+    out=/usr/local/share/codebrix-hmd-build/toolchain.txt; \
+    { \
+      echo "os      : $(grep -m1 PRETTY_NAME /etc/os-release | cut -d= -f2- | tr -d '\"')"; \
+      echo "machine : $(uname -m)"; \
+      echo "cc      : $(cc --version | sed -n 1p)"; \
+      echo "ld      : $(ld --version | sed -n 1p)"; \
+      echo "glibc   : $(ldd --version | sed -n 1p)"; \
+      echo "rustup  : $(rustup --version 2>/dev/null | sed -n 1p)"; \
+      echo "rustc   : $(rustc --version) commit $(rustc -vV | sed -n 's/^commit-hash: //p')"; \
+      echo "cargo   : $(cargo --version)"; \
+      echo "LLVM    : $(rustc -vV | sed -n 's/^LLVM version: //p')"; \
+      echo "targets : $(rustup target list --installed | tr '\n' ' ')"; \
+      echo "components: $(rustup component list --installed | tr '\n' ' ')"; \
+    } > "$out"; \
+    cat "$out"; \
+    echo "toolchain: ok"
+
+WORKDIR /work

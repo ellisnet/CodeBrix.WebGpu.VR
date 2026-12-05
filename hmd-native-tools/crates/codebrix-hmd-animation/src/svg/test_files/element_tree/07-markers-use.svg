@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="240" height="120" viewBox="0 0 240 120">
+  <defs>
+    <marker id="dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5"><circle cx="5" cy="5" r="5" fill="red"/></marker>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker>
+    <g id="pair"><rect id="pa" width="10" height="10"/><rect id="pb" x="12" width="10" height="10"/></g>
+  </defs>
+  <polyline id="zig" points="10,100 40,60 70,100 100,60" fill="none" stroke="black" stroke-width="2" marker-start="url(#arrow)" marker-mid="url(#dot)" marker-end="url(#arrow)"/>
+  <path id="curve" d="M120 100 C140 40 180 40 200 100 Q210 110 230 100" fill="none" stroke="blue" marker-mid="url(#dot)" marker-end="url(#dot)"/>
+  <polygon id="tri" points="130,20 170,20 150,50" fill="none" stroke="green" marker-mid="url(#dot)" marker-end="url(#dot)"/>
+  <use id="twice" href="#pair" x="10" y="10" transform="scale(1.5)"/>
+  <use id="missing" href="#nothing-here"/>
+  <a id="nested-link" xlink:href="#top" xlink:title="Top"><g id="in-link"><use id="pair-in-link" href="#pair" x="60" y="5"/></g></a>
+</svg>

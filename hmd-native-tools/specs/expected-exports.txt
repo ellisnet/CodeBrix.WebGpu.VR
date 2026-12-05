@@ -1,0 +1,154 @@
+# expected-exports.txt - the EXACT set of dynamic symbols libcodebrix_hmd.so exports (ABI 1.8).
+#
+# One symbol per line; '#' starts a comment line. linux/container-gate.sh compares the shipped
+# (stripped) file's defined dynamic symbols with this list and FAILS the build on anything
+# missing or extra (no Rust std or crate symbol may leak out of the library).
+#
+# The C interface is crates/codebrix-hmd/include/codebrix_hmd.h, ABI version 1.8: functions #1-41 (+#8a
+# ending without freeing, ABI 1.7; +#25a the play space's altitude, ABI 1.8),
+# #42 (+#42a), #43, #44 (+#44a model sets), #45-#71 (+#48a, #71a), #72-#104 (+#81a, #99a stereo panel pictures, #103b a stereo shift's state), #105-#111 (+#105a-f
+# drawing fonts, resources and live pictures), #113a, #113b, #115a, #120a, #121, #121a, #122 and #123-#127 (ABI 1.4: the loading display, the
+# application's font for the library's own text, a font's axes) of the header's function list (library,
+# sessions, frames, events, statistics, batches, play space and locomotion, controllers, activation
+# and menu, fonts and text, textures, models, instances, levels of detail, animation, meshes and
+# materials, the scene's look, effects, water, panels, ray casts, 2D drawings and their services,
+# the headless step). When a function is added to the header (and to
+# crates/codebrix-hmd/src/), add it here in the same change, and to linux/smoke-test.c's list.
+cbhmd_abi_version
+cbhmd_activation_set
+cbhmd_anim_command
+cbhmd_anim_player_set
+cbhmd_anim_states_read
+cbhmd_animated_texture_create
+cbhmd_animated_texture_loop_set
+cbhmd_batch_begin
+cbhmd_batch_commit
+cbhmd_bloom_set
+cbhmd_build_info
+cbhmd_capture_eyes
+cbhmd_controllers_realign
+cbhmd_destroy
+cbhmd_detail_from_edges
+cbhmd_drawing_clock_read
+cbhmd_drawing_clock_set
+cbhmd_drawing_create
+cbhmd_drawing_debug_counts
+cbhmd_drawing_font_create
+cbhmd_drawing_live_release
+cbhmd_drawing_live_set
+cbhmd_drawing_live_write
+cbhmd_drawing_ownership_map
+cbhmd_drawing_render
+cbhmd_drawing_resource_release
+cbhmd_drawing_resource_set
+cbhmd_drawing_scene_set
+cbhmd_drawing_text
+cbhmd_effect_state_read
+cbhmd_environment_create
+cbhmd_environment_create_procedural
+cbhmd_environment_info
+cbhmd_events_poll
+cbhmd_eye_height_set
+cbhmd_fade_set
+cbhmd_fog_set
+cbhmd_font_axes
+cbhmd_font_create
+cbhmd_font_glyph_outline
+cbhmd_font_glyphs
+cbhmd_font_info
+cbhmd_font_metrics
+cbhmd_frame_latest
+cbhmd_frame_wait
+cbhmd_geometry
+cbhmd_glow_layer_create
+cbhmd_glow_layer_options_set
+cbhmd_glow_layer_set
+cbhmd_ground_create
+cbhmd_ground_use
+cbhmd_headless_step
+cbhmd_instance_anchor_set
+cbhmd_instance_bounds_read
+cbhmd_instance_create_mesh
+cbhmd_instance_create_model
+cbhmd_instance_flags_set
+cbhmd_instance_look_set
+cbhmd_instance_material_set
+cbhmd_instance_morph_weights_set
+cbhmd_instance_node_visibility_set
+cbhmd_instance_pose_override_set
+cbhmd_instance_pose_read
+cbhmd_instance_world_set
+cbhmd_interface_font_set
+cbhmd_last_error
+cbhmd_lighting_set
+cbhmd_loading_begin
+cbhmd_loading_end
+cbhmd_loading_state
+cbhmd_local_lights_set
+cbhmd_locomotion_set
+cbhmd_lod_create
+cbhmd_lod_state_read
+cbhmd_lod_update
+cbhmd_log_level_set
+cbhmd_lottie_warnings
+cbhmd_material_create
+cbhmd_material_update
+cbhmd_menu_close
+cbhmd_menu_enabled_set
+cbhmd_menu_set
+cbhmd_mesh_create
+cbhmd_model_create
+cbhmd_model_material_texture_set
+cbhmd_model_material_texture_transform_set
+cbhmd_model_set_create
+cbhmd_panel_create
+cbhmd_panel_drawing_attach
+cbhmd_panel_pixels_set
+cbhmd_panel_pixels_stereo_set
+cbhmd_panel_place
+cbhmd_panel_stereo_state
+cbhmd_panel_sprites_set
+cbhmd_panel_text_set
+cbhmd_panel_texture_set
+cbhmd_panel_visible_set
+cbhmd_particles_burst
+cbhmd_particles_configure
+cbhmd_particles_create
+cbhmd_particles_reset
+cbhmd_playspace_altitude_set
+cbhmd_playspace_place_head
+cbhmd_playspace_set
+cbhmd_profile_validate
+cbhmd_quality_set
+cbhmd_ray_cast
+cbhmd_recentre
+cbhmd_resource_status
+cbhmd_session_close
+cbhmd_session_end
+cbhmd_session_info
+cbhmd_session_open
+cbhmd_session_open_headless
+cbhmd_session_state
+cbhmd_settings_get
+cbhmd_settings_set
+cbhmd_shadows_set
+cbhmd_sky_set
+cbhmd_statistics_get
+cbhmd_svg_info
+cbhmd_svg_part_bounds
+cbhmd_text_paragraph
+cbhmd_text_shape
+cbhmd_text_texture_create
+cbhmd_texture_create
+cbhmd_texture_update
+cbhmd_tone_mapping_set
+cbhmd_vignette_set
+cbhmd_walk_area_set
+cbhmd_water_mask_create
+cbhmd_water_reflection_environment_set
+cbhmd_water_surface_create
+cbhmd_water_surface_update
+cbhmd_wave_field_configure
+cbhmd_wave_field_create
+cbhmd_wave_field_disturb
+cbhmd_wave_field_reset

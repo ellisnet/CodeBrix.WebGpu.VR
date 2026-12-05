@@ -1,0 +1,123 @@
+================================================================================
+hmd-native-tools/BUILD-PROVENANCE.txt
+what was actually built, by what, and with what result
+================================================================================
+
+WHY THIS FILE EXISTS
+--------------------------------------------------------------------------------
+A binary in a package is anonymous. This file is how anyone later can tell which
+native library came from which source, which toolchain and which build machine.
+Every time a binary is adopted into ../src/CodeBrix.WebGpu.VR.LinuxX64/runtimes/
+<rid>/native/, its entry here is updated from that build's
+output/<rid>/BUILD-INFO.txt (README.txt, THE SHIPPED LIBRARY).
+
+Common to every entry below
+--------------------------------------------------------------------------------
+  Source          : this folder's Cargo workspace; the shipped library is the
+                    cdylib of crates/codebrix-hmd (C interface
+                    crates/codebrix-hmd/include/codebrix_hmd.h, exports
+                    specs/expected-exports.txt), depending on
+                    codebrix-hmd-session and through it on codebrix-hmd-runtime,
+                    codebrix-hmd-animation (the 2D drawings) and every library
+                    crate except codebrix-hmd-audio. wgpu 29.0.3
+                    (exactly; Cargo.toml pins the wgpu crates with "=").
+  Crates          : every third-party crate from vendor/ (Cargo.lock is the pin;
+                    .cargo/config.toml replaces crates.io with vendor/ and sets
+                    net.offline). Every build: --locked --offline; nothing is
+                    fetched, there is no cargo cache volume.
+  Pins            : linux/pins.env (every value is echoed into BUILD-INFO.txt).
+  Build machine   : the container image codebrix-hmd-build-x86_64
+                    (linux/Containerfile.x86_64) = the digest-pinned
+                    manylinux_2_28_x86_64 image + rustup + Rust 1.100.0 (minimal
+                    profile, x86_64-unknown-linux-gnu only). Building the image is
+                    the only step that used the network.
+  Profile         : release (workspace Cargo.toml: opt-level 3, debug true, no
+                    LTO, panic unwind); stripped by container-build.sh
+                    (--strip-unneeded), never by cargo; the unstripped twin is
+                    kept in unstripped/<rid>/.
+  Build stamp     : "source <16 hex digits>" in cbhmd_build_info() = the
+                    start of the source tree hash below (Cargo.toml, Cargo.lock,
+                    .cargo/config.toml and crates/ of this folder). A library
+                    built from any other source state says so.
+
+--------------------------------------------------------------------------------
+linux-x64   libcodebrix_hmd.so   (CURRENT)
+--------------------------------------------------------------------------------
+  Built by        : linux/build.sh -> container-build.sh (compile, podman run
+                    --network none in codebrix-hmd-build-x86_64) +
+                    container-gate.sh (gate, podman run --network none in the
+                    pinned base image)
+  Host            : an x86-64 Linux development machine (LMDE 7, Debian 13
+                    based), podman 5.4.2; the host's own Rust and C toolchains
+                    were not used
+  Compiled        : 2026-12-04 06:34:24 UTC (51 s in the container; 139 crates);
+                    built a second time from scratch right after (ADOPT=0)
+  Base image      : quay.io/pypa/manylinux_2_28_x86_64:2026.07.19-1
+                    @sha256:a61875a2f84cab7df8de222ff12cabc08ff86eb4ad402ac90ba7bdaed9600cca
+                    (AlmaLinux 8.10, glibc 2.28, GCC 14.2.1, GNU ld 2.41)
+  Build image     : codebrix-hmd-build-x86_64, image id
+                    c56f7569fc0036d040c39866b1cb656770b77e35ac5182a8e49219c33ebba223
+  Toolchain       : rustc 1.100.0 (commit 0ef1bc386059596dada8fb65b50425aab2ea637a),
+                    cargo 1.100.0, rustup 1.29.3; linker driver cc (GCC 14.2.1)
+  Rust flags      : --remap-path-prefix=/work/hmd-native-tools=hmd-native-tools
+  Source tree     : sha256 505a1fdd0fdd2c190ec285e3b35ffdeaebe06e60a482a4d5edb434b871046419
+  Vendored set    : sha256 4bd733b9d187ef75ef4bc6ca9b1f330ca5d785a684879eaec292ea0f6c9e28aa
+                    (179 crate folders)
+  Cargo.lock      : sha256 dc0c01e73a64f89efc8f468192806b89eb4f1b8574403555f270a51bd260078c
+  Build info      : codebrix-hmd 0.1.0; wgpu 29.0.3; target
+                    x86_64-unknown-linux-gnu; profile release; build source
+                    505a1fdd0fdd2c19
+  ABI version     : 1.8 (65544): ABI 1.7 plus #25a cbhmd_playspace_altitude_set
+                    (the play space's ALTITUDE, the height of its floor above
+                    the world floor, set apart from everything else that moves
+                    the play space; CbhmdFrame grows to 360 bytes with the
+                    altitude it was drawn at) - 138 exports. Also in this build:
+                    a recentre keeps the altitude, panels following the gaze
+                    and an open menu move with it at once. (ABI 1.7 added #8a
+                    cbhmd_session_end; the 1.7 entry's other changes: headless
+                    steps apply every queued batch, headless sessions never wait
+                    for the maintainers' live-test marker, external nested SVG
+                    documents, the SVG hit-region records, the LED release.)
+  Result          : 17549440 bytes stripped, sha256
+                    3cc53e6694d4eefc510bd9d9ef1e0f3993fe9aa99a697b9ac770e416b27dd0a2
+                    unstripped twin 115662200 bytes, sha256
+                    411d5a9851408c0d256d3f548473437ab72beeab3ab3af565e18b4c93a28e1a7
+                    build-id 54460b9788b4f9453ff2aa1cbf83e3bd6554c666 (both)
+  Gate            : PASSED - x86-64 ELF64 shared object, SONAME
+                    libcodebrix_hmd.so; exports exactly the 138 functions of
+                    specs/expected-exports.txt, no Rust symbols; highest GLIBC
+                    symbol version 2.28; NEEDED ld-linux-x86-64.so.2 libc.so.6
+                    libdl.so.2 libgcc_s.so.1 libm.so.6 libpthread.so.0; ldd -r
+                    clean; GNU_STACK RW; no TEXTREL; no RPATH/RUNPATH; no machine
+                    path embedded (file and the twin's debug information);
+                    network off and the cargo home clean before and after; 0
+                    warnings; licence text exact; smoke test (header compiled
+                    with its layout asserts, every function resolved, ABI 1.8, a
+                    headless session without a GPU opened, stepped, batched,
+                    lifted to an altitude reported in its next frame, given
+                    panels, stereo pictures and drawings, text, a mesh, a
+                    material, an instance, the lighting, the effects, a 2D
+                    drawing on a panel, a geometry service and the loading
+                    display; an inputs-only session; bad arguments refused;
+                    ended without being freed, twice, then closed, on the glibc
+                    2.28 userland) 61 checks passed.
+  Link probe      : the whole VR runtime linked (examples/link_probe.rs): NEEDED
+                    ld-linux-x86-64.so.2 libc.so.6 libdl.so.2 libgcc_s.so.1
+                    libm.so.6 libpthread.so.0; highest GLIBC 2.28; runs on the
+                    base image.
+  Licence beside  : LICENSE-CodeBrixHmd.txt, sha256
+                    58f9878bda532f0778eb3ab8cd28e6c0d6d9bf20569873efc92c0596856688d8
+                    (105 crates in the library's graph; PART 2 now also carries
+                    THIRD-PARTY-NOTICES.txt section 14, the three tone curves)
+  Reproducibility : PROVEN for this entry: the second build from scratch
+                    (ADOPT=0) gave a BYTE-IDENTICAL library and unstripped twin.
+                    DIFFERENT from the library adopted before (1220cb3f...), as
+                    expected: the source changed (comments throughout; the tone
+                    shader's provenance comment; bounds and bookkeeping fixes: the
+                    wave mask's size checked, the detail map's copy bounded by
+                    the caller's buffer, the GPU error registry releasing a
+                    closed session's device, the blob mask of the controller
+                    search past 64 blobs, the controllers' raw-report ring, the
+                    controller-frame settings returned as sent, the motion
+                    sensor noise fallback read as the profile reads it). ABI
+                    unchanged (1.8, 138 exports).

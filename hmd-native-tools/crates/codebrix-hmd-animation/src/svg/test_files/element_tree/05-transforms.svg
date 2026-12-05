@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="-50 -50 200 200" preserveAspectRatio="xMidYMid meet">
+  <g id="spin" transform="rotate(45) translate(20 0)">
+    <rect id="sq" x="0" y="0" width="40" height="40" transform="skewX(10)"/>
+    <g id="empty-group"/>
+    <g id="deep" transform="matrix(1 0 0 1 5 5)"><circle id="ci" cx="10" cy="10" r="5"/></g>
+  </g>
+  <style>rect { fill: orange; }</style>
+  <metadata>made by hand</metadata>
+</svg>

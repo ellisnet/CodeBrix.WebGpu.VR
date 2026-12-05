@@ -1,0 +1,20 @@
+[package]
+name = "codebrix-hmd-gpu"
+description = "The GPU base of the VR renderers: the device the runtime opened, error forwarding, drawing clocks and named time points, the maths types, and text (fonts from bytes, shaping, measuring, paragraphs, glyph rasterising, a glyph atlas and its upload, text images)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+wgpu.workspace = true
+# The maths types; `bytemuck` so that they upload to buffers as bytes.
+glam = { workspace = true, features = ["bytemuck"] }
+bytemuck.workspace = true
+# Text: shaping and glyph outlines through its own font reader (read-fonts, re-exported as
+# harfrust::font). Default features (std). Fonts are BYTES the application hands over, never a
+# system font.
+harfrust.workspace = true
+# Text: glyph outlines rasterised into coverage. Default features (std; `libm` off).
+ab_glyph_rasterizer.workspace = true

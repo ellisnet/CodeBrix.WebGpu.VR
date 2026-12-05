@@ -1,0 +1,39 @@
+[package]
+name = "codebrix-hmd-animation"
+description = "Real-time 2D drawing and animation for VR panels: the drawing session of CodeBrix.WebGpu.VR.Animation (layers, shapes, fills, strokes, paths, text, keyframe tracks and bindings, camera, timelines, images and sprites, effects, masks, frame operations, transitions, noise, particles, text blocks, captions, formations, path trains, staggers, SVG and Lottie documents, brush strokes and painting plans, ownership maps, 2D water, safe areas, the debug overlay), described as plain data and drawn on the GPU into a texture of a chosen size once per frame, when it changed"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+# The GPU base: the device the runtime opened (or a headless one for tests), wgpu itself
+# (exactly 29.0.3), the glyph atlas and coverage rasteriser of text, and the named time points
+# of a drawing clock.
+codebrix-hmd-gpu.workspace = true
+wgpu.workspace = true
+# Curves: flattening, stroke expansion with joins, caps, miter limit and dashes, arc length,
+# affine transforms (the version velato 0.12.0 brings).
+kurbo.workspace = true
+# The brush, gradient, image, blend-mode and fill-rule vocabulary of the renderer (velato speaks
+# it too); brings the `color` crate.
+peniko.workspace = true
+# Text: shaping (kerning, ligatures, contextual forms) and glyph outlines through its own font
+# reader. Fonts are BYTES the application hands over, never a system font.
+harfrust.workspace = true
+# Path combining (union, intersection, difference, exclusive-or, simplify; outlines of strokes
+# and offsets) on its integer overlay. Default features (none): no rayon, no serde.
+i_overlay.workspace = true
+# SVG documents: parsing, static CSS, use/defs and paint servers resolved into a tree, SVG text
+# laid out into paths with fonts from bytes. Default features OFF, `text` ON: no system fonts, no
+# memory-mapped fonts, no svgz, no image decoding. svgtypes is the value parser usvg brings (the
+# SMIL and CSS animation reader uses it).
+usvg.workspace = true
+svgtypes.workspace = true
+# Lottie documents read into velato's composition and evaluated per frame through its
+# RenderSink trait. Default features OFF (its `vello` feature would bring vello and its tree).
+# serde_json is the JSON reader velato brings: documents are checked as JSON before velato
+# reads them.
+velato.workspace = true
+serde_json.workspace = true

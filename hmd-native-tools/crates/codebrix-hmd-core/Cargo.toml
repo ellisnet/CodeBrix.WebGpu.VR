@@ -1,0 +1,11 @@
+[package]
+name = "codebrix-hmd-core"
+description = "Headset-model-independent types: device trait, calibration data, orientation tracking"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+glam.workspace = true

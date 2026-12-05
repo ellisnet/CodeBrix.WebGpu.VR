@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "samsung-hmd-odyssey-plus-paper",
+  "name": "Samsung HMD Odyssey+ (UNTESTED PAPER PROFILE)",
+  "manufacturer": "Samsung",
+  "model": "Samsung HMD Odyssey+ (800ZAA) - UNTESTED PAPER PROFILE, NOT A CLAIM OF SUPPORT",
+  "protocolFamily": "wmr",
+  "status": "untested",
+  "statusText": "UNTESTED - NOT A CLAIM OF SUPPORT. A test fixture of the profile loader, written only from the permissively licensed reference code (Monado and OpenHMD, both BSL-1.0) and never run on an Odyssey+. It shows which fields a second model of the family needs; the fields the references do not give are left out (see the notes). The library refuses to open it: its cameras use the bulk transport and its controllers the headset tunnel, neither of which this library implements.",
+  "headset": {
+    "sensorDevice": {
+      "bus": "usb",
+      "vendorId": "045e",
+      "productId": "0659",
+      "description": "Microsoft \"HoloLens Sensors\": motion sensor, stored calibration, tracking cameras, tunnelled controllers"
+    },
+    "controlDevice": {
+      "bus": "usb",
+      "vendorId": "04e8",
+      "productId": "7312",
+      "description": "Samsung headset control device"
+    },
+    "calibrationNames": [
+      "Samsung Windows Mixed Reality 800ZAA"
+    ],
+    "motionSensor": {
+      "procedure": "wmr-hololens-sensors"
+    },
+    "controlReports": {
+      "wearSensor": {
+        "reportId": 1,
+        "length": 2,
+        "byte": 1
+      },
+      "lensSeparation": {
+        "reportId": 1,
+        "length": 4,
+        "byte": 2,
+        "bits": 16,
+        "preferDescriptor": true
+      },
+      "statusReportId": 5
+    },
+    "activation": [
+      { "op": "wait", "ms": 300 },
+      { "op": "readFeature", "device": "control", "reportId": 22, "length": 64 },
+      { "op": "readFeature", "device": "control", "reportId": 21, "length": 64 },
+      { "op": "readFeature", "device": "control", "reportId": 20, "length": 64 }
+    ],
+    "screenOn": [
+      { "op": "sendFeature", "device": "control", "bytes": "12 01" },
+      { "op": "wait", "ms": 3000 }
+    ],
+    "screenOff": [
+      { "op": "sendFeature", "device": "control", "bytes": "12 00" }
+    ]
+  },
+  "display": {
+    "output": {
+      "edid": { "manufacturer": "SEC", "monitorName": "SEC144A" }
+    },
+    "nativeMode": { "width": 2880, "height": 1600 },
+    "eyeLayout": "sideBySideLeftEyeLeft",
+    "scanout": "rollingTopToBottom"
+  },
+  "calibration": {
+    "source": "device",
+    "procedure": "wmr-stored-calibration"
+  },
+  "cameras": {
+    "frameTransport": "usbBulk",
+    "commandChannel": { "interface": 3, "endpoint": 5 },
+    "frameLayout": "wmr-side-by-side",
+    "metadataRow": {
+      "size": 90,
+      "exposure": 6,
+      "sequence": 89
+    }
+  },
+  "controllers": {
+    "connection": "headsetTunnel",
+    "calibration": {
+      "source": "device",
+      "procedure": "wmr-controller-firmware"
+    }
+  },
+  "notes": {
+    "statusText": "UNTESTED: nothing in this file was run on the hardware.",
+    "headset.sensorDevice": "FROM THE REFERENCE (Monado wmr_common.h and wmr_prober.c): the HoloLens Sensors device of every WMR headset.",
+    "headset.controlDevice": "FROM THE REFERENCE (Monado wmr_common.h: ODYSSEY_PLUS_PID 0x7312). Whether its input devices should be hidden from the desktop is not known: hideInputFromDesktop is left out.",
+    "headset.calibrationNames": "FROM THE REFERENCE (Monado wmr_hmd.c headset_map; OpenHMD wmr.c compares the stored name with it).",
+    "headset.controlReports": "FROM THE REFERENCE (Monado control_ipd_value_decode): report 1 carries the proximity byte and, in its 4-byte form, a 16-bit IPD value; Monado keeps the raw value and states no range, so the lens separation's millimetre range is left out (taken from the device's report descriptor if it declares one). Volume buttons are not described by the references: left out. Report 5 is Monado's device status report (seen on the Reverb G1).",
+    "headset.activation": "FROM THE REFERENCE (Monado wmr_hmd_activate_odyssey_plus): 300 ms, then feature reports 0x16, 0x15, 0x14 of 64 bytes, read unconditionally.",
+    "headset.screenOn": "FROM THE REFERENCE (Monado wmr_hmd_screen_enable_odyssey_plus, and the 3 s Monado waits after activation for the display to be enumerated).",
+    "display.output.edid": "FROM THE REFERENCE (Monado comp_settings.h lists the display name \"SEC144A\" for the Odyssey+). The EDID product code is not given: left out.",
+    "display.nativeMode": "FROM THE REFERENCE (OpenHMD wmr.c: two 1440 x 1600 OLED panels for the model storing \"800ZAA\"). The refresh rate is not given: left out (the highest the output offers at this size).",
+    "display.scanout": "FROM THE REFERENCE (Monado get_compositor_info_wmr: rolling, top to bottom, for both Samsung models).",
+    "cameras.frameTransport": "FROM THE REFERENCE: Monado reads every WMR model's cameras by bulk transfers; whether the Odyssey+ also offers the USB video interface is not known.",
+    "cameras.metadataRow": "FROM THE REFERENCE: Monado reads only the exposure (bytes 6-7) and the frame counter (byte 89). Gain, image size, frame and line lengths, the pixel clock and the frame rates are not given: left out. Which frames are controller frames, their order and their camera ids are not given either: controllerFrames is left out.",
+    "controllers.connection": "FROM THE REFERENCE (Monado wmr_hmd.c: the Odyssey+ and the Reverb G2 pass their controllers' reports through the headset). The controllers' identifiers are reported by the headset at run time; their report layout, buttons, battery scale and LED behaviour are not given for this model: left out.",
+    "controllers.calibration": "FROM THE REFERENCE: Monado reads tunnelled controllers' stored calibration with the same firmware exchange."
+  }
+}

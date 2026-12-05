@@ -1,0 +1,24 @@
+[package]
+name = "codebrix-hmd-graphics"
+description = "The retained 3D scene of the VR runtime, drawn for two eyes: meshes and lit materials, models read from CBMD model-data blobs (PBR, skinning, node animation, levels of detail, paced loading), the animation player, lighting, shadows, environments, sky, fog, ground, fade, HDR and bloom, glows, GPU particles, animated textures, sprite canvases, water, and single-pass stereo (multiview)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+codebrix-hmd-gpu.workspace = true
+wgpu.workspace = true
+glam = { workspace = true, features = ["bytemuck"] }
+bytemuck.workspace = true
+
+[dev-dependencies]
+# The GPU proofs build the headset's eye views as the runtime does: the Samsung HMD Odyssey's
+# profile (panel size) and the development headset's stored calibration (lens optics), read
+# with the crates that own those formats. The runtime itself is not needed for that.
+codebrix-hmd-core.workspace = true
+codebrix-hmd-wmr.workspace = true
+codebrix-hmd-profile = { workspace = true, features = ["testing"] }
+# Shader validation in the unit tests (the WGSL front end wgpu itself compiles with).
+naga = { workspace = true, features = ["wgsl-in"] }

@@ -1,0 +1,27 @@
+[package]
+name = "codebrix-hmd-tool"
+description = "Command-line tool for probing and exercising a headset"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+# The command keeps its short name.
+[[bin]]
+name = "hmd-tool"
+path = "src/main.rs"
+
+[dependencies]
+codebrix-hmd-core.workspace = true
+codebrix-hmd-profile.workspace = true
+codebrix-hmd-wmr.workspace = true
+codebrix-hmd-record.workspace = true
+codebrix-hmd-vio.workspace = true
+codebrix-hmd-tracking.workspace = true
+codebrix-hmd-constellation.workspace = true
+codebrix-hmd-audio.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+codebrix-hmd-profile = { workspace = true, features = ["testing"] }

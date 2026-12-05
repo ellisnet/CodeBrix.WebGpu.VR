@@ -1,0 +1,12 @@
+# Every third-party crate comes from vendor/ beside this folder, never from crates.io or
+# from the user's cargo registry cache. README.txt (VENDORED CRATES) says how vendor/ is
+# made and how to regenerate it when a crate is bumped.
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"
+
+# Never touch the network, even if --offline is forgotten.
+[net]
+offline = true

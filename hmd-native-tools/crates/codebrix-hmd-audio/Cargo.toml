@@ -1,0 +1,12 @@
+[package]
+name = "codebrix-hmd-audio"
+description = "Positional headphone audio for the headset: PulseAudio-protocol output, binaural spatialisation, procedurally generated game sounds"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+glam.workspace = true
+pulseaudio.workspace = true

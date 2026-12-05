@@ -1,0 +1,12 @@
+[package]
+name = "codebrix-hmd-vision"
+description = "Image processing for inside-out tracking: image pyramids, corner detection and Lucas-Kanade point tracking"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+codebrix-hmd-core.workspace = true
+glam.workspace = true

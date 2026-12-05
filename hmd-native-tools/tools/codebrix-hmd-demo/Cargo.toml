@@ -1,0 +1,26 @@
+[package]
+name = "codebrix-hmd-demo"
+description = "Head-tracked, lens-corrected stereo demo scene on the headset"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+# The command keeps its short name.
+[[bin]]
+name = "hmd-demo"
+path = "src/main.rs"
+
+[dependencies]
+codebrix-hmd-core.workspace = true
+codebrix-hmd-profile.workspace = true
+codebrix-hmd-wmr.workspace = true
+codebrix-hmd-display.workspace = true
+codebrix-hmd-record.workspace = true
+codebrix-hmd-tracking.workspace = true
+codebrix-hmd-vio.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+codebrix-hmd-profile = { workspace = true, features = ["testing"] }

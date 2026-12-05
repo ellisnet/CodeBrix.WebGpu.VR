@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="300" height="200" viewBox="0 0 300 200">
+  <a id="link" xlink:href="textedit://file.tex:12" xlink:title="Go to source" target="_blank">
+    <path id="tri" d="M10 10 L60 10 L60 40 Z" fill="green"/>
+    <rect id="box" x="100" y="60" width="80" height="30" fill="orange"
+          transform="rotate(30 140 75)"/>
+  </a>
+</svg>

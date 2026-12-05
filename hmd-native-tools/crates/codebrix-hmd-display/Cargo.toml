@@ -1,0 +1,23 @@
+[package]
+name = "codebrix-hmd-display"
+description = "Owns a headset's panel: RandR output lease, wgpu DRM surface, stereo frame loop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+codebrix-hmd-core.workspace = true
+codebrix-hmd-profile.workspace = true
+x11rb.workspace = true
+wgpu.workspace = true
+wgpu-core.workspace = true
+wgpu-hal.workspace = true
+wgpu-types.workspace = true
+naga.workspace = true
+wgpu-naga-bridge.workspace = true
+wgpu-core-deps-windows-linux-android.workspace = true
+
+[dev-dependencies]
+codebrix-hmd-profile = { workspace = true, features = ["testing"] }

@@ -1,0 +1,19 @@
+[package]
+name = "codebrix-hmd-vio"
+description = "Visual-inertial odometry: six-degrees-of-freedom head tracking from the head-tracking cameras and the motion sensor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+codebrix-hmd-core.workspace = true
+codebrix-hmd-profile.workspace = true
+codebrix-hmd-record.workspace = true
+codebrix-hmd-wmr.workspace = true
+codebrix-hmd-vision.workspace = true
+glam.workspace = true
+
+[dev-dependencies]
+codebrix-hmd-profile = { workspace = true, features = ["testing"] }

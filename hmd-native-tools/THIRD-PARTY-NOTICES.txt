@@ -1,0 +1,2320 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+
+This workspace contains code ported or adapted from third-party open-source
+projects, and it depends on third-party Rust crates. This file lists, for
+every Rust source file that contains such code, where it came from, who holds
+the copyright and under which licence it is used, followed by the licence
+texts and the list of crates in Cargo.lock.
+
+Unless a section below says otherwise, everything else in this workspace was
+written for this project.
+
+
+1. MONADO
+
+   Project:     Monado, an open-source OpenXR runtime
+   Repository:  https://gitlab.freedesktop.org/monado/monado
+   Commit:      af5f17c441edfd145ceabe02d36177ecdf19de5f
+   Licence:     Boost Software License 1.0 (BSL-1.0), full text in section 4.
+                Every Monado file named below carries the header line
+                "SPDX-License-Identifier: BSL-1.0".
+
+   The Windows Mixed Reality protocol knowledge in crates/codebrix-hmd-wmr comes from
+   Monado's WMR driver. Per Rust file:
+
+   1.1 crates/codebrix-hmd-wmr/src/protocol.rs
+       Taken: ported code and protocol facts.
+       - src/xrt/drivers/wmr/wmr_protocol.h
+           Copyright 2018, Philipp Zabel.
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2021, Collabora, Ltd.
+         Report numbers of the HoloLens Sensors and companion devices, the
+         497/381-byte report size, the 100 ns tick length, the IMU-on output
+         report {0x02, 0x07}, the debug-message magic "Dlo+", the layout of
+         struct hololens_sensors_packet and of struct wmr_config_header.
+       - src/xrt/drivers/wmr/wmr_protocol.c
+           Copyright 2018, Philipp Zabel.
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2021, Collabora, Ltd.
+         vec3_from_hololens_gyro / vec3_from_hololens_accel: the scaling of
+         raw gyroscope (sum of eight values * 0.001 * 0.125) and accelerometer
+         (raw * 0.001) readings.
+       - src/xrt/drivers/wmr/wmr_common.h
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2023, Collabora, Ltd.
+         Microsoft vendor id 0x045e and HoloLens Sensors product id 0x0659.
+       - src/xrt/drivers/wmr/wmr_hmd.c
+           Copyright 2018, Philipp Zabel.
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2023, Collabora, Ltd.
+         hololens_sensors_decode_packet (field order of the sensor report),
+         hololens_handle_debug (debug report layout), control_ipd_value_decode
+         (the generic 2/4-byte IPD report layout).
+
+   1.2 crates/codebrix-hmd-wmr/src/config_key.rs
+       Taken: constant table, and ported code.
+       - src/xrt/drivers/wmr/wmr_config_key.h
+           Copyright 2021 Jan Schmidt.
+         The 1024-byte table wmr_config_key, copied byte for byte (see
+         section 3 for its provenance).
+       - src/xrt/drivers/wmr/wmr_hmd.c (wmr_read_config)
+           Copyright 2018, Philipp Zabel.
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2023, Collabora, Ltd.
+         The de-obfuscation: XOR of the bytes from json_start + 2 for
+         json_size - 2 bytes with the repeating table.
+
+   1.3 crates/codebrix-hmd-wmr/src/readout.rs
+       Taken: ported code and protocol facts.
+       - src/xrt/drivers/wmr/wmr_hmd.c (wmr_config_command_sync,
+         wmr_read_config_part, wmr_read_config_raw, wmr_read_config)
+           Copyright 2018, Philipp Zabel.
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2023, Collabora, Ltd.
+         The configuration read-out sequence: 64-byte commands {0x02, type},
+         33-byte replies starting 0x02; 0x0b, then 0x06 (metadata, first two
+         bytes the little-endian data size) or 0x04 (data), then 0x08 until
+         the reply's second byte is 0x02, collecting buf[2] bytes from buf[3].
+
+   1.4 crates/codebrix-hmd-wmr/src/config.rs
+       Taken: ported code.
+       - src/xrt/drivers/wmr/wmr_config.c
+           Copyright 2021, Jan Schmidt.
+         wmr_hmd_config_parse and its helpers (displays, distortion channels,
+         inertial sensors, cameras; which JSON keys are read and how, for
+         example the constant coefficients of the temperature models), and
+         wmr_config_precompute_transforms (the conversion of sensor readings
+         into the right-handed +Y up, -Z forward convention).
+       - src/xrt/drivers/wmr/wmr_config.h
+           Copyright 2021 Jan Schmidt.
+         The structure of the parsed configuration (eye, inertial sensor,
+         camera and transform records, the 15-value Rational6KT layout).
+
+   1.5 crates/codebrix-hmd-wmr/src/device.rs
+       Taken: adapted code and protocol facts.
+       - src/xrt/drivers/wmr/wmr_hmd.c (hololens_sensors_read_packets,
+         hololens_handle_sensors_all, control_read_packets,
+         control_ipd_value_decode, hololens_sensors_enable_imu,
+         wmr_hmd_activate_odyssey_plus, wmr_hmd_screen_enable_odyssey_plus)
+           Copyright 2018, Philipp Zabel.
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2023, Collabora, Ltd.
+         Dispatch of input reports by report number, the order in which the
+         calibration is applied to each motion sample (mixing matrix, then
+         bias, then rotation into the output frame), reporting proximity and
+         IPD only when they change, switching the motion sensor on, and the
+         activation and screen commands.
+
+   1.6 crates/codebrix-hmd-wmr/src/control.rs and the Samsung HMD Odyssey
+       headset profile (src/CodeBrix.WebGpu.VR.SamsungOdyssey/Profiles/
+       samsung-hmd-odyssey.profile.json: its identifiers, calibration names,
+       activation and screen command lists)
+       Taken: protocol facts.
+       - src/xrt/drivers/wmr/wmr_common.h
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2023, Collabora, Ltd.
+         Samsung vendor id 0x04e8 and Odyssey product id 0x7310.
+       - src/xrt/drivers/wmr/wmr_hmd.c (headset_map,
+         wmr_hmd_activate_odyssey_plus, wmr_hmd_screen_enable_odyssey_plus)
+           Copyright 2018, Philipp Zabel.
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2023, Collabora, Ltd.
+         The stored model names, and the Odyssey activation (300 ms pause,
+         feature reads 0x16, 0x15, 0x14 with 64-byte buffers) and screen
+         commands (feature report {0x12, 0x01} on, {0x12, 0x00} off).
+
+   1.7 crates/codebrix-hmd-wmr/src/camera.rs and the Samsung HMD Odyssey
+       headset profile's cameras section
+       Taken: protocol facts. (Monado reads the camera images over USB bulk;
+       the Samsung HMD Odyssey (2017) delivers them through USB Video Class
+       instead, so Monado's transfer and de-framing code is not used.)
+       - src/xrt/drivers/wmr/wmr_camera.c
+           Copyright 2021, Jan Schmidt.
+           Copyright 2021, Philipp Zabel.
+           Copyright 2021, Jakob Bornecrantz.
+         The exposure-and-gain command (struct wmr_camera_gain_cmd: magic,
+         length, command 0x80, camera id, exposure, gain, camera id again)
+         and its destination, bulk endpoint 0x05 of interface 3; the default
+         exposure 6000 and gain 127; the layout of the combined frame (the
+         tracking cameras side by side below one extra metadata row,
+         compute_frame_size); the metadata fields read in img_xfer_cb
+         (exposure in bytes 6 and 7, frame counter in byte 89); the
+         interleaving of SLAM and controller-tracking frames.
+       - src/xrt/drivers/wmr/wmr_camera.h
+           Copyright 2021 Jan Schmidt.
+         The meaning of the exposure (microseconds) and gain values.
+       - src/xrt/drivers/wmr/wmr_protocol.h
+           Copyright 2018, Philipp Zabel.
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2021, Collabora, Ltd.
+         The "Dlo+" command magic and the exposure and gain limits
+         (WMR_MIN_EXPOSURE, WMR_MAX_EXPOSURE, WMR_MIN_GAIN, WMR_MAX_GAIN).
+       - src/xrt/drivers/wmr/wmr_config.h and wmr_config.c
+           Copyright 2021, Jan Schmidt.
+         The camera location numbers (HT0 0, HT1 1, DO0 2, DO1 3, HT2 4,
+         HT3 5) used as camera ids in commands, and each tracking camera's
+         region in the combined frame (to the right of the cameras before it,
+         one row down).
+       Not from Monado (measured on the hardware, see section 5): that ids 2
+       and 3 set the controller-tracking frames of HT0 and HT1, that the
+       device selects the target by the second camera-id field, and the
+       frame classification by metadata and frame order (FrameClassifier).
+
+   1.8 crates/codebrix-hmd-core/src/camera_model.rs
+       Taken: ported code.
+       - src/xrt/drivers/wmr/wmr_hmd.c (wmr_hmd_camera_project,
+         wmr_hmd_get_cam_calib, and the comment above
+         wmr_hmd_create_stereo_camera_calib)
+           Copyright 2018, Philipp Zabel.
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2023, Collabora, Ltd.
+         The Rational6KT lens distortion formula (rational radial factor,
+         tangential terms without OpenCV's factor 2), the scaling of the
+         normalised principal point and focal length by the image size, and
+         the description of the centre of distortion and the metric radius.
+         Applying the centre of distortion and the metric-radius limit, and
+         the inverse (unprojection), were written for this project, as was
+         the LensModel type (the same formula with its parameters converted
+         once, and the unprojection started from a nearby ray).
+       - src/xrt/drivers/wmr/wmr_config.h (struct wmr_distortion_6KT)
+           Copyright 2021 Jan Schmidt.
+         The meaning and order of the 15 lens parameters.
+
+   1.9 Monado files read as reference only (no code or text taken)
+       - src/xrt/drivers/wmr/wmr_prober.c
+           Copyright 2020-2021, N Madsen. Copyright 2020-2026, Collabora, Ltd.
+         Read to see how Monado picks the headset type and HID interfaces.
+         (Its controller search has since been adapted; see 1.16.)
+       - src/xrt/auxiliary/math/m_base.cpp
+           Copyright 2019, Collabora, Ltd.
+       - src/xrt/auxiliary/math/m_eigen_interop.hpp
+           Copyright 2019-2021, Collabora, Ltd.
+         Read to learn the storage order of matrices and the composition
+         order of poses that wmr_config.c relies on.
+       - src/xrt/auxiliary/util/u_distortion_mesh.h and u_distortion_mesh.c
+           Copyright 2019, Collabora, Ltd. (header);
+           Copyright 2019-2021, Collabora, Ltd. (implementation)
+         Read to describe correctly, in the doc comments of
+         crates/codebrix-hmd-core/src/calibration.rs, what the Polynomial3K
+         parameters and the display affine transform mean. (Code from
+         u_distortion_mesh.c has since been ported; see 1.10 and 1.11.)
+       - src/xrt/drivers/wmr/wmr_source.c
+           Copyright 2021, Collabora, Ltd.
+         Read to see how Monado relates camera time to motion-sensor time
+         (both are moved onto the host clock with an offset learned from the
+         motion sensor samples).
+       - src/xrt/drivers/wmr/wmr_hmd.c (wmr_hmd_fill_slam_cams_calibration)
+           Copyright lines as in 1.1.
+         Read to see how Monado forms the camera extrinsics for tracking.
+       All of these are BSL-1.0 as well.
+
+   1.10 crates/codebrix-hmd-core/src/optics.rs
+       Taken: ported code (the lens mapping) and an approach (field of view
+       from mapped panel edge points).
+       - src/xrt/auxiliary/util/u_distortion_mesh.c
+         (u_compute_distortion_poly_3k, u_compute_distortion_bounds_poly_3k)
+           Copyright 2019-2021, Collabora, Ltd.
+         The Polynomial3K mapping as Monado applies it, per colour channel:
+         the panel pixel's offset from that channel's distortion centre is
+         scaled by 1 + k1 r^2 + k2 r^4 + k3 r^6 (r measured in panel pixels),
+         and the inverse of the display's affine transform takes the result
+         to the normalised image plane (x/z, y/z) of the eye; and the idea of
+         deriving each eye's asymmetric field of view by mapping points on
+         the edge of the eye's panel area through that mapping for all three
+         channels and taking the extreme tangents.
+       - src/xrt/auxiliary/util/u_distortion_mesh.h (struct
+         u_poly_3k_eye_values, u_poly_3k_distortion_values)
+           Copyright 2019, Collabora, Ltd.
+         What the stored values mean (inverse affine transform from pixels to
+         the image plane; per-channel centre and k1..k3).
+       Written for this project, not taken from Monado: evaluating the
+       bounds over the whole visible area (the boundary of the visible circle
+       clipped by the eye's half of the panel, every half pixel) instead of
+       the four points of a crosshair through the distortion centre; the
+       numerical inverse of the mapping; the head frame halfway between the
+       eyes and the eye poses in it; the projection matrix.
+       - src/xrt/drivers/wmr/wmr_hmd.c (wmr_hmd_create, the loop calling
+         u_compute_distortion_bounds_poly_3k)
+           Copyright lines as in 1.1.
+         Read only, to see how Monado obtains the per-eye field of view.
+
+   1.11 crates/codebrix-hmd-display/src/distortion.rs
+       Taken: ported code (the lens mapping, in the WGSL shader).
+       - src/xrt/auxiliary/util/u_distortion_mesh.c
+         (u_compute_distortion_poly_3k)
+           Copyright 2019-2021, Collabora, Ltd.
+         The same per-channel Polynomial3K mapping as in 1.10, evaluated per
+         panel pixel on the GPU (Horner form of the radial factor, then the
+         inverse affine transform). The correction mesh, the reprojection,
+         the visible-area mask and the per-row interpolation for rolling
+         scan-out were written for this project.
+
+   1.12 the Samsung HMD Odyssey headset profile (display.scanout)
+       Taken: a hardware fact.
+       - src/xrt/drivers/wmr/wmr_hmd.c (get_compositor_info_wmr)
+           Copyright lines as in 1.1.
+         That the Samsung Odyssey panels are rolling-scan-out panels lit top
+         to bottom, the scan-out taking 1600 of the 1624 lines of a frame.
+         crates/codebrix-hmd-display/src/pacing.rs applies this generically (row times
+         from the mode's active and total lines); no code is taken there.
+
+   1.13 crates/codebrix-hmd-wmr/src/controller/protocol.rs
+       Taken: ported code and protocol facts (motion controllers).
+       - src/xrt/drivers/wmr/wmr_controller_og.c
+         (wmr_controller_og_packet_parse, vec3_from_wmr_controller_accel,
+         vec3_from_wmr_controller_gyro)
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2023, Collabora, Ltd.
+           Copyright 2020-2023, Jan Schmidt.
+         The layout of the original controllers' 44-byte status report
+         (button bits, 12-bit thumbstick axes, trigger, trackpad with 0xff
+         for "not touched", battery byte, 24-bit accelerometer, temperature,
+         24-bit gyroscope, 32-bit timestamp, 12 undecoded bytes), the scaling
+         of each value (thumbstick (raw - 0x7ff) / 0x7ff, trigger raw / 255,
+         trackpad (raw - 0x32) / 0x32, accelerometer raw / (98000 / 2),
+         gyroscope raw * 0.00001) and the extension of the 32-bit timestamp
+         across wraps.
+       - src/xrt/drivers/wmr/wmr_controller_protocol.h
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2021, Collabora, Ltd.
+         The status report number 0x01, the 100 ns tick, and the layouts of struct wmr_controller_fw_cmd (prefix
+         0x06, command, block, little-endian address, 64 bytes) and struct
+         wmr_controller_fw_cmd_response (78 bytes; command and block echoes,
+         bytes remaining, data length, up to 68 data bytes).
+       - src/xrt/drivers/wmr/wmr_controller_base.c (wmr_controller_base_init,
+         read_controller_fw_info)
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2023, Collabora, Ltd.
+           Copyright 2020-2023, Jan Schmidt.
+         The firmware command and block numbers, the reply codes, and the two
+         enable commands {0x06, 0x03, 0x01, 0x00, 0x02} (status reports) and
+         {0x06, 0x03, 0x02, 0xe1, 0x02} (motion sensor).
+       - src/xrt/drivers/wmr/wmr_common.h
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2023, Collabora, Ltd.
+         Product ids 0x065b (controller) and 0x065d (Samsung Odyssey
+         controller) and the product names "Motion controller - Left" and
+         "Motion controller - Right".
+       - src/xrt/drivers/wmr/wmr_protocol.h (read24)
+           Copyright lines as in 1.1.
+         Sign extension of the little-endian 24-bit values.
+
+   1.14 crates/codebrix-hmd-wmr/src/controller/firmware.rs
+       Taken: ported code.
+       - src/xrt/drivers/wmr/wmr_controller_base.c (wmr_controller_send_fw_cmd,
+         wmr_read_fw_block, read_controller_fw_info, read_controller_config,
+         wmr_controller_base_init)
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2023, Collabora, Ltd.
+           Copyright 2020-2023, Jan Schmidt.
+         The firmware exchange: the re-initialise and quiesce commands, the
+         250 ms reply timeout, skipping other reports while waiting, the
+         check of the command echo; reading a block (first request at
+         address 0xffffffff, size = bytes remaining + data length, further
+         requests at the number of bytes still missing, 10 ms apart); the
+         revision at offset 0x14 and calibration size at 0x34 of block 0, the
+         serial number at 0x84 (16 bytes) of block 3; the calibration JSON in
+         block 2 after a two-byte prefix, XOR-ed with the key table of 1.2
+         from its first byte. The overall deadlines, size caps and the
+         tolerance of replies of other sizes were written for this project.
+
+   1.15 crates/codebrix-hmd-wmr/src/controller/config.rs
+       Taken: ported code.
+       - src/xrt/drivers/wmr/wmr_config.c (wmr_controller_config_parse,
+         wmr_controller_led_config_parse, wmr_controller_config_init_defaults,
+         and wmr_config_precompute_transforms as called without eye
+         parameters)
+           Copyright 2021, Jan Schmidt.
+         Which JSON keys are read (InertialSensors, ControllerLeds with
+         Position and Normal), the identity defaults, and the conversion of
+         controller sensor readings into the +Y up, -Z forward convention.
+         The inertial-sensor entries are parsed by the code of 1.4. Treating
+         missing sections as warnings, and converting the LED positions and
+         normals into the same axes, were written for this project.
+       - src/xrt/drivers/wmr/wmr_config.h (struct wmr_controller_config,
+         struct wmr_led_config)
+           Copyright 2021 Jan Schmidt.
+         The structure of the parsed controller configuration.
+
+   1.16 crates/codebrix-hmd-wmr/src/controller/mod.rs
+       Taken: adapted code and protocol facts.
+       - src/xrt/drivers/wmr/wmr_prober.c (wmr_find_bt_controller_pair,
+         classify_and_assign_controller, is_left, is_right,
+         wmr_create_bt_controller)
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2026, Collabora, Ltd.
+         Finding controllers among Bluetooth HID devices with the Microsoft
+         vendor id and the two product ids, telling left from right by the
+         product name, preferring Odyssey controllers.
+       - src/xrt/drivers/wmr/wmr_bt_controller.c (read_packets, send_bytes,
+         read_sync)
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2021, Collabora, Ltd.
+           Copyright 2020-2023, Jan Schmidt.
+         Reading reports from the controller's own HID device with a host
+         timestamp taken right after each read, and writing commands to it.
+       - src/xrt/drivers/wmr/wmr_controller_base.c (receive_bytes,
+         wmr_controller_base_init, wmr_controller_base_handle_imu_sample)
+         and src/xrt/drivers/wmr/wmr_controller_og.c (handle_input_packet)
+           Copyright lines as in 1.13.
+         Dispatch by report number, the order of the start-up steps, and
+         the device timestamp (ticks * 100 ns) of each motion sample.
+
+   1.17 crates/codebrix-hmd-wmr/src/controller/models.rs and the Samsung HMD
+       Odyssey headset profile's controllers section
+       Taken: protocol facts.
+       - src/xrt/drivers/wmr/wmr_common.h
+           Copyright lines as in 1.13.
+         The two controller product ids.
+       - src/xrt/drivers/wmr/wmr_controller.c (wmr_controller_create)
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2023, Collabora, Ltd.
+           Copyright 2020-2023, Jan Schmidt.
+         That both product ids use the original controllers' report layout.
+
+   1.18 Monado files read as reference only for the motion controllers (no
+       code or text taken)
+       - src/xrt/drivers/wmr/wmr_controller_hp.c
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2023, Collabora, Ltd.
+           Copyright 2020-2023, Jan Schmidt.
+         The HP Reverb G2 controller's layout, compared with the original
+         one (it is not supported here).
+       - src/xrt/drivers/wmr/wmr_hmd_controller.c and wmr_hmd_controller.h
+           Copyright 2023 Jan Schmidt.
+         Controllers tunnelled through a headset (HP Reverb G2, Samsung
+         Odyssey+); not used by the Samsung HMD Odyssey (2017).
+       - src/xrt/drivers/wmr/wmr_controller_base.c
+         (wmr_controller_base_get_tracked_pose)
+           Copyright lines as in 1.13.
+         Read to see that Monado, too, reports a fixed stand-in position for
+         the controllers. crates/codebrix-hmd-core/src/controller.rs,
+         controller_tracking.rs and tools/codebrix-hmd-tool/src/controllers.rs take
+         nothing from Monado: the stand-in position models (a fixed offset
+         and an elbow model following the head's heading) were written for
+         this project.
+       - src/xrt/drivers/wmr/wmr_controller.h and wmr_controller_base.h
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2021, Collabora, Ltd.
+           Copyright 2021-2023, Jan Schmidt.
+       - src/xrt/drivers/wmr/wmr_bt_controller.h
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2021, Collabora, Ltd.
+           Copyright 2020-2023, Jan Schmidt.
+       - src/xrt/drivers/wmr/wmr_controller_protocol.c
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2021, Collabora, Ltd.
+         These four were read for the structure of the controller driver.
+       All of these are BSL-1.0 as well.
+
+   1.19 Monado files looked at for the controller position tracking (no
+       code or text taken; crates/codebrix-hmd-constellation and
+       tools/codebrix-hmd-tool/src/ctrltrack.rs were written for this project)
+       - src/xrt/tracking/constellation/ (a constellation tracker used by
+         Monado's Oculus Rift and PlayStation Sense drivers, not by its WMR
+         driver): the directory was listed and every file's licence header
+         checked (all "SPDX-License-Identifier: BSL-1.0"; the copyright lines
+         name Philipp Zabel 2014-2015 and 2019, Jan Schmidt 2019-2024,
+         Beyley Cardellio 2025-2026 and NVIDIA CORPORATION 2026).
+         correspondence_search.h (Copyright 2020 Jan Schmidt; Copyright
+         2026 Beyley Cardellio) was read for the general shape of its search
+         (neighbouring blobs against neighbouring LEDs, a pose prior, a
+         gravity check). The two-point search with a known vertical, the
+         scoring, the visibility and ambiguity rules, the refinement and the
+         filter here are this project's own. Of the constellation files only
+         the Lambda Twist P3P solver was ported (1.21). The P3P hypothesis
+         search of crates/codebrix-hmd-constellation/src/search.rs (p3p_hypotheses: an
+         anchor blob with two of its nearest blobs against an LED with two of
+         its nearest LEDs in both orders, a fourth LED checked, a tilt check)
+         and the blob identity tracking of crates/codebrix-hmd-constellation/src/
+         blob_track.rs follow the descriptions in a research report written
+         for this project on 2026-12-01 (not part of this repository; of
+         correspondence_search.c, blobwatch and the fast and
+         slow paths of the constellation trackers); those files were not read
+         for it and no code was taken from them.
+       - src/xrt/drivers/wmr/wmr_camera.c (img_xfer_cb, update_expgain,
+         wmr_camera_set_exposure_gain) and wmr_config.h (enum
+         wmr_camera_location and its comment "Location is used as camera_id
+         for setting gain"); copyright lines as in 1.7. Read to see that
+         Monado sets exposure and gain only for the location ids of its
+         tracking cameras (from its automatic exposure, on SLAM frames) and
+         never for the controller frames, which it tells apart by a
+         frame-type field of a bulk-transfer footer that the Odyssey's video
+         stream does not have.
+       - src/xrt/drivers/wmr/wmr_controller_base.c and wmr_controller_og.c
+         (copyright lines as in 1.13): searched for an LED, strobe or
+         synchronisation command; there is none.
+
+
+   1.20 Ported from Jan Schmidt's Monado branch (the controller LED sync)
+       Repository:  https://gitlab.freedesktop.org/thaytan/monado, branch
+                    dev-constellation-controller-tracking (shallow, read-only
+                    clone)
+       Commit:      b1c850a015d2d3776414b31168e8f135990c0d8f (2026-09-12)
+       Licence:     BSL-1.0 (header "SPDX-License-Identifier: BSL-1.0"), full
+                    text in section 4.
+       - src/xrt/drivers/wmr/wmr_controller_base.c
+           Copyright 2020-2021, N Madsen.
+           Copyright 2020-2023, Collabora, Ltd.
+           Copyright 2020-2023, Jan Schmidt.
+         Ported to crates/codebrix-hmd-wmr/src/controller/led.rs (provenance header
+         there): fill_timesync_packet (the 12-byte LED-control report 0x03 and
+         its bit layout, the clamps of intensity 1..399 and U2 0..1023, the
+         flags value 1), wmr_controller_base_send_timesync (the 1-2-3 timesync
+         counter, the command counter shared with the keepalives, the offset in
+         0.5 ms steps), wmr_controller_base_send_keepalive (report 0x05 every
+         125 ms), wmr_controller_base_notify_frame (the time of the next frame
+         mapped into the controller's clock; sent on the next status report),
+         the device-time reset command 06 21 00 00 and the start values of
+         wmr_controller_base_init (intensity 200, U2 500, offset 0), and the
+         +10 intensity on accelerations above 20 m/s^2
+         (wmr_controller_base_handle_imu_sample), and the brightness feedback
+         rule of wmr_controller_base_push_brightness_update (mean brightness
+         above 70: intensity -3; below 30: +10; at most 399) into
+         LedControl::report_brightness (treating "no LED seen" as a dim
+         report, and the floor of 1 instead of the reference's 0, are this
+         project's). Written here instead: the
+         frame anchor (the exposure middle of the first controller frame of a
+         cycle, with the reference's "a third of a frame earlier" as the
+         default offset), the lower-envelope clock estimate (codebrix-hmd-core's own
+         ClockEstimator instead of Monado's windowed skew tracker) and the
+         10 ms least lead time.
+       - src/xrt/drivers/wmr/wmr_controller_protocol.h (same copyright lines):
+         the report numbers 0x03 and 0x05 and the 100 ns controller tick.
+       The short-exposure acceptance thresholds (SearchConfig::short_exposure in
+       crates/codebrix-hmd-constellation/src/search.rs: five LEDs and seven or two
+       thirds in view below 3 px^2 for a new lock, below 2 px^2 while
+       following) are numbers stated in a research report written for this
+       project on 2026-12-01 (not part of this repository), which attributes
+       them to this branch's tracker (pose_metrics.c and the constellation
+       tracker, BSL-1.0); those files were not read and no code was taken from
+       them. The minimum of four LEDs while following is this
+       project's (the report's rule allows three with a good prior).
+       Since 2026-12-02 the driver's send policy (one packet per read of
+       reports and none within 10 ms of the last, timesyncs only for a new
+       frame or a moved time, a smoothed controller clock, the restart after
+       the controller reports it stopped following) and the application's
+       loops (each controller's phase found from its LEDs; the brightness
+       loop's limits 60 and 140, steps +6 and -2, between 20 and 399:
+       crates/codebrix-hmd-tracking/src/led_sync.rs) are this project's own; the
+       reference's brightness rule above remains in LedControl::
+       report_brightness, used by the scripted `led-session`.
+       - src/xrt/drivers/wmr/wmr_controller_base.c (as above): also ported,
+         to crates/codebrix-hmd-constellation/src/model.rs (provenance header there):
+         conical_frustum_ray_intersect, the ring self-occlusion test of
+         wmr_controller_base_check_led_visibility (LEDs facing within 30
+         degrees of the ring's axis line are hidden when the ray to the camera
+         meets the ring's frustum) and the ring dimensions WMR_RING_HEIGHT,
+         WMR_RING_TOP_RADIUS and WMR_RING_BOTTOM_RADIUS (turned into this
+         project's controller axes).
+       Every file of src/xrt/drivers/wmr/ in the clone was checked for its
+       licence header (all BSL-1.0). Not read, as instructed: the lambda-twist
+       Rust crate (MPL-2.0), unlicensed "Project-VR" code, and the G2 fork's
+       file without a licence header.
+
+
+   1.21 crates/codebrix-hmd-constellation/src/p3p.rs
+       Taken: ported code (the Lambda Twist P3P solver of M. Persson and
+       K. Nordberg, ECCV 2018).
+       Repository:  https://gitlab.freedesktop.org/monado/monado
+       Commit:      af5f17c441edfd145ceabe02d36177ecdf19de5f
+       Licence:     BSL-1.0 (header "SPDX-License-Identifier: BSL-1.0"), full
+                    text in section 4.
+       - src/xrt/tracking/constellation/lambdatwist/lambdatwist_p3p.h,
+         cubic.h, eig3x3known0.h, refine_lambda.h, quadratic.h, mat.h, vec.h
+           Copyright 2019, Philipp Zabel.
+           Copyright 2026, Beyley Cardellio.
+         Ported in full: lambdatwist_p3p (the solver), reduced_cubic_real_root,
+         eig3x3known0, gauss_newton_refineL, reduced_quadratic_real_roots,
+         quadratic_real_roots, mat3_invert, mat3_mul, mat3vec3_mul,
+         vec3_normalise, vec3_sub and the MIX/VEC3_* macros, with their
+         comments. Written here instead: the result types (P3pSolution,
+         P3pSolutions), the rejection of solutions with non-finite values or
+         non-positive depths after the refinement, and the tests. Only this C
+         source was used; the lambda-twist Rust crate (MPL-2.0) and other
+         implementations were not read.
+
+2. OPENHMD
+
+   Project:     OpenHMD
+   Repository:  https://github.com/OpenHMD/OpenHMD
+   Commit:      1c33bad276d84b71a309fc0637187bd3070441c4
+   Licence:     Boost Software License 1.0 (the repository's LICENSE file;
+                src/drv_wmr/wmr.c, wmr.h and packet.c carry
+                "Copyright 2018, Philipp Zabel." and
+                "SPDX-License-Identifier: BSL-1.0").
+
+   Nothing from OpenHMD is copied into this workspace. It was used as follows:
+   - src/drv_wmr/wmr.c was read as a cross-check of the configuration
+     read-out and de-obfuscation (it follows the same sequence as Monado).
+   - src/drv_wmr/config_key.h was compared byte for byte with Monado's
+     wmr_config_key.h (see section 3). That file has no copyright or licence
+     header, which is why the table was taken from Monado instead.
+   - src/ was searched for Windows Mixed Reality motion-controller support
+     (product ids 065b and 065d); OpenHMD has none, so nothing from it is
+     used in crates/codebrix-hmd-wmr/src/controller/.
+   - src/ was searched for LED blob detection or constellation pose code
+     for any headset: at this commit the Oculus Rift driver
+     (src/drv_oculus_rift: rift.c, packet.c, rift-hmd-radio.c) has no
+     camera or sensor tracking code, and no other driver has any; nothing
+     from OpenHMD is used in crates/codebrix-hmd-constellation.
+
+
+3. PROVENANCE OF THE CONFIGURATION KEY TABLE
+
+   The 1024-byte table in crates/codebrix-hmd-wmr/src/config_key.rs (CONFIG_KEY) was
+   copied from Monado, src/xrt/drivers/wmr/wmr_config_key.h, at the commit
+   given in section 1. That file's header reads:
+
+       Copyright 2021 Jan Schmidt
+       SPDX-License-Identifier: BSL-1.0
+
+       This block is XOR-ed with the configuration stored in all WMR headsets
+       seen so far. It was derived from a handful of raw config blocks read
+       from headsets using https://github.com/pH5/wmr-config
+
+   The wmr-config tool named there is licensed 0BSD (as stated to this
+   project; not checked here, and nothing from that tool is used).
+
+   The same 1024 bytes are byte-identical to OpenHMD's unheadered
+   src/drv_wmr/config_key.h (commit given in section 2), which was added to
+   OpenHMD on 2018-12-08. (The date is as stated to this project; the
+   OpenHMD checkout used here is shallow and does not hold that history.)
+
+   The statement about how the table was derived is its authors' and has not
+   been independently verified. The table does decode the configuration of
+   the headset used during development (a Samsung HMD Odyssey, 2017) into
+   valid JSON.
+
+
+4. BOOST SOFTWARE LICENSE 1.0
+
+   This is the licence of the Monado and OpenHMD material described above.
+   Its text, from monado/LICENSES/BSL-1.0.txt at the Monado commit above:
+
+Boost Software License - Version 1.0 - August 17th, 2003
+
+Permission is hereby granted, free of charge, to any person or organization
+obtaining a copy of the software and accompanying documentation covered by
+this license (the "Software") to use, reproduce, display, distribute, execute,
+and transmit the Software, and to prepare derivative works of the Software,
+and to permit third-parties to whom the Software is furnished to do so, all
+subject to the following:
+
+The copyright notices in the Software and this entire statement, including
+the above license grant, this restriction and the following disclaimer, must
+be included in all copies of the Software, in whole or in part, and all derivative
+works of the Software, unless such copies or derivative works are solely in
+the form of machine-executable object code generated by a source language
+processor.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE FOR ANY DAMAGES
+OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+5. FACTS TAKEN FROM THE HARDWARE
+
+   The layout of the input reports 0x01 and 0x02 of the Samsung HMD Odyssey
+   (2017) companion device (its headset profile's headset.controlReports,
+   decoded by crates/codebrix-hmd-wmr/src/control.rs), and the test
+   vector in crates/codebrix-hmd-hidraw/src/lib.rs, come from the HID report
+   descriptor that device declares. This is factual data read from the
+   device, not third-party code.
+
+   Likewise read from the device (HoloLens Sensors, 045e:0659, bcdDevice
+   0.01) and not taken from any source: that the camera images arrive
+   through its USB Video Class interface as 1280 x 481 grey frames at 30 or
+   90 frames per second; the further fields of the metadata row (image
+   width and height, frame length in lines, line length in pixel clocks;
+   the headset profile's cameras section, used by
+   crates/codebrix-hmd-wmr/src/camera.rs); the gain and exposure of the
+   controller-tracking frames (after power-up 0 lines and gain 16; they are
+   set with camera ids 2 and 3 in the second camera-id field of the
+   exposure command, and the setting lasts until power-off) and their order
+   (one room frame, then two controller frames, by frame counter); the
+   34-byte UVC payload headers with zero
+   presentation time and source clock fields; and the behaviour of the
+   motion sensor's video_timestamp fields.
+
+
+6. RUST CRATES IN Cargo.lock
+
+   Every third-party crate in Cargo.lock, with its version, the licence
+   expression it declares (from its Cargo.toml), and the licence under
+   which this project uses it. Where a crate offers a choice, MIT is used.
+   "built on Linux x86-64 for" names the workspace members whose build on
+   this platform compiles the crate; crates without that line appear in
+   Cargo.lock only because some target or feature combination could need
+   them, are not compiled here, and are kept in vendor/ as placeholders
+   (README.txt, VENDORED CRATES). licenses/crates.tsv records, for every
+   crate, the licence files it carries and the licence check.
+
+   Notes on crates whose licence is not simply a choice including MIT or
+   Apache-2.0 (the first four come in through codebrix-hmd-display, the
+   Unicode-3.0 crates through the text shaping of codebrix-hmd-gpu, the
+   last three through the 2D drawing of codebrix-hmd-animation; none
+   through codebrix-hmd-core, codebrix-hmd-hidraw, codebrix-hmd-v4l2,
+   codebrix-hmd-wmr, codebrix-hmd-record, codebrix-hmd-vision,
+   codebrix-hmd-vio, codebrix-hmd-tracking, codebrix-hmd-constellation or
+   codebrix-hmd-tool):
+   - unicode-ident: "(MIT OR Apache-2.0) AND Unicode-3.0". MIT is chosen for
+     the first part; the Unicode-3.0 licence applies in addition to the
+     Unicode data tables it contains. It is also compiled for
+     codebrix-hmd-audio and codebrix-hmd-tool, as a dependency of procedural
+     macros used while building.
+   - foldhash 0.1.5 and 0.2.0: Zlib only.
+   - hexf-parse: CC0-1.0 only.
+   - libloading: ISC only.
+   - yoke, yoke-derive, zerofrom and zerofrom-derive: Unicode-3.0 only (they
+     come in through harfrust and read-fonts, the text shaping of
+     codebrix-hmd-gpu, codebrix-hmd-graphics and codebrix-hmd-animation;
+     CodeBrix.WebPlatform.WebGpu vendors and uses the same versions under
+     the same licence).
+   - ab_glyph_rasterizer: Apache-2.0 only (glyph coverage, codebrix-hmd-gpu).
+   - slotmap: Zlib only (it comes in through fontdb, the font database of
+     usvg's SVG text, codebrix-hmd-animation; CodeBrix.WebPlatform's
+     repositories vendor and use the same version under the same licence).
+   - tiny-skia-path: BSD-3-Clause only (path types of usvg; its LICENSE
+     names Google Inc., 2011, and Yevhenii Reizner, 2020).
+   - arrayref: BSD-2-Clause only (through tiny-skia-path).
+   The full texts of the Zlib, ISC, CC0-1.0, Unicode-3.0, BSD-3-Clause and
+   BSD-2-Clause licences, as these crates publish them, are in section 8
+   (BSL-1.0 is in section 4, 0BSD in section 7). Every crate that also
+   appears in the sister project CodeBrix.WebGpu's licence table is used
+   here under the licence chosen there.
+
+  ab_glyph_rasterizer 0.1.10
+      Licence: Apache-2.0
+      Used under: Apache-2.0
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-session
+  allocator-api2 0.2.22
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  android_system_properties 0.1.6
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  arrayref 0.3.9
+      Licence: BSD-2-Clause
+      Used under: BSD-2-Clause (see note)
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  arrayvec 0.7.9
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  ash 0.38.0+1.3.281
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  autocfg 1.5.1
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-audio, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool
+  base64 0.23.1
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  bit-set 0.9.1
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  bit-vec 0.9.1
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  bitflags 2.13.2
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-audio, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-record, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool, codebrix-hmd-tracking, codebrix-hmd-vio, codebrix-hmd-wmr
+  bumpalo 3.20.4
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  bytemuck 1.25.2
+      Licence: Zlib OR Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  bytemuck_derive 1.12.1
+      Licence: Zlib OR Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  byteorder 1.5.1
+      Licence: Unlicense OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd-audio, codebrix-hmd-tool
+  cfg-if 1.0.5
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  cfg_aliases 0.2.2
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  codespan-reporting 0.13.1
+      Licence: Apache-2.0
+      Used under: Apache-2.0
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  color 0.3.3
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  core-foundation 0.10.1
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  core-foundation-sys 0.8.7
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  crunchy 0.2.4
+      Licence: MIT
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  data-url 0.3.2
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  dispatch2 0.3.1
+      Licence: Zlib OR Apache-2.0 OR MIT
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  document-features 0.2.12
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  enum-primitive-derive 0.3.0
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd-audio, codebrix-hmd-tool
+  equivalent 1.0.3
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  errno 0.3.15
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  euclid 0.22.14
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  float-cmp 0.9.0
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  foldhash 0.1.5
+      Licence: Zlib
+      Used under: Zlib (see note)
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  foldhash 0.2.0
+      Licence: Zlib
+      Used under: Zlib (see note)
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  font-types 0.12.7
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-session
+  fontdb 0.24.0
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  futures 0.3.34
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd-audio, codebrix-hmd-tool
+  futures-channel 0.3.34
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd-audio, codebrix-hmd-tool
+  futures-core 0.3.34
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-audio, codebrix-hmd-demo, codebrix-hmd-graphics, codebrix-hmd-record, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool, codebrix-hmd-tracking, codebrix-hmd-vio, codebrix-hmd-wmr
+  futures-executor 0.3.34
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd-audio, codebrix-hmd-tool
+  futures-io 0.3.34
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd-audio, codebrix-hmd-tool
+  futures-macro 0.3.34
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd-audio, codebrix-hmd-tool
+  futures-sink 0.3.34
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd-audio, codebrix-hmd-tool
+  futures-task 0.3.34
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd-audio, codebrix-hmd-tool
+  futures-util 0.3.34
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd-audio, codebrix-hmd-tool
+  gethostname 1.1.0
+      Licence: Apache-2.0
+      Used under: Apache-2.0
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-runtime, codebrix-hmd-session
+  glam 0.34.3
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-audio, codebrix-hmd-constellation, codebrix-hmd-core, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-profile, codebrix-hmd-record, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool, codebrix-hmd-tracking, codebrix-hmd-vio, codebrix-hmd-vision, codebrix-hmd-wmr
+  gpu-allocator 0.28.0
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  gpu-descriptor 0.3.2
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  gpu-descriptor-types 0.2.0
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  half 2.7.1
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  harfrust 0.15.0
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-session
+  hashbrown 0.15.5
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  hashbrown 0.16.1
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  hashbrown 0.17.2
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  hexf-parse 0.2.1
+      Licence: CC0-1.0
+      Used under: CC0-1.0 (see note)
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  i_float 5.0.0
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  i_key_sort 0.12.0
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  i_overlay 9.2.0
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  i_shape 5.0.0
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  i_tree 0.20.0
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  imagesize 0.15.0
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  indexmap 2.14.2
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  io-kit-sys 0.5.0
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  itoa 1.0.19
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-graphics, codebrix-hmd-profile, codebrix-hmd-record, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool, codebrix-hmd-tracking, codebrix-hmd-vio, codebrix-hmd-wmr
+  js-sys 0.3.107
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  kurbo 0.13.1
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  libc 0.2.191
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-audio, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-hidraw, codebrix-hmd-record, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool, codebrix-hmd-tracking, codebrix-hmd-v4l2, codebrix-hmd-vio, codebrix-hmd-wmr
+  libloading 0.8.9
+      Licence: ISC
+      Used under: ISC (see note)
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  libm 0.2.16
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  linebender_resource_handle 0.1.1
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  linux-raw-sys 0.12.1
+      Licence: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-graphics, codebrix-hmd-record, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool, codebrix-hmd-tracking, codebrix-hmd-vio, codebrix-hmd-wmr
+  litrs 1.1.0
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  lock_api 0.4.14
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  log 0.4.35
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-audio, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-record, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool, codebrix-hmd-tracking, codebrix-hmd-vio, codebrix-hmd-wmr
+  mach2 0.5.0
+      Licence: BSD-2-Clause OR MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  memchr 2.8.3
+      Licence: Unlicense OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-audio, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-graphics, codebrix-hmd-profile, codebrix-hmd-record, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool, codebrix-hmd-tracking, codebrix-hmd-vio, codebrix-hmd-wmr
+  mio 1.2.5
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd-audio, codebrix-hmd-tool
+  naga 29.0.3
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  num-traits 0.2.19
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-audio, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool
+  nusb 0.2.9
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-demo, codebrix-hmd-graphics, codebrix-hmd-record, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool, codebrix-hmd-tracking, codebrix-hmd-vio, codebrix-hmd-wmr
+  objc2 0.6.5
+      Licence: MIT
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  objc2-core-foundation 0.3.2
+      Licence: Zlib OR Apache-2.0 OR MIT
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  objc2-encode 4.1.0
+      Licence: MIT
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  objc2-foundation 0.3.2
+      Licence: MIT
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  objc2-metal 0.3.2
+      Licence: Zlib OR Apache-2.0 OR MIT
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  objc2-quartz-core 0.3.2
+      Licence: Zlib OR Apache-2.0 OR MIT
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  once_cell 1.21.4
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-record, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool, codebrix-hmd-tracking, codebrix-hmd-vio, codebrix-hmd-wmr
+  ordered-float 5.5.1
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  parking_lot 0.12.5
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  parking_lot_core 0.9.12
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  peniko 0.6.1
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  pico-args 0.5.0
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  pin-project-lite 0.2.18
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd-audio, codebrix-hmd-tool
+  polycool 0.4.0
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  portable-atomic 1.15.0
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  portable-atomic-util 0.2.8
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  presser 0.3.1
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  proc-macro2 1.0.107
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-audio, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool
+  profiling 1.0.18
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  pulseaudio 0.3.2
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd-audio, codebrix-hmd-tool
+  quote 1.0.47
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-audio, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool
+  raw-window-handle 0.6.2
+      Licence: MIT OR Apache-2.0 OR Zlib
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  raw-window-metal 1.1.0
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  read-fonts 0.46.0
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-session
+  redox_syscall 0.5.18
+      Licence: MIT
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  renderdoc-sys 1.1.0
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  roxmltree 0.21.2
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  rustc-hash 1.1.0
+      Licence: Apache-2.0/MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  rustix 1.1.6
+      Licence: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-graphics, codebrix-hmd-record, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool, codebrix-hmd-tracking, codebrix-hmd-vio, codebrix-hmd-wmr
+  rustversion 1.0.23
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  scopeguard 1.2.0
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  serde 1.0.229
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  serde_core 1.0.229
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-graphics, codebrix-hmd-profile, codebrix-hmd-record, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool, codebrix-hmd-tracking, codebrix-hmd-vio, codebrix-hmd-wmr
+  serde_derive 1.0.229
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  serde_json 1.0.154
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-graphics, codebrix-hmd-profile, codebrix-hmd-record, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool, codebrix-hmd-tracking, codebrix-hmd-vio, codebrix-hmd-wmr
+  serde_repr 0.1.21
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  simplecss 0.2.2
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  siphasher 1.0.4
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  skrifa 0.49.0
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  slab 0.4.12
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-audio, codebrix-hmd-demo, codebrix-hmd-graphics, codebrix-hmd-record, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool, codebrix-hmd-tracking, codebrix-hmd-vio, codebrix-hmd-wmr
+  slotmap 1.1.1
+      Licence: Zlib
+      Used under: Zlib (see note)
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  smallvec 1.16.6
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  spirv 0.4.0+sdk-1.4.341.0
+      Licence: Apache-2.0
+      Used under: Apache-2.0
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  stable_deref_trait 1.2.1
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-session
+  static_assertions 1.1.0
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  strict-num 0.1.1
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  svgtypes 0.16.2
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  syn 2.0.119
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-audio, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool
+  syn 3.0.10
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-audio, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool
+  synstructure 0.14.0
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-session
+  thiserror 1.0.69
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd-audio, codebrix-hmd-tool
+  thiserror 2.0.21
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  thiserror-impl 1.0.69
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd-audio, codebrix-hmd-tool
+  thiserror-impl 2.0.21
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  tiny-skia-path 0.12.0
+      Licence: BSD-3-Clause
+      Used under: BSD-3-Clause (see note)
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  tinyvec 1.13.3
+      Licence: Zlib OR Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  tokio 1.54.1
+      Licence: MIT
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  unicode-bidi 0.3.18
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  unicode-ident 1.0.27
+      Licence: (MIT OR Apache-2.0) AND Unicode-3.0
+      Used under: MIT AND Unicode-3.0 (see note)
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-audio, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool
+  unicode-script 0.5.9
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  unicode-vo 0.1.0
+      Licence: MIT/Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  unicode-width 0.2.3
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  usvg 0.50.0
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  velato 0.12.0
+      Licence: Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  version_check 0.9.5
+      Licence: MIT/Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  wasi 0.11.1+wasi-snapshot-preview1
+      Licence: Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  wasm-bindgen 0.2.130
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  wasm-bindgen-futures 0.4.80
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  wasm-bindgen-macro 0.2.130
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  wasm-bindgen-macro-support 0.2.130
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  wasm-bindgen-shared 0.2.130
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  web-sys 0.3.107
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  wgpu 29.0.3
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  wgpu-core 29.0.3
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  wgpu-core-deps-windows-linux-android 29.0.3
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  wgpu-hal 29.0.3
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  wgpu-naga-bridge 29.0.3
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  wgpu-types 29.0.3
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  windows 0.62.2
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  windows-collections 0.3.2
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  windows-core 0.62.2
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  windows-future 0.3.2
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  windows-implement 0.60.2
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  windows-interface 0.59.3
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  windows-link 0.2.1
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  windows-numerics 0.3.1
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  windows-result 0.4.1
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  windows-strings 0.5.1
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  windows-sys 0.61.2
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  windows-threading 0.2.1
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      in Cargo.lock only; not built on Linux x86-64 (other targets, or a
+      feature that is not enabled); a placeholder in vendor/
+  x11rb 0.14.0
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-runtime, codebrix-hmd-session
+  x11rb-protocol 0.14.0
+      Licence: MIT OR Apache-2.0
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-runtime, codebrix-hmd-session
+  xmlwriter 0.1.0
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-session
+  yoke 0.8.4
+      Licence: Unicode-3.0
+      Used under: Unicode-3.0 (see note)
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-session
+  yoke-derive 0.8.4
+      Licence: Unicode-3.0
+      Used under: Unicode-3.0 (see note)
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-session
+  zerocopy 0.8.66
+      Licence: BSD-2-Clause OR Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  zerocopy-derive 0.8.66
+      Licence: BSD-2-Clause OR Apache-2.0 OR MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-runtime, codebrix-hmd-session
+  zerofrom 0.1.8
+      Licence: Unicode-3.0
+      Used under: Unicode-3.0 (see note)
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-session
+  zerofrom-derive 0.1.8
+      Licence: Unicode-3.0
+      Used under: Unicode-3.0 (see note)
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-gpu, codebrix-hmd-graphics, codebrix-hmd-session
+  zmij 1.0.23
+      Licence: MIT
+      Used under: MIT
+      built on Linux x86-64 for: codebrix-hmd, codebrix-hmd-animation, codebrix-hmd-demo, codebrix-hmd-display, codebrix-hmd-display-test, codebrix-hmd-graphics, codebrix-hmd-profile, codebrix-hmd-record, codebrix-hmd-runtime, codebrix-hmd-session, codebrix-hmd-tool, codebrix-hmd-tracking, codebrix-hmd-vio, codebrix-hmd-wmr
+
+
+7. LINUXVIDEO
+
+   Project:     linuxvideo (Rust crate), version 0.3.5
+   Repository:  https://github.com/SludgePhD/LinuxVideo
+   Licence:     Zero-Clause BSD (0BSD), full text below. The crate's LICENSE
+                file and Cargo.toml name no copyright holder.
+
+   linuxvideo is not a dependency of this workspace. Its source, as
+   downloaded by cargo, was used as follows:
+   - crates/codebrix-hmd-v4l2/src/raw.rs and crates/codebrix-hmd-v4l2/src/lib.rs
+       Taken: adapted code. The layouts of the V4L2 structures used for
+       video capture (v4l2_capability, v4l2_pix_format, v4l2_format,
+       v4l2_fract, v4l2_captureparm, v4l2_streamparm, v4l2_requestbuffers,
+       v4l2_timecode, v4l2_buffer) and the numbers of the requests
+       VIDIOC_QUERYCAP, S_FMT, REQBUFS, QUERYBUF, QBUF, DQBUF, STREAMON,
+       STREAMOFF, G_PARM and S_PARM, from src/raw.rs; the buffer type,
+       memory type, field, capability and buffer flag values from
+       src/buf_type.rs and src/shared.rs.
+   - src/uvc.rs (the layout of a UVC metadata block) and examples/info.rs
+     were used outside the workspace, in experiments that read the camera's
+     UVC payload headers and listed the device's V4L2 controls. Nothing from
+     them is in the workspace.
+
+   Its licence text, from the crate's LICENSE file:
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+
+
+8. LICENCE TEXTS OF CRATES NOT USED UNDER MIT OR APACHE-2.0
+
+8.1 Zlib - foldhash 0.1.5 and 0.2.0 (text of the crates' LICENSE file; the
+    two versions ship the same file)
+
+Copyright (c) 2024 Orson Peters
+
+This software is provided 'as-is', without any express or implied warranty. In
+no event will the authors be held liable for any damages arising from the use of
+this software.
+
+Permission is granted to anyone to use this software for any purpose, including
+commercial applications, and to alter it and redistribute it freely, subject to
+the following restrictions:
+
+1. The origin of this software must not be misrepresented; you must not claim
+    that you wrote the original software. If you use this software in a product,
+    an acknowledgment in the product documentation would be appreciated but is
+    not required.
+
+2. Altered source versions must be plainly marked as such, and must not be
+    misrepresented as being the original software.
+
+3. This notice may not be removed or altered from any source distribution.
+
+
+8.2 ISC - libloading 0.8.9 (text of the crate's LICENSE file)
+
+Copyright © 2015, Simonas Kazlauskas
+
+Permission to use, copy, modify, and/or distribute this software for any purpose with or without
+fee is hereby granted, provided that the above copyright notice and this permission notice appear
+in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS
+SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,
+NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+
+8.3 Unicode-3.0 - unicode-ident 1.0.27 (text of the crate's LICENSE-UNICODE
+    file; applies to the Unicode data tables in the crate, in addition to
+    MIT, under which the rest of the crate is used)
+
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2023 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+
+8.4 CC0-1.0 - hexf-parse 0.2.1 (Copyright (c) Kang Seonghoon; the crate
+    declares CC0-1.0 in its Cargo.toml and ships no licence file, so the
+    text below is the CC0 1.0 Universal legal code as distributed by Debian
+    in /usr/share/common-licenses/CC0-1.0)
+
+Creative Commons Legal Code
+
+CC0 1.0 Universal
+
+    CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE
+    LEGAL SERVICES. DISTRIBUTION OF THIS DOCUMENT DOES NOT CREATE AN
+    ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS
+    INFORMATION ON AN "AS-IS" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES
+    REGARDING THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS
+    PROVIDED HEREUNDER, AND DISCLAIMS LIABILITY FOR DAMAGES RESULTING FROM
+    THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED
+    HEREUNDER.
+
+Statement of Purpose
+
+The laws of most jurisdictions throughout the world automatically confer
+exclusive Copyright and Related Rights (defined below) upon the creator
+and subsequent owner(s) (each and all, an "owner") of an original work of
+authorship and/or a database (each, a "Work").
+
+Certain owners wish to permanently relinquish those rights to a Work for
+the purpose of contributing to a commons of creative, cultural and
+scientific works ("Commons") that the public can reliably and without fear
+of later claims of infringement build upon, modify, incorporate in other
+works, reuse and redistribute as freely as possible in any form whatsoever
+and for any purposes, including without limitation commercial purposes.
+These owners may contribute to the Commons to promote the ideal of a free
+culture and the further production of creative, cultural and scientific
+works, or to gain reputation or greater distribution for their Work in
+part through the use and efforts of others.
+
+For these and/or other purposes and motivations, and without any
+expectation of additional consideration or compensation, the person
+associating CC0 with a Work (the "Affirmer"), to the extent that he or she
+is an owner of Copyright and Related Rights in the Work, voluntarily
+elects to apply CC0 to the Work and publicly distribute the Work under its
+terms, with knowledge of his or her Copyright and Related Rights in the
+Work and the meaning and intended legal effect of CC0 on those rights.
+
+1. Copyright and Related Rights. A Work made available under CC0 may be
+protected by copyright and related or neighboring rights ("Copyright and
+Related Rights"). Copyright and Related Rights include, but are not
+limited to, the following:
+
+  i. the right to reproduce, adapt, distribute, perform, display,
+     communicate, and translate a Work;
+ ii. moral rights retained by the original author(s) and/or performer(s);
+iii. publicity and privacy rights pertaining to a person's image or
+     likeness depicted in a Work;
+ iv. rights protecting against unfair competition in regards to a Work,
+     subject to the limitations in paragraph 4(a), below;
+  v. rights protecting the extraction, dissemination, use and reuse of data
+     in a Work;
+ vi. database rights (such as those arising under Directive 96/9/EC of the
+     European Parliament and of the Council of 11 March 1996 on the legal
+     protection of databases, and under any national implementation
+     thereof, including any amended or successor version of such
+     directive); and
+vii. other similar, equivalent or corresponding rights throughout the
+     world based on applicable law or treaty, and any national
+     implementations thereof.
+
+2. Waiver. To the greatest extent permitted by, but not in contravention
+of, applicable law, Affirmer hereby overtly, fully, permanently,
+irrevocably and unconditionally waives, abandons, and surrenders all of
+Affirmer's Copyright and Related Rights and associated claims and causes
+of action, whether now known or unknown (including existing as well as
+future claims and causes of action), in the Work (i) in all territories
+worldwide, (ii) for the maximum duration provided by applicable law or
+treaty (including future time extensions), (iii) in any current or future
+medium and for any number of copies, and (iv) for any purpose whatsoever,
+including without limitation commercial, advertising or promotional
+purposes (the "Waiver"). Affirmer makes the Waiver for the benefit of each
+member of the public at large and to the detriment of Affirmer's heirs and
+successors, fully intending that such Waiver shall not be subject to
+revocation, rescission, cancellation, termination, or any other legal or
+equitable action to disrupt the quiet enjoyment of the Work by the public
+as contemplated by Affirmer's express Statement of Purpose.
+
+3. Public License Fallback. Should any part of the Waiver for any reason
+be judged legally invalid or ineffective under applicable law, then the
+Waiver shall be preserved to the maximum extent permitted taking into
+account Affirmer's express Statement of Purpose. In addition, to the
+extent the Waiver is so judged Affirmer hereby grants to each affected
+person a royalty-free, non transferable, non sublicensable, non exclusive,
+irrevocable and unconditional license to exercise Affirmer's Copyright and
+Related Rights in the Work (i) in all territories worldwide, (ii) for the
+maximum duration provided by applicable law or treaty (including future
+time extensions), (iii) in any current or future medium and for any number
+of copies, and (iv) for any purpose whatsoever, including without
+limitation commercial, advertising or promotional purposes (the
+"License"). The License shall be deemed effective as of the date CC0 was
+applied by Affirmer to the Work. Should any part of the License for any
+reason be judged legally invalid or ineffective under applicable law, such
+partial invalidity or ineffectiveness shall not invalidate the remainder
+of the License, and in such case Affirmer hereby affirms that he or she
+will not (i) exercise any of his or her remaining Copyright and Related
+Rights in the Work or (ii) assert any associated claims and causes of
+action with respect to the Work, in either case contrary to Affirmer's
+express Statement of Purpose.
+
+4. Limitations and Disclaimers.
+
+ a. No trademark or patent rights held by Affirmer are waived, abandoned,
+    surrendered, licensed or otherwise affected by this document.
+ b. Affirmer offers the Work as-is and makes no representations or
+    warranties of any kind concerning the Work, express, implied,
+    statutory or otherwise, including without limitation warranties of
+    title, merchantability, fitness for a particular purpose, non
+    infringement, or the absence of latent or other defects, accuracy, or
+    the present or absence of errors, whether or not discoverable, all to
+    the greatest extent permissible under applicable law.
+ c. Affirmer disclaims responsibility for clearing rights of other persons
+    that may apply to the Work or any use thereof, including without
+    limitation any person's Copyright and Related Rights in the Work.
+    Further, Affirmer disclaims responsibility for obtaining any necessary
+    consents, permissions or other rights required for any use of the
+    Work.
+ d. Affirmer understands and acknowledges that Creative Commons is not a
+    party to this document and has no duty or obligation with respect to
+    this CC0 or use of the Work.
+
+8.5 Unicode-3.0 - yoke 0.8.4, yoke-derive 0.8.4, zerofrom 0.1.8 and
+    zerofrom-derive 0.1.8 (text of the crates' LICENSE file, identical in
+    the four crates)
+
+UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 2020-2024 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the "Data Files") or
+software and any associated documentation (the "Software") to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+
+SPDX-License-Identifier: Unicode-3.0
+
+—
+
+Portions of ICU4X may have been adapted from ICU4C and/or ICU4J.
+ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation and others.
+
+
+8.6 Zlib - slotmap 1.1.1 (text of the crate's LICENSE file)
+
+Copyright (c) 2021 Orson Peters <orsonpeters@gmail.com>
+
+This software is provided 'as-is', without any express or implied warranty. In
+no event will the authors be held liable for any damages arising from the use of
+this software.
+
+Permission is granted to anyone to use this software for any purpose, including
+commercial applications, and to alter it and redistribute it freely, subject to
+the following restrictions:
+
+ 1. The origin of this software must not be misrepresented; you must not claim
+    that you wrote the original software. If you use this software in a product,
+    an acknowledgment in the product documentation would be appreciated but is
+    not required.
+
+ 2. Altered source versions must be plainly marked as such, and must not be
+    misrepresented as being the original software.
+
+ 3. This notice may not be removed or altered from any source distribution.
+
+
+8.7 BSD-3-Clause - tiny-skia-path 0.12.0 (text of the crate's LICENSE file)
+
+Copyright (c) 2011 Google Inc. All rights reserved.
+Copyright (c) 2020 Yevhenii Reizner All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+  * Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+
+  * Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the
+    distribution.
+
+  * Neither the name of the copyright holder nor the names of its
+    contributors may be used to endorse or promote products derived
+    from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+8.8 BSD-2-Clause - arrayref 0.3.9 (text of the crate's LICENSE file)
+
+Copyright (c) 2015 David Roundy <roundyd@physics.oregonstate.edu>
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the
+   distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+9. CODEBRIX-HMD-RECORD, CODEBRIX-HMD-VISION, CODEBRIX-HMD-VIO, AUTOMATIC EXPOSURE
+   AND TIME ALIGNMENT: PUBLISHED METHODS
+
+   crates/codebrix-hmd-record, crates/codebrix-hmd-vision, crates/codebrix-hmd-vio,
+   crates/codebrix-hmd-wmr/src/camera/auto_exposure.rs, the image statistics in
+   crates/codebrix-hmd-core/src/camera.rs and the record, replay, timeoffset and vio
+   subcommands of tools/codebrix-hmd-tool were written for this project. No
+   third-party code was copied or adapted into them, and no crate was added
+   for them (codebrix-hmd-record uses glam and serde_json, codebrix-hmd-vision and codebrix-hmd-vio
+   only glam and the workspace's own crates, all listed in section 6; the
+   linear algebra of codebrix-hmd-vio is its own). The following published methods
+   were implemented from their descriptions:
+   - crates/codebrix-hmd-record/src/codec.rs: the structure of LOCO-I (prediction
+     with the median edge detector, Golomb-Rice codes with parameters
+     adapted per context, a run mode for flat areas), simplified, from
+     M. J. Weinberger, G. Seroussi and G. Sapiro, "The LOCO-I lossless image
+     compression algorithm: principles and standardization into JPEG-LS",
+     IEEE Transactions on Image Processing 9(8), 2000. The bit stream is
+     this project's own; it is not JPEG-LS.
+   - crates/codebrix-hmd-record/src/rotation.rs: B. K. P. Horn, "Closed-form solution
+     of absolute orientation using unit quaternions", Journal of the
+     Optical Society of America A 4(4), 1987; Jacobi's eigenvalue method
+     (textbook).
+   - crates/codebrix-hmd-vision (moved there from crates/codebrix-hmd-record/src/flow.rs,
+     which now re-exports it): J. Shi and C. Tomasi, "Good features to
+     track", CVPR 1994; B. D. Lucas and T. Kanade, "An iterative image
+     registration technique with an application to stereo vision", IJCAI
+     1981; J.-Y. Bouguet, "Pyramidal implementation of the Lucas Kanade
+     feature tracker" (Intel Corporation, 2000); zero-mean normalised
+     window comparison (textbook); the robust noise estimate from the
+     median absolute difference (textbook statistics).
+   - crates/codebrix-hmd-vio/src/msckf.rs, filter.rs, vio.rs: the multi-state
+     constraint Kalman filter of A. I. Mourikis and S. I. Roumeliotis, "A
+     multi-state constraint Kalman filter for vision-aided inertial
+     navigation", ICRA 2007 (stochastic cloning, triangulation of a
+     feature's track, projection onto the left null space of its position
+     Jacobian, QR compression of the stacked measurements); the
+     first-estimates Jacobians and the closed-form transition matrix
+     blocks of M. Li and A. I. Mourikis, "High-precision, consistent
+     EKF-based visual-inertial odometry", IJRR 32(6), 2013, after G. P.
+     Huang, A. I. Mourikis and S. I. Roumeliotis, "A first-estimates
+     Jacobian EKF for improving SLAM consistency", ISER 2008; online
+     estimation of the camera time offset as a filter state, M. Li and
+     A. I. Mourikis, "Online temporal calibration for camera-IMU systems:
+     theory and algorithms", IJRR 33(7), 2014; delayed initialisation of
+     points kept in the state from the same projection (as in Li and
+     Mourikis 2013); zero-velocity updates (a long-published technique of
+     inertial navigation); chi-square gating of innovations (textbook).
+   - crates/codebrix-hmd-vio/src/imu.rs: error-state propagation of an inertial
+     navigation state with world-frame orientation errors, discretised to
+     second order (textbook inertial navigation).
+   - crates/codebrix-hmd-vio/src/frontend.rs: the epipolar constraint with a known
+     rotation, solved from two points inside a random-sample consensus
+     (M. A. Fischler and R. C. Bolles, "Random sample consensus",
+     Communications of the ACM 24(6), 1981); forward-backward checking of
+     tracked points (Z. Kalal, K. Mikolajczyk and J. Matas,
+     "Forward-backward error: automatic detection of tracking failures",
+     ICPR 2010); correlation search along the epipolar curve (textbook
+     stereo matching).
+   - crates/codebrix-hmd-vio/src/linalg.rs: Cholesky factorisation, Householder QR
+     and Givens rotations (G. H. Golub and C. F. Van Loan, "Matrix
+     Computations"); the chi-square quantile approximation of E. B. Wilson
+     and M. M. Hilferty, "The distribution of chi-square", PNAS 17(12),
+     1931.
+   - crates/codebrix-hmd-vio/src/sim.rs: SplitMix64 (as above) and the Box-Muller
+     transform for normal deviates; the minimum-jerk profile x^3 (10 - 15
+     x + 6 x^2) of T. Flash and N. Hogan, "The coordination of arm
+     movements", Journal of Neuroscience 5(7), 1985.
+   - crates/codebrix-hmd-record/src/time_offset.rs: comparing the rotation measured
+     between camera frames with the integrated gyroscope signal over a
+     range of time shifts, a long-published technique of camera and
+     inertial sensor calibration; implemented from that idea alone.
+   - crates/codebrix-hmd-record/src/crc32.rs: the standard CRC-32 (the IEEE 802.3
+     polynomial, as used by zlib and PNG), table driven, eight bytes per
+     step.
+   - crates/codebrix-hmd-record/src/recording.rs (utc_string): the conversion from a
+     day count to a civil date described by Howard Hinnant in
+     "chrono-Compatible Low-Level Date Algorithms"
+     (http://howardhinnant.github.io/date_algorithms.html), written from
+     that description.
+   - crates/codebrix-hmd-record/src/synthetic.rs: the SplitMix64 pseudo-random
+     number generator as published by Sebastiano Vigna (its constants).
+
+   Read from the hardware (like section 5), and used as defaults in
+   auto_exposure.rs: the head-tracking cameras of the Samsung HMD Odyssey
+   (2017) give a black level of about 4 grey levels, and their brightness
+   above it grows in proportion to exposure x gain, with gain 16 as unity.
+
+
+10. CODEBRIX-HMD-CONSTELLATION, CONTROLLER-TRACK AND THE CONTROLLER DRIVER FIXES:
+    PUBLISHED METHODS
+
+   crates/codebrix-hmd-constellation (controller LED tracking), the controller-track
+   subcommand (tools/codebrix-hmd-tool/src/ctrltrack.rs), the controller-frame
+   exposure control in crates/codebrix-hmd-wmr/src/camera.rs and the timestamp
+   guard, battery scale and thumbstick centring in
+   crates/codebrix-hmd-wmr/src/controller were written for this project. No
+   third-party code was copied or adapted into them and no crate was added
+   for them (codebrix-hmd-constellation uses glam and codebrix-hmd-core only). The LED
+   positions and normals in crates/codebrix-hmd-constellation/src/sim.rs are the
+   factory calibration of the two development controllers, read from the
+   devices. The following published methods were implemented from their
+   descriptions:
+   - src/solver.rs: absolute pose from two points with a known vertical
+     direction, after Z. Kukelova, M. Bujnak and T. Pajdla, "Closed-form
+     solutions to the minimal absolute pose problems with known vertical
+     direction", ACCV 2010 (the elimination used is this project's own);
+     the Levenberg-Marquardt method (K. Levenberg, Quarterly of Applied
+     Mathematics 2(2), 1944; D. W. Marquardt, SIAM Journal on Applied
+     Mathematics 11(2), 1963) with Huber weights (P. J. Huber, "Robust
+     estimation of a location parameter", Annals of Mathematical
+     Statistics 35(1), 1964); the pose covariance as the inverse of the
+     Gauss-Newton normal matrix (textbook).
+   - src/search.rs: hypothesise-and-verify over minimal samples
+     (M. A. Fischler and R. C. Bolles, "Random sample consensus",
+     Communications of the ACM 24(6), 1981), here exhaustive over
+     neighbouring blob and LED pairs; a trimmed chi-square test of the
+     reprojection error with the quantile from E. B. Wilson and
+     M. M. Hilferty, "The distribution of chi-square", PNAS 17(12), 1931.
+   - src/tracker.rs: confirming a new track by further detections in a
+     row before it replaces the old one (track initiation by sequential
+     confirmation, textbook: Y. Bar-Shalom and T. E. Fortmann, "Tracking
+     and Data Association", 1988).
+   - src/head.rs: re-anchoring the head pose at the head tracker's
+     re-initialisations and correction steps (this project's own).
+   - src/fusion.rs: the error-state Kalman filter with a global
+     orientation error, after J. Sola, "Quaternion kinematics for the
+     error-state Kalman filter", arXiv:1711.02508, 2017; the Joseph form of
+     the covariance update and chi-square gating of innovations
+     (textbook); trapezoidal integration of the motion samples (textbook).
+   - src/blobs.rs: region growing and the intensity-weighted centroid
+     (textbook).
+   - src/model.rs: the axis of least spread from the scatter matrix by
+     power iteration (textbook).
+   - src/time_offset.rs: comparing optically measured rotations with the
+     integrated gyroscope signal over a range of time shifts, as in
+     section 9.
+   - src/geometry.rs: Cholesky factorisation (G. H. Golub and C. F. Van
+     Loan, "Matrix Computations").
+   - src/sim.rs: SplitMix64 (constants as published by Sebastiano Vigna)
+     and the Box-Muller transform.
+   The live controller position tracking in
+   crates/codebrix-hmd-tracking/src/controller_position.rs and the replay harness
+   tools/codebrix-hmd-tool/src/ctrllive.rs were written for this project too (no
+   code copied, no crate added): clock mapping by the lower envelope as
+   in codebrix-hmd-core, the online time offset as in section 9, a prediction
+   whose velocity is weighted by its variance (textbook shrinkage) and
+   corrections fed in at a bounded rate as in codebrix-hmd-tracking's pose fusion.
+   The LED session and its analysis (crates/codebrix-hmd-tracking/src/led_session.rs,
+   led_sync.rs, tools/codebrix-hmd-tool/src/ledsession.rs) are this project's own: the
+   experiments follow a research report written for this project on
+   2026-12-01 (not part of this repository; E1, E2, E3, E5),
+   the plateau of a phase sweep is the longest run at least half-way between
+   the lowest and highest energy, and the pulse length is bounded from the
+   energies at two exposures. The protocol they drive is in section 1.20.
+
+
+11. CODEBRIX-HMD-AUDIO: PUBLISHED METHODS
+
+   crates/codebrix-hmd-audio (positional headphone audio and generated game
+   sounds; used only by the maintainer tool codebrix-hmd-tool for its cue
+   sounds, never part of the shipped library) was written for this
+   project. No third-party code was copied or adapted into it. It uses the
+   crate pulseaudio 0.3.2 (MIT; listed in section 6 with the crates it
+   brings in) for the messages of the PulseAudio native protocol, and
+   glam. No recorded or
+   downloaded audio and no head-related transfer function data set is
+   used: every sound is computed. The following published methods were
+   implemented from their descriptions:
+   - src/spatial.rs: the interaural time difference of a spherical head,
+     R. S. Woodworth, "Experimental Psychology", Holt, 1938; the head-shadow
+     filter and its alpha(theta) parameter (alpha_min 0.1, theta_min 150
+     degrees), and the structure of a pinna model as delayed echoes, from
+     C. P. Brown and R. O. Duda, "A structural model for binaural sound
+     synthesis", IEEE Transactions on Speech and Audio Processing 6(5),
+     1998 (the pinna coefficients used here are this project's own); the
+     "directional bands" of J. Blauert, "Spatial Hearing", MIT Press, as
+     the idea behind the gentle front, back and elevation colouring (the
+     filter settings are this project's own); the bilinear transform
+     (textbook).
+   - src/dsp.rs: the biquad formulas of R. Bristow-Johnson, "Cookbook
+     formulae for audio EQ biquad filter coefficients"; the PolyBLEP
+     sawtooth of V. Välimäki and A. Huovilainen, "Antialiasing oscillators
+     in subtractive synthesis", IEEE Signal Processing Magazine 24(2),
+     2007; Catmull-Rom cubic interpolation for fractional delays
+     (E. Catmull and R. Rom, "A class of local interpolating splines",
+     1974); SplitMix64 (constants as published by Sebastiano Vigna).
+   - src/reverb.rs: the feedback delay network of J. Stautner and
+     M. Puckette, "Designing multi-channel reverberators", Computer Music
+     Journal 6(1), 1982, with per-line absorption filters set from the
+     decay time as in J.-M. Jot and A. Chaigne, "Digital delay networks
+     for designing artificial reverberators", AES Convention 90, 1991; the
+     fast Walsh-Hadamard transform (textbook).
+   - src/synth: frequency-modulation synthesis (J. M. Chowning, "The
+     synthesis of complex audio spectra by means of frequency modulation",
+     Journal of the Audio Engineering Society 21(7), 1973); the
+     source-filter model of the voice with parallel formant filters
+     (G. Fant, "Acoustic Theory of Speech Production", Mouton, 1960);
+     modal synthesis with the partial ratios of a free bar (1, 2.76, 5.40,
+     8.93; textbook beam theory); a phase-locked loop for the wing-beat
+     phase (textbook).
+   - src/analysis.rs: the radix-2 fast Fourier transform (J. W. Cooley and
+     J. W. Tukey, "An algorithm for the machine calculation of complex
+     Fourier series", Mathematics of Computation 19, 1965); cross-
+     correlation for the time difference, limited to a band in the
+     frequency domain (after C. H. Knapp and G. C. Carter, "The
+     generalized correlation method for estimation of time delay", IEEE
+     Transactions on Acoustics, Speech and Signal Processing 24(4), 1976);
+     spectral centroid, spread, roll-off and flatness (textbook audio
+     descriptors).
+   - tests/verification.rs: the low-frequency limit 3 (a / c) sin(azimuth)
+     of the interaural time difference of G. F. Kuhn, "Model for the
+     interaural time differences in the azimuthal plane", Journal of the
+     Acoustical Society of America 62(1), 1977, used as a reference only.
+   - src/wav.rs: the RIFF WAVE file layout for 16-bit PCM (published
+     format), with triangular dither (textbook).
+
+
+12. CODEBRIX-HMD-ANIMATION: CODE TAKEN FROM VELLO, SKIA'S SWEEP ANGLE, .NET'S
+    SORT ORDER
+
+   crates/codebrix-hmd-animation (2D drawing and animation on panels) was
+   written for the CodeBrix projects (it is this project's own code, made
+   from the 2D animation crate of CodeBrix.WebPlatform.WebGpu, which is
+   covered by the same Apache-2.0 licence). Its renderer contains code
+   taken from the vello project, and inside that code a few lines that
+   vello marks as coming from Skia; one internal sort follows .NET's
+   published algorithm. They are compiled into the crate (the shaders as
+   text, the rest as code) and stay under their own licences:
+
+   12.1 vello (the Linebender project)
+   Source:   the crates vello_shaders 0.12.0 and vello_encoding 0.12.0 as
+             crates.io published them (https://github.com/linebender/vello).
+             Neither crate, nor vello itself, is a dependency: the code was
+             taken into the crate's own files.
+   Licence:  the crates declare "Apache-2.0 OR MIT"; the shader files carry
+             "SPDX-License-Identifier: Apache-2.0 OR MIT OR Unlicense" and
+             ramp_cache.rs "Apache-2.0 OR MIT". USED UNDER Apache-2.0 (the
+             text is licenses/texts/Apache-2.0.txt and the repository's
+             LICENSE). Copyright 2022 the Vello Authors (the files' headers;
+             the crates' LICENSE-MIT says "Copyright 2020 the Vello Authors").
+   Taken, and where (all under src/rendering/core/):
+   - composite.wgsl: COPIED VERBATIM - everything from "// Color mixing
+     modes" to the end of vello_shaders-0.12.0/shader/shared/blend.wgsl
+     (the mix and compose mode constants and functions, screen,
+     color_dodge, color_burn, hard_light, soft_light, the saturation and
+     luminosity helpers, blend_mix, blend_compose, unpremultiply,
+     blend_mix_compose); the file keeps vello's copyright and SPDX lines
+     above the copied block.
+   - paint.wgsl: TRANSLATED AND ADAPTED from vello_shaders-0.12.0/shader/
+     fine.wgsl - extend_mode_normalized and the extend constants (copied),
+     the radial-gradient parameter (strip, focal-on-circle, cone and
+     circular kinds) and the sweep-gradient angle, as functions of one
+     pixel.
+   - paint.rs: TRANSLATED TO RUST from vello_shaders-0.12.0/shader/
+     draw_leaf.wgsl (the two-point conical gradient set-up,
+     two_point_to_unit_line, from_poly2, the sweep set-up, the radial kind
+     constants of shader/shared/config.wgsl), and ADAPTED from
+     vello_encoding-0.12.0/src/ramp_cache.rs (make_ramp, the 512-sample
+     gradient ramp, and slots reused least recently used first).
+   - common.wgsl is the crate's own; its header names the vello material
+     of the two shader files above.
+   Credits vello itself gives inside that material: the two-point conical
+   gradient set-up is "based on the algorithm at
+   https://skia.org/docs/dev/design/conical/" (a design document of the
+   Skia project); the blend and compose formulas are those of the W3C
+   specification "Compositing and Blending Level 1".
+
+   12.2 Skia (Google) - the sweep-gradient angle, inside the vello material
+   Source:   vello's fine.wgsl marks its sweep-gradient angle function as
+             "xy_to_unit_angle from Skia" (google/skia,
+             src/opts/SkRasterPipeline_opts.h), with polynomial constants
+             "generated using sollya": about ten lines (a seventh-degree
+             polynomial for the angle and the selects around it), in
+             src/rendering/core/paint.wgsl.
+   Licence:  BSD-3-Clause, the Skia project's LICENSE
+             (https://github.com/google/skia/blob/main/LICENSE):
+
+Copyright (c) 2011 Google Inc. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+  * Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+
+  * Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the
+    distribution.
+
+  * Neither the name of the copyright holder nor the names of its
+    contributors may be used to endorse or promote products derived
+    from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+   12.3 .NET's sort order (a published algorithm)
+   src/formations/dotnet_sort.rs reproduces the order in which .NET's
+   List<T>.Sort leaves elements with equal keys (an introspective sort:
+   insertion sort below 17 elements, median-of-three quicksort, heap sort
+   past a depth limit), so that formation targets come out in the order
+   the C# library gives them. It was written from the published algorithm
+   of .NET's ArraySortHelper<T> (dotnet/runtime, MIT licence, Copyright (c)
+   .NET Foundation and Contributors); no .NET source file was copied.
+   Listed as a credit.
+
+   12.4 Inside the vendored crates
+   kurbo's src/cubicbez.rs describes three of its functions as a "Rust
+   port of cu2qu" from the fontTools project
+   (https://github.com/fonttools/fonttools); kurbo carries no separate
+   notice for it and is published under "Apache-2.0 OR MIT" by its
+   authors. Listed as a credit.
+
+   12.5 The Oklab matrices
+   The stroke colour pickup (src/rendering/core/strokes.wgsl and
+   src/strokes/stroke_color_gpu.rs) converts to and from Oklab with Björn
+   Ottosson's published matrices (https://bottosson.github.io/posts/oklab/,
+   published under the MIT license and as public domain). Listed as a
+   credit.
+
+
+13. CODEBRIX-HMD-ANIMATION: THE feTURBULENCE REFERENCE CODE OF SVG 1.1 (W3C)
+
+   The Perlin turbulence of the SVG feTurbulence filter primitive in
+   crates/codebrix-hmd-animation - the lattice in src/svg/svg_filter.rs
+   (turbulence_lattice) and the per-pixel noise in
+   src/rendering/core/filter.wgsl (noise2, turbulence) - is a translation
+   to Rust and WGSL of the reference C code in the W3C specification
+   "Scalable Vector Graphics (SVG) 1.1 (Second Edition)", section 15.25
+   "Filter primitive 'feTurbulence'"
+   (https://www.w3.org/TR/SVG11/filters.html#feTurbulenceElement), which
+   defines the primitive by that code; its pseudo-random generator is the
+   Park and Miller "minimal standard" generator the code cites. Changes:
+   Rust and WGSL syntax, the lattice built once per seed on the CPU and
+   read by the shader, per-pixel evaluation on the GPU, the stitching
+   state passed explicitly; the arithmetic is the reference's. Both places
+   are marked in the code.
+
+     Copyright © 2011 W3C® (MIT, ERCIM, Keio). This software includes
+     material copied from or derived from Scalable Vector Graphics (SVG) 1.1
+     (Second Edition), https://www.w3.org/TR/SVG11/.
+
+   It is used under the W3C Document License
+   (https://www.w3.org/copyright/document-license-2023/), whose notice
+   follows:
+
+     License
+
+     By using and/or copying this document, or the W3C document from which
+     this statement is linked, you (the licensee) agree that you have read,
+     understood, and will comply with the following terms and conditions:
+
+     Permission to copy, and distribute the contents of this document, or
+     the W3C document from which this statement is linked, in any medium
+     for any purpose and without fee or royalty is hereby granted, provided
+     that you include the following on ALL copies of the document, or
+     portions thereof, that you use:
+
+     - A link or URL to the original W3C document.
+     - The pre-existing copyright notice of the original author, or if it
+       doesn't exist, a notice (hypertext is preferred, but a textual
+       representation is permitted) of the form: "Copyright ©
+       [$date-of-document] World Wide Web Consortium.
+       https://www.w3.org/copyright/document-license-2023/"
+     - If it exists, the STATUS of the W3C document.
+
+     When space permits, inclusion of the full text of this NOTICE should be
+     provided. We request that authorship attribution be provided in any
+     software, documents, or other items or products that you create
+     pursuant to the implementation of the contents of this document, or
+     any portion thereof.
+
+     No right to create modifications or derivatives of W3C documents is
+     granted pursuant to this license, except as follows: To facilitate
+     implementation of the technical specifications set forth in this
+     document, anyone may prepare and distribute derivative works and
+     portions of this document in software, in supporting materials
+     accompanying software, and in documentation of software, PROVIDED that
+     all such works include the notice below. HOWEVER, the publication of
+     derivative works of this document for use as a technical specification
+     is expressly prohibited.
+
+     In addition, "Code Components" - Web IDL in sections clearly marked as
+     Web IDL; and W3C-defined markup (HTML, CSS, etc.) and computer
+     programming language code clearly marked as code examples - are
+     licensed under the W3C Software License.
+
+     The notice is:
+
+     "Copyright © 2023 W3C®. This software or document includes material
+     copied from or derived from [title and URI of the W3C document]."
+
+     Disclaimers
+
+     THIS DOCUMENT IS PROVIDED "AS IS," AND COPYRIGHT HOLDERS MAKE NO
+     REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED, INCLUDING, BUT NOT
+     LIMITED TO, WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+     PURPOSE, NON-INFRINGEMENT, OR TITLE; THAT THE CONTENTS OF THE DOCUMENT
+     ARE SUITABLE FOR ANY PURPOSE; NOR THAT THE IMPLEMENTATION OF SUCH
+     CONTENTS WILL NOT INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS,
+     TRADEMARKS OR OTHER RIGHTS.
+
+     COPYRIGHT HOLDERS WILL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL
+     OR CONSEQUENTIAL DAMAGES ARISING OUT OF ANY USE OF THE DOCUMENT OR THE
+     PERFORMANCE OR IMPLEMENTATION OF THE CONTENTS THEREOF.
+
+     The name and trademarks of copyright holders may NOT be used in
+     advertising or publicity pertaining to this document or its contents
+     without specific, written prior permission. Title to copyright in this
+     document will at all times remain with copyright holders.
+
+
+14. CODEBRIX-HMD-GRAPHICS: THREE TONE-MAPPING CURVES
+
+   Three of the 3D scene's tone operators in crates/codebrix-hmd-graphics
+   follow code published by others. They are written out in WGSL in
+   src/render/tone.wgsl (aces_fitted, aces_narkowicz, pbr_neutral; compiled
+   into the crate as shader text), as this project's own CodeBrix.WebGpu and
+   CodeBrix.WebPlatform.WebGpu libraries carry them; the constants and the
+   arithmetic are those of the sources named here.
+
+   14.1 aces_fitted (C#: ToneMapOperator.AcesFitted)
+   Source:   ACES.hlsl in the Baking Lab project by MJP and David Neubelt,
+             https://github.com/TheRealMJP/BakingLab - the two colour
+             matrices and the constants of the fitted curve. That file says:
+             "The code in this file was originally written by Stephen Hill
+             (@self_shadow), who deserves all credit for coming up with this
+             fit and implementing it."
+   Licence:  MIT - the project's LICENSE, verbatim:
+
+MIT License
+
+Copyright (c) 2016 MJP
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+   14.2 aces_narkowicz (C#: ToneMapOperator.AcesNarkowicz, the default)
+   Source:   Krzysztof Narkowicz, "ACES Filmic Tone Mapping Curve" (2016),
+             https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/
+             - the five constants of the curve.
+   Licence:  offered by the author as "free to use under public domain CC0
+             or MIT license"; used here under CC0 (public domain), which asks
+             for no notice. Listed as a credit.
+
+   14.3 pbr_neutral (C#: ToneMapOperator.KhronosPbrNeutral)
+   Source:   PBR_Neutral/pbrNeutral.glsl in the Khronos Group's ToneMapping
+             repository, https://github.com/KhronosGroup/ToneMapping - the
+             Khronos PBR Neutral reference function, translated from GLSL
+             into WGSL (changed only as far as the translation required).
+   Licence:  Apache License, Version 2.0 (that repository's LICENSE.md); the
+             licence text is the repository's LICENSE (PART 1 of
+             LICENSE-CodeBrixHmd.txt) and licenses/texts/Apache-2.0.txt.

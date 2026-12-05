@@ -1,0 +1,11 @@
+[package]
+name = "codebrix-hmd-v4l2"
+description = "Direct access to Linux V4L2 video capture devices (no C library)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+libc.workspace = true

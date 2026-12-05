@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100">
+  <text id="a" x="10.5" y="30" font-size="20">Hello there</text>
+  <text id="b" x="100" y="60" font-size="20" text-anchor="middle">Mid</text>
+  <text id="c" x="10.25" y="90" font-size="13.3">Odd size <tspan font-size="20">big</tspan></text>
+</svg>

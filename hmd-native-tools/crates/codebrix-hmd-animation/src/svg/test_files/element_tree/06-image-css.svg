@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="100" viewBox="0 0 200 100">
+  <style>.off { display: none; } .ghost { visibility: hidden; }</style>
+  <image id="embedded" x="10" y="10" width="40" height="40" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAYAAACzzX7wAAAAEklEQVR4nGP4z8DwHx9moL0CAHD0P8F+ACg+AAAAAElFTkSuQmCC"/>
+  <image id="sliced" x="60" y="10" width="40" height="40" preserveAspectRatio="xMinYMin slice" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAYAAACzzX7wAAAAEklEQVR4nGP4z8DwHx9moL0CAHD0P8F+ACg+AAAAAElFTkSuQmCC"/>
+  <image id="stretched" x="110" y="10" width="40" height="40" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAYAAACzzX7wAAAAEklEQVR4nGP4z8DwHx9moL0CAHD0P8F+ACg+AAAAAElFTkSuQmCC" transform="rotate(10)"/>
+  <rect id="by-class" class="off" x="10" y="60" width="20" height="20"/>
+  <g id="ghosts" class="ghost"><rect id="ghost-child" x="40" y="60" width="20" height="20"/><rect id="back" x="70" y="60" width="20" height="20" style="visibility:visible"/></g>
+  <text id="turned" x="120" y="80" font-size="12" transform="rotate(-15 120 80)">Turn</text>
+  <text x="10" y="95" font-size="8">No id</text>
+</svg>

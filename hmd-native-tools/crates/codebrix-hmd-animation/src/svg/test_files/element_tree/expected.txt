@@ -1,0 +1,110 @@
+# The node trees CodeBrix.Imaging.Drawing.NoSkia 1.0.337.798 (the C# library the VR contract mirrors) compiles for the
+# documents of this folder: one line per node in traversal order, indented by depth. Written by a reference dumper
+# outside the repository (DrawingSvg.FromSvg with Roboto registered, then Scene.Traverse()); read by tests_element_tree.rs
+# and by the managed SvgNodeTreeTests.
+== 01-anchor.svg
+Fragment svg id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,300,200 document=0,0,300,200 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=1
+  Anchor a id=link href=textedit://file.tex:12 target=_blank title=Go to source visible=True renderable=True geometry=10,10,182.141,107.99 document=10,10,182.141,107.99 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=2
+    Path path id=tri href=(null) target=(null) title=(null) visible=True renderable=True geometry=10,10,60,40 document=10,10,60,40 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+    Shape rect id=box href=(null) target=(null) title=(null) visible=True renderable=True geometry=100,60,180,90 document=97.859,42.01,182.141,107.99 transform=0.866,0.5,-0.5,0.866,56.256,-59.952 total=0.866,0.5,-0.5,0.866,56.256,-59.952 children=0
+== 02-structure.svg
+Fragment svg id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,480,200 document=0,0,960,400 transform=2,0,0,2,0,0 total=2,0,0,2,0,0 children=5
+  Container title id=(null) href=(null) target=(null) title=(null) visible=True renderable=False geometry=empty document=empty transform=1,0,0,1,0,0 total=2,0,0,2,0,0 children=0
+  Container desc id=(null) href=(null) target=(null) title=(null) visible=True renderable=False geometry=empty document=empty transform=1,0,0,1,0,0 total=2,0,0,2,0,0 children=0
+  Container defs id=(null) href=(null) target=(null) title=(null) visible=True renderable=False geometry=empty document=empty transform=1,0,0,1,0,0 total=2,0,0,2,0,0 children=0
+  Group g id=outer href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,98,40 document=20,10,216,90 transform=1,0,0,1,10,5 total=2,0,0,2,20,10 children=3
+    Group g id=inner href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,20,20 document=20,10,100,90 transform=2,0,0,2,0,0 total=4,0,0,4,20,10 children=2
+      Shape ellipse id=egg href=(null) target=(null) title=(null) visible=True renderable=True geometry=2,5,18,15 document=28,30,92,70 transform=1,0,0,1,0,0 total=4,0,0,4,20,10 children=0
+      Shape line id=stick href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,20,20 document=20,10,100,90 transform=1,0,0,1,0,0 total=4,0,0,4,20,10 children=0
+    Use use id=dot-use href=(null) target=(null) title=(null) visible=True renderable=True geometry=1,1,9,9 document=142,32,158,48 transform=1,0,0,1,60,10 total=2,0,0,2,140,30 children=1
+      Shape circle id=dot href=(null) target=(null) title=(null) visible=True renderable=True geometry=1,1,9,9 document=142,32,158,48 transform=1,0,0,1,0,0 total=2,0,0,2,140,30 children=0
+    Use use id=sym-use href=(null) target=(null) title=(null) visible=True renderable=True geometry=82,12,98,28 document=184,34,216,66 transform=1,0,0,1,0,0 total=2,0,0,2,20,10 children=1
+      Fragment symbol id=sym href=(null) target=(null) title=(null) visible=True renderable=True geometry=1,1,9,9 document=184,34,216,66 transform=2,0,0,2,80,10 total=4,0,0,4,180,30 children=1
+        Shape rect id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=1,1,9,9 document=184,34,216,66 transform=1,0,0,1,0,0 total=4,0,0,4,180,30 children=0
+  Fragment svg id=nested href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,180,50 document=240,20,960,220 transform=2,0,0,2,120,10 total=4,0,0,4,240,20 children=2
+    Shape polygon id=poly href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,30,20 document=240,20,360,100 transform=1,0,0,1,0,0 total=4,0,0,4,240,20 children=0
+    Shape polyline id=zig href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,10,20,20 document=240,60,320,100 transform=1,0,0,1,0,0 total=4,0,0,4,240,20 children=0
+== 03-visibility.svg
+Fragment svg id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,100,100 document=0,0,100,100 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=7
+  Shape rect id=shown href=(null) target=(null) title=(null) visible=True renderable=True geometry=10,10,30,30 document=10,10,30,30 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Shape rect id=hidden href=(null) target=(null) title=(null) visible=False renderable=False geometry=40,10,60,30 document=40,10,60,30 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Group g id=gone href=(null) target=(null) title=(null) visible=False renderable=False geometry=40,40,60,60 document=40,40,60,60 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=1
+    Shape circle id=inside-gone href=(null) target=(null) title=(null) visible=True renderable=True geometry=40,40,60,60 document=40,40,60,60 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Group g id=hidden-group href=(null) target=(null) title=(null) visible=False renderable=False geometry=60,60,80,80 document=60,60,80,80 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=1
+    Shape circle id=shown-in-hidden href=(null) target=(null) title=(null) visible=True renderable=True geometry=60,60,80,80 document=60,60,80,80 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Shape rect id=styled-none href=(null) target=(null) title=(null) visible=False renderable=False geometry=10,60,20,70 document=10,60,20,70 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Path path id=empty-path href=(null) target=(null) title=(null) visible=True renderable=True geometry=empty document=empty transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Shape rect id=zero href=(null) target=(null) title=(null) visible=True renderable=True geometry=empty document=empty transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+== 04-text-image-switch.svg
+Fragment svg id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,200,120 document=0,0,200,120 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=6
+  Text text id=label href=(null) target=(null) title=(null) visible=True renderable=True geometry=10,11.445,107,34.883 document=10,11.445,107,34.883 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Image image id=pic href=(null) target=(null) title=(null) visible=True renderable=False geometry=empty document=empty transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Switch switch id=sw href=(null) target=(null) title=(null) visible=True renderable=True geometry=10,60,40,80 document=10,60,40,80 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=1
+    Shape rect id=first-choice href=(null) target=(null) title=(null) visible=True renderable=True geometry=10,60,40,80 document=10,60,40,80 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Anchor a id=bare-link href=https://example.org/page target=(null) title=(null) visible=True renderable=True geometry=135,75,165,105 document=135,75,165,105 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=1
+    Shape circle id=c href=(null) target=(null) title=(null) visible=True renderable=True geometry=135,75,165,105 document=135,75,165,105 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Mask mask id=m href=(null) target=(null) title=(null) visible=True renderable=False geometry=empty document=empty transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Path path id=with-marker href=(null) target=(null) title=(null) visible=True renderable=True geometry=empty document=empty transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=1
+    Marker marker id=mk href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,4,4 document=180,100,184,104 transform=1,0,0,1,180,100 total=1,0,0,1,180,100 children=1
+      Path path id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,4,4 document=180,100,184,104 transform=1,0,0,1,0,0 total=1,0,0,1,180,100 children=0
+== 05-transforms.svg
+Fragment svg id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=-14.142,0,300,300 document=53.787,75,525,525 transform=1.5,0,0,1.5,75,75 total=1.5,0,0,1.5,75,75 children=3
+  Group g id=spin href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,47.053,40 document=53.787,96.213,146.121,188.547 transform=0.707,0.707,-0.707,0.707,14.142,14.142 total=1.061,1.061,-1.061,1.061,96.213,96.213 children=3
+    Shape rect id=sq href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,40,40 document=61.268,96.213,138.64,188.547 transform=1,0,0.176,1,0,0 total=1.061,1.061,-0.874,1.248,96.213,96.213 children=0
+    Group g id=empty-group href=(null) target=(null) title=(null) visible=True renderable=True geometry=empty document=empty transform=1,0,0,1,0,0 total=1.061,1.061,-1.061,1.061,96.213,96.213 children=0
+    Group g id=deep href=(null) target=(null) title=(null) visible=True renderable=True geometry=5,5,15,15 document=85.607,117.426,106.82,138.64 transform=1,0,0,1,5,5 total=1.061,1.061,-1.061,1.061,96.213,106.82 children=1
+      Shape circle id=ci href=(null) target=(null) title=(null) visible=True renderable=True geometry=5,5,15,15 document=85.607,117.426,106.82,138.64 transform=1,0,0,1,0,0 total=1.061,1.061,-1.061,1.061,96.213,106.82 children=0
+  Container (null) id=(null) href=(null) target=(null) title=(null) visible=True renderable=False geometry=empty document=empty transform=1,0,0,1,0,0 total=1.5,0,0,1.5,75,75 children=0
+  Container metadata id=(null) href=(null) target=(null) title=(null) visible=True renderable=False geometry=empty document=empty transform=1,0,0,1,0,0 total=1.5,0,0,1.5,75,75 children=0
+== 06-image-css.svg
+Fragment svg id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,200,100 document=0,0,200,100 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=8
+  Container (null) id=(null) href=(null) target=(null) title=(null) visible=True renderable=False geometry=empty document=empty transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Image image id=embedded href=(null) target=(null) title=(null) visible=True renderable=True geometry=10,20,50,40 document=10,20,50,40 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Image image id=sliced href=(null) target=(null) title=(null) visible=True renderable=True geometry=60,10,140,50 document=60,10,140,50 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Image image id=stretched href=(null) target=(null) title=(null) visible=True renderable=True geometry=110,10,150,50 document=99.646,28.949,145.985,75.288 transform=0.985,0.174,-0.174,0.985,0,0 total=0.985,0.174,-0.174,0.985,0,0 children=0
+  Shape rect id=by-class href=(null) target=(null) title=(null) visible=False renderable=False geometry=10,60,30,80 document=10,60,30,80 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Group g id=ghosts href=(null) target=(null) title=(null) visible=False renderable=False geometry=40,60,90,80 document=40,60,90,80 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=2
+    Shape rect id=ghost-child href=(null) target=(null) title=(null) visible=False renderable=False geometry=40,60,60,80 document=40,60,60,80 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+    Shape rect id=back href=(null) target=(null) title=(null) visible=True renderable=True geometry=70,60,90,80 document=70,60,90,80 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Text text id=turned href=(null) target=(null) title=(null) visible=True renderable=True geometry=120,68.867,144,82.93 document=117.119,63.035,143.941,82.83 transform=0.966,-0.259,0.259,0.966,-16.617,33.784 total=0.966,-0.259,0.259,0.966,-16.617,33.784 children=0
+  Text text id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=10,87.578,29,96.953 document=10,87.578,29,96.953 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+== 07-markers-use.svg
+Fragment svg id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,240,120 document=0,0,240,120 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=7
+  Container defs id=(null) href=(null) target=(null) title=(null) visible=True renderable=False geometry=empty document=empty transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Shape polyline id=zig href=(null) target=(null) title=(null) visible=True renderable=True geometry=10,60,100,100 document=10,60,100,100 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=4
+    Marker marker id=arrow href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=5.2,86.8,22,103.6 transform=-0.72,0.96,-0.96,-0.72,22,94 total=-0.72,0.96,-0.96,-0.72,22,94 children=1
+      Path path id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=5.2,86.8,22,103.6 transform=1,0,0,1,0,0 total=-0.72,0.96,-0.96,-0.72,22,94 children=0
+    Marker marker id=dot href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=35,55,45,65 transform=1,0,0,1,35,55 total=1,0,0,1,35,55 children=1
+      Shape circle id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=35,55,45,65 transform=1,0,0,1,0,0 total=1,0,0,1,35,55 children=0
+    Marker marker id=dot href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=65,95,75,105 transform=1,0,0,1,65,95 total=1,0,0,1,65,95 children=1
+      Shape circle id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=65,95,75,105 transform=1,0,0,1,0,0 total=1,0,0,1,65,95 children=0
+    Marker marker id=arrow href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=88,56.4,104.8,73.2 transform=0.72,-0.96,0.96,0.72,88,66 total=0.72,-0.96,0.96,0.72,88,66 children=1
+      Path path id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=88,56.4,104.8,73.2 transform=1,0,0,1,0,0 total=0.72,-0.96,0.96,0.72,88,66 children=0
+  Path path id=curve href=(null) target=(null) title=(null) visible=True renderable=True geometry=120,55,230,105 document=120,55,230,105 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=2
+    Marker marker id=dot href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=197.5,97.5,202.5,102.5 transform=0.5,0,0,0.5,197.5,97.5 total=0.5,0,0,0.5,197.5,97.5 children=1
+      Shape circle id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=197.5,97.5,202.5,102.5 transform=1,0,0,1,0,0 total=0.5,0,0,0.5,197.5,97.5 children=0
+    Marker marker id=dot href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=227.5,97.5,232.5,102.5 transform=0.5,0,0,0.5,227.5,97.5 total=0.5,0,0,0.5,227.5,97.5 children=1
+      Shape circle id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=227.5,97.5,232.5,102.5 transform=1,0,0,1,0,0 total=0.5,0,0,0.5,227.5,97.5 children=0
+  Shape polygon id=tri href=(null) target=(null) title=(null) visible=True renderable=True geometry=130,20,170,50 document=130,20,170,50 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=3
+    Marker marker id=dot href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=167.5,17.5,172.5,22.5 transform=0.5,0,0,0.5,167.5,17.5 total=0.5,0,0,0.5,167.5,17.5 children=1
+      Shape circle id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=167.5,17.5,172.5,22.5 transform=1,0,0,1,0,0 total=0.5,0,0,0.5,167.5,17.5 children=0
+    Marker marker id=dot href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=147.5,47.5,152.5,52.5 transform=0.5,0,0,0.5,147.5,47.5 total=0.5,0,0,0.5,147.5,47.5 children=1
+      Shape circle id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=147.5,47.5,152.5,52.5 transform=1,0,0,1,0,0 total=0.5,0,0,0.5,147.5,47.5 children=0
+    Marker marker id=dot href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=127.5,17.5,132.5,22.5 transform=0.5,0,0,0.5,127.5,17.5 total=0.5,0,0,0.5,127.5,17.5 children=1
+      Shape circle id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=127.5,17.5,132.5,22.5 transform=1,0,0,1,0,0 total=0.5,0,0,0.5,127.5,17.5 children=0
+  Use use id=twice href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,22,10 document=15,15,48,30 transform=1.5,0,0,1.5,15,15 total=1.5,0,0,1.5,15,15 children=1
+    Group g id=pair href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,22,10 document=15,15,48,30 transform=1,0,0,1,0,0 total=1.5,0,0,1.5,15,15 children=2
+      Shape rect id=pa href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=15,15,30,30 transform=1,0,0,1,0,0 total=1.5,0,0,1.5,15,15 children=0
+      Shape rect id=pb href=(null) target=(null) title=(null) visible=True renderable=True geometry=12,0,22,10 document=33,15,48,30 transform=1,0,0,1,0,0 total=1.5,0,0,1.5,15,15 children=0
+  Use use id=missing href=(null) target=(null) title=(null) visible=True renderable=False geometry=empty document=empty transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Anchor a id=nested-link href=#top target=(null) title=Top visible=True renderable=True geometry=60,5,82,15 document=60,5,82,15 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=1
+    Group g id=in-link href=(null) target=(null) title=(null) visible=True renderable=True geometry=60,5,82,15 document=60,5,82,15 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=1
+      Use use id=pair-in-link href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,22,10 document=60,5,82,15 transform=1,0,0,1,60,5 total=1,0,0,1,60,5 children=1
+        Group g id=pair href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,22,10 document=60,5,82,15 transform=1,0,0,1,0,0 total=1,0,0,1,60,5 children=2
+          Shape rect id=pa href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,10,10 document=60,5,70,15 transform=1,0,0,1,0,0 total=1,0,0,1,60,5 children=0
+          Shape rect id=pb href=(null) target=(null) title=(null) visible=True renderable=True geometry=12,0,22,10 document=72,5,82,15 transform=1,0,0,1,0,0 total=1,0,0,1,60,5 children=0
+== 08-text-anchors.svg
+Fragment svg id=(null) href=(null) target=(null) title=(null) visible=True renderable=True geometry=0,0,200,100 document=0,0,200,100 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=3
+  Text text id=a href=(null) target=(null) title=(null) visible=True renderable=True geometry=10.5,11.445,107.5,34.883 document=10.5,11.445,107.5,34.883 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Text text id=b href=(null) target=(null) title=(null) visible=True renderable=True geometry=83,41.445,117,64.883 document=83,41.445,117,64.883 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0
+  Text text id=c href=(null) target=(null) title=(null) visible=True renderable=True geometry=10.25,71.445,93.25,94.883 document=10.25,71.445,93.25,94.883 transform=1,0,0,1,0,0 total=1,0,0,1,0,0 children=0

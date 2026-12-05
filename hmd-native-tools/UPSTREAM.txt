@@ -1,0 +1,114 @@
+================================================================================
+hmd-native-tools - UPSTREAM SOURCES
+================================================================================
+
+Two kinds of outside source are in this tree: code PORTED from reference drivers
+into our own Rust files (each such file carries a provenance header), and the
+third-party crates VENDORED unmodified in vendor/. THIRD-PARTY-NOTICES.txt is the
+authoritative record of both; this file is the short map.
+
+PORTED CODE (THIRD-PARTY-NOTICES.txt sections 1 to 3, 7, 12, 13 and 14)
+--------------------------------------------------------------------------------
+  Monado (OpenXR runtime), BSL-1.0
+    Repository: https://gitlab.freedesktop.org/monado/monado
+    Commit:     af5f17c441edfd145ceabe02d36177ecdf19de5f
+    Ported into (notices 1.1 to 1.17, 1.21 and section 3):
+      crates/codebrix-hmd-wmr/src/protocol.rs, config_key.rs, readout.rs,
+      config.rs, device.rs, control.rs, camera.rs,
+      controller/protocol.rs, controller/firmware.rs, controller/config.rs,
+      controller/mod.rs, controller/models.rs
+      and, as facts, the Samsung HMD Odyssey headset profile
+      (src/CodeBrix.WebGpu.VR.SamsungOdyssey/Profiles/samsung-hmd-odyssey.profile.json)
+      crates/codebrix-hmd-core/src/camera_model.rs, optics.rs
+      crates/codebrix-hmd-display/src/distortion.rs
+      crates/codebrix-hmd-constellation/src/p3p.rs (the Lambda Twist P3P solver,
+      from Monado's C source; the MPL-2.0 lambda-twist crate was not read)
+    Read as reference only (no code or text taken): notices 1.9, 1.18, 1.19.
+
+  Monado, Jan Schmidt's branch dev-constellation-controller-tracking, BSL-1.0
+    Repository: https://gitlab.freedesktop.org/thaytan/monado
+    Commit:     b1c850a015d2d3776414b31168e8f135990c0d8f
+    Ported into (notice 1.20): crates/codebrix-hmd-wmr/src/controller/led.rs
+    (the controller LED sync: timesync, keepalive, frame notification).
+
+  OpenHMD, BSL-1.0
+    Repository: https://github.com/OpenHMD/OpenHMD
+    Commit:     1c33bad276d84b71a309fc0637187bd3070441c4
+    Nothing copied: read as a cross-check only (notice section 2), and its
+    configuration key table compared byte for byte (section 3).
+
+  linuxvideo (Rust crate) 0.3.5, 0BSD
+    Repository: https://github.com/SludgePhD/LinuxVideo
+    Adapted into (notice section 7): crates/codebrix-hmd-v4l2/src/raw.rs and
+    src/lib.rs (V4L2 structure layouts and request numbers). Not a dependency.
+
+  vello (2D renderer), Apache-2.0 OR MIT (used under Apache-2.0)
+    Crates: vello_shaders 0.12.0 and vello_encoding 0.12.0 as crates.io published them
+    (https://github.com/linebender/vello). Not dependencies.
+    Taken into (notice section 12): crates/codebrix-hmd-animation/src/rendering/core/
+    composite.wgsl (copied), paint.wgsl (translated), paint.rs (translated and adapted);
+    inside that material about ten lines vello marks as coming from Skia (BSD-3-Clause,
+    notice 12.2).
+
+  SVG 1.1 (Second Edition), the feTurbulence reference code (W3C), W3C Document License
+    Specification: https://www.w3.org/TR/SVG11/filters.html#feTurbulenceElement
+    Translated into (notice section 13): crates/codebrix-hmd-animation/src/svg/
+    svg_filter.rs (turbulence_lattice) and src/rendering/core/filter.wgsl (noise2,
+    turbulence).
+
+  Three tone-mapping curves, written out in crates/codebrix-hmd-graphics/src/render/
+  tone.wgsl (notice section 14):
+    aces_fitted - Stephen Hill's ACES fit, from ACES.hlsl of Baking Lab
+      (https://github.com/TheRealMJP/BakingLab), MIT;
+    aces_narkowicz - Krzysztof Narkowicz's ACES filmic curve (2016), CC0 or MIT
+      (used under CC0);
+    pbr_neutral - Khronos PBR Neutral, from pbrNeutral.glsl of
+      https://github.com/KhronosGroup/ToneMapping, Apache-2.0.
+
+Published methods implemented from their descriptions (no code taken) are listed
+in THIRD-PARTY-NOTICES.txt sections 9 to 12; facts taken from the hardware itself
+in section 5.
+
+VENDORED CRATES (vendor/)
+--------------------------------------------------------------------------------
+Source: crates.io, exactly the versions and checksums Cargo.lock records; Cargo.lock
+is the pin. Each crate a Linux x86-64 build compiles is the published crate byte for
+byte; every other crate of the lock is a placeholder (README.txt, VENDORED CRATES).
+licenses/crates.tsv lists every crate: name, version, declared licence, licence
+files, real or placeholder, and the licence verdict. revendor.sh regenerates the set.
+The text crates of codebrix-hmd-gpu (harfrust, read-fonts, font-types, yoke,
+yoke-derive, zerofrom, zerofrom-derive, synstructure, stable_deref_trait,
+ab_glyph_rasterizer) were taken, offline, from CodeBrix.WebPlatform.WebGpu's vendored
+crate folder, which holds the same published crates at the same versions; their
+checksums are the ones crates.io publishes (Cargo.lock), and the nine of them that are
+in the development machine's cargo cache match it file for file.
+The crates of codebrix-hmd-animation (kurbo, peniko, color, linebender_resource_handle,
+polycool, i_overlay, i_float, i_shape, i_tree, i_key_sort, usvg, svgtypes, roxmltree,
+simplecss, siphasher, strict-num, float-cmp, tiny-skia-path, arrayref, data-url, base64,
+imagesize, pico-args, xmlwriter, fontdb, slotmap, tinyvec, skrifa, unicode-bidi,
+unicode-script, unicode-vo, velato, serde_repr, version_check, the placeholder euclid,
+and serde and serde_derive, which velato made real crates instead of placeholders) were
+taken the same way, offline, from the vendored crate folders of CodeBrix.WebPlatform.WebGpu
+(its Animation package's set first) and of CodeBrix.WebPlatform's FrontendBuilder (the
+platform's set), at the versions the WebPlatform animation crate uses; every one of them
+matches the development machine's cargo cache file for file (dot files apart, which cargo
+vendor leaves out).
+
+STANDARD LICENCE TEXTS (licenses/texts/)
+--------------------------------------------------------------------------------
+Used by licenses/compose-license-codebrixhmd.sh only for the crates that publish no
+licence file of their own (README.txt, THE LICENCE TEXT OF THE LIBRARY):
+  MIT.txt         the standard MIT licence text (no copyright line; the composed file
+                  names each crate's authors from its manifest)
+  Apache-2.0.txt  the Apache License 2.0 as wgpu-hal publishes it (LICENSE.APACHE);
+                  the same copies CodeBrix.WebGpu keeps in wgpu-native-tools/licenses/texts/
+  CC0-1.0.txt     the CC0 1.0 Universal legal code as Debian distributes it
+                  (/usr/share/common-licenses/CC0-1.0), the text THIRD-PARTY-NOTICES.txt
+                  section 8.4 quotes
+
+BUILD IMAGE (linux/)
+--------------------------------------------------------------------------------
+The shipped library is built in quay.io/pypa/manylinux_2_28_x86_64, pinned by digest in
+linux/pins.env, with rustup and the Rust toolchain added from rust-lang.org
+(https://sh.rustup.rs; the toolchain version and its rustc commit are pinned and checked).
+Nothing from either is copied into this repository.

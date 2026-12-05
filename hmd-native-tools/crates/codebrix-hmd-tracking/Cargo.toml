@@ -1,0 +1,23 @@
+[package]
+name = "codebrix-hmd-tracking"
+description = "Live head tracking: one owner of the headset's sensors feeding the fast orientation path, the visual-inertial tracker and a recorder; pose fusion for rendering"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+codebrix-hmd-core.workspace = true
+codebrix-hmd-profile.workspace = true
+codebrix-hmd-v4l2.workspace = true
+codebrix-hmd-record.workspace = true
+codebrix-hmd-vio.workspace = true
+codebrix-hmd-constellation.workspace = true
+codebrix-hmd-wmr.workspace = true
+glam.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+codebrix-hmd-profile = { workspace = true, features = ["testing"] }
+codebrix-hmd-wmr = { workspace = true, features = ["testing"] }

@@ -1,0 +1,26 @@
+[package]
+name = "codebrix-hmd-session"
+description = "The retained scene behind the C interface: handles, command queue and atomic batches, published frames and events, live and headless VR sessions"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+# The session layer of libcodebrix_hmd.so (crates/codebrix-hmd is only its C interface).
+# It implements codebrix-hmd-runtime's App. The scene's 3D renderer (codebrix-hmd-graphics), native
+# text (codebrix-hmd-gpu) and the 2D drawings shown on panels (codebrix-hmd-animation: drawn into
+# the panels' textures) all draw on the runtime's device.
+[dependencies]
+codebrix-hmd-runtime.workspace = true
+codebrix-hmd-gpu.workspace = true
+codebrix-hmd-graphics.workspace = true
+codebrix-hmd-animation.workspace = true
+codebrix-hmd-profile.workspace = true
+# The display's option types (lens correction method, panel mode) in the session options.
+codebrix-hmd-display.workspace = true
+# The built-in synthetic headset profile (a headless session opened without a profile).
+codebrix-hmd-record.workspace = true
+
+[dev-dependencies]
+codebrix-hmd-profile = { workspace = true, features = ["testing"] }

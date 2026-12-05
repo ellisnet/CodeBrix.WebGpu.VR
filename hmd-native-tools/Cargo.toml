@@ -1,0 +1,133 @@
+# Rust-only driver and stereo renderer for PC virtual reality headsets.
+# First (and for now only) supported model: Samsung HMD Odyssey (2017).
+# Platform: Linux x86-64 only.
+
+[workspace]
+resolver = "3"
+members = [
+    "crates/codebrix-hmd-core",
+    # Headset profiles: everything specific to one headset model, as JSON (the loader,
+    # its validation, the udev rules generated from a profile).
+    "crates/codebrix-hmd-profile",
+    "crates/codebrix-hmd-hidraw",
+    "crates/codebrix-hmd-wmr",
+    "crates/codebrix-hmd-v4l2",
+    "crates/codebrix-hmd-record",
+    "crates/codebrix-hmd-vision",
+    "crates/codebrix-hmd-vio",
+    "crates/codebrix-hmd-tracking",
+    "crates/codebrix-hmd-display",
+    "crates/codebrix-hmd-constellation",
+    "crates/codebrix-hmd-runtime",
+    # The retained scene behind the C interface: handles, command queue and batches, the
+    # published frames and events, live and headless sessions (implements the runtime's App).
+    "crates/codebrix-hmd-session",
+    # The GPU base of the renderers (device, errors, clocks, maths, text) and the retained 3D
+    # scene drawn for two eyes (meshes, models from CBMD blobs, animation, lighting, ...).
+    "crates/codebrix-hmd-gpu",
+    "crates/codebrix-hmd-graphics",
+    # Real-time 2D drawing and animation, drawn into textures of a chosen size (panels in the
+    # world): the drawing session of CodeBrix.WebGpu.VR.Animation.
+    "crates/codebrix-hmd-animation",
+    # The native library an application loads (libcodebrix_hmd.so; shipped builds come ONLY from
+    # linux/build.sh). Depends on codebrix-hmd-runtime, never on codebrix-hmd-audio or a tool.
+    "crates/codebrix-hmd",
+    # Used ONLY by the maintainer tool codebrix-hmd-tool (its cue sounds); no library
+    # crate depends on it and it is never part of the shipped library.
+    "crates/codebrix-hmd-audio",
+    # Maintainer tools (command names hmd-tool, hmd-demo, hmd-display-test); not shipped.
+    "tools/codebrix-hmd-tool",
+    "tools/codebrix-hmd-demo",
+    "tools/codebrix-hmd-display-test",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+# The toolchain this code is built and tested with (edition 2024).
+rust-version = "1.100"
+
+[workspace.dependencies]
+codebrix-hmd-core = { path = "crates/codebrix-hmd-core" }
+codebrix-hmd-profile = { path = "crates/codebrix-hmd-profile" }
+codebrix-hmd-hidraw = { path = "crates/codebrix-hmd-hidraw" }
+codebrix-hmd-wmr = { path = "crates/codebrix-hmd-wmr" }
+codebrix-hmd-v4l2 = { path = "crates/codebrix-hmd-v4l2" }
+codebrix-hmd-display = { path = "crates/codebrix-hmd-display" }
+codebrix-hmd-record = { path = "crates/codebrix-hmd-record" }
+codebrix-hmd-vision = { path = "crates/codebrix-hmd-vision" }
+codebrix-hmd-vio = { path = "crates/codebrix-hmd-vio" }
+codebrix-hmd-tracking = { path = "crates/codebrix-hmd-tracking" }
+codebrix-hmd-constellation = { path = "crates/codebrix-hmd-constellation" }
+codebrix-hmd-audio = { path = "crates/codebrix-hmd-audio" }
+codebrix-hmd-runtime = { path = "crates/codebrix-hmd-runtime" }
+codebrix-hmd-session = { path = "crates/codebrix-hmd-session" }
+codebrix-hmd-gpu = { path = "crates/codebrix-hmd-gpu" }
+codebrix-hmd-graphics = { path = "crates/codebrix-hmd-graphics" }
+codebrix-hmd-animation = { path = "crates/codebrix-hmd-animation" }
+
+# Third-party crates. Only Apache-2.0 / MIT / BSD licensed crates are allowed (other
+# permissive licences as recorded in licenses/crates.tsv); every one is listed in
+# THIRD-PARTY-NOTICES.txt. Every crate the build needs is vendored in vendor/ and
+# .cargo/config.toml makes cargo take them from there: nothing comes from crates.io.
+glam = "0.34"
+libc = "0.2"
+serde_json = "1"
+# codebrix-hmd-wmr: raw USB access (pure Rust, talks to usbfs) for the camera commands.
+nusb = "0.2.9"
+# codebrix-hmd-display: RandR output leasing and the wgpu engine. The engine crates are
+# pinned exactly to 29.0.3 (the engine under wgpu-native v29.0.1.1); never 29.0.4.
+x11rb = { version = "0.14", default-features = false, features = ["randr"] }
+wgpu = { version = "=29.0.3", default-features = false, features = ["std", "vulkan", "wgsl"] }
+wgpu-core = { version = "=29.0.3", default-features = false }
+wgpu-hal = { version = "=29.0.3", default-features = false }
+wgpu-types = { version = "=29.0.3", default-features = false }
+wgpu-naga-bridge = { version = "=29.0.3", default-features = false }
+wgpu-core-deps-windows-linux-android = { version = "=29.0.3", default-features = false }
+naga = { version = "=29.0.3", default-features = false }
+# codebrix-hmd-gpu and codebrix-hmd-graphics: values written into GPU buffers as bytes (no
+# derive is used); text shaping (harfrust, with its font reader read-fonts) and glyph coverage
+# rasterising (ab_glyph_rasterizer), at the versions the CodeBrix.WebPlatform.WebGpu crates use.
+bytemuck = "1.25"
+harfrust = "=0.15.0"
+ab_glyph_rasterizer = "=0.1.10"
+# codebrix-hmd-animation (2D drawing on panels): curves (kurbo), the brush and blend
+# vocabulary (peniko), path combining (i_overlay), SVG documents (usvg with only its `text`
+# feature; svgtypes, the value parser usvg brings) and Lottie documents (velato with its default
+# `vello` feature OFF), at the versions the CodeBrix.WebPlatform.WebGpu crates use.
+kurbo = "=0.13.1"
+peniko = "=0.6.1"
+i_overlay = "=9.2.0"
+usvg = { version = "=0.50.0", default-features = false, features = ["text"] }
+svgtypes = "=0.16.2"
+velato = { version = "=0.12.0", default-features = false }
+# codebrix-hmd-audio (used only by the maintainer tool codebrix-hmd-tool): the PulseAudio
+# native protocol in pure Rust (playback to the headset's sink through PipeWire's pulse
+# server; links no C).
+pulseaudio = "0.3.2"
+
+[profile.release]
+opt-level = 3
+debug = true
+
+# The image processing and the visual-inertial estimator are optimised even
+# in development builds, so that their tests (simulations over many seconds
+# of data) stay quick.
+[profile.dev.package.codebrix-hmd-vision]
+opt-level = 3
+
+[profile.dev.package.codebrix-hmd-vio]
+opt-level = 3
+
+[profile.dev.package.codebrix-hmd-tracking]
+opt-level = 3
+
+[profile.dev.package.codebrix-hmd-constellation]
+opt-level = 3
+
+# codebrix-hmd-audio renders sound sample by sample: optimised in development builds
+# too, so that its tests (seconds of rendered audio) stay quick.
+[profile.dev.package.codebrix-hmd-audio]
+opt-level = 3

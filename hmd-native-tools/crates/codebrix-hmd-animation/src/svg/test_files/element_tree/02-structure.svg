@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="200" viewBox="0 0 200 100">
+  <title>Structure</title>
+  <desc>Groups, defs, use, symbol, nested svg</desc>
+  <defs>
+    <linearGradient id="grad"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient>
+    <circle id="dot" cx="5" cy="5" r="4" fill="url(#grad)"/>
+    <symbol id="sym" viewBox="0 0 10 10"><rect x="1" y="1" width="8" height="8" fill="purple"/></symbol>
+    <clipPath id="clip"><rect width="50" height="50"/></clipPath>
+  </defs>
+  <g id="outer" transform="translate(10 5)">
+    <g id="inner" transform="scale(2)" clip-path="url(#clip)">
+      <ellipse id="egg" cx="10" cy="10" rx="8" ry="5" fill="gold"/>
+      <line id="stick" x1="0" y1="0" x2="20" y2="20" stroke="black"/>
+    </g>
+    <use id="dot-use" xlink:href="#dot" x="60" y="10"/>
+    <use id="sym-use" href="#sym" x="80" y="10" width="20" height="20"/>
+  </g>
+  <svg id="nested" x="120" y="10" width="60" height="40" viewBox="0 0 30 20">
+    <polygon id="poly" points="0,0 30,0 15,20" fill="teal"/>
+    <polyline id="zig" points="0,20 10,10 20,20" fill="none" stroke="red"/>
+  </svg>
+</svg>

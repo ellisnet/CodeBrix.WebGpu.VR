@@ -1,0 +1,18 @@
+[package]
+name = "codebrix-hmd-display-test"
+description = "Leases the headset's panel and presents a timed stereo test pattern"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+# The command keeps its short name.
+[[bin]]
+name = "hmd-display-test"
+path = "src/main.rs"
+
+[dependencies]
+codebrix-hmd-display.workspace = true
+codebrix-hmd-profile.workspace = true
+x11rb = { workspace = true, features = ["present", "dri3"] }

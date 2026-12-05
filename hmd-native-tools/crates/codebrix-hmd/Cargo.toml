@@ -1,0 +1,28 @@
+[package]
+name = "codebrix-hmd"
+description = "The native library an application loads (libcodebrix_hmd.so): the C interface over the VR runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+# cdylib: libcodebrix_hmd.so, the file the CodeBrix.WebGpu.VR.LinuxX64 package ships (built for
+# shipping ONLY by ../../linux/build.sh, in the manylinux container with the network off).
+# rlib: so the unit tests and the link probe (examples/link_probe.rs) can call the functions.
+[lib]
+name = "codebrix_hmd"
+crate-type = ["cdylib", "rlib"]
+
+# The session layer (and through it the runtime and every library crate an application's VR
+# session needs: display, tracking, wmr, vio, constellation, vision, core, profile, record,
+# hidraw, v4l2). NEVER
+# codebrix-hmd-audio and none of the tools: this crate's dependency graph is exactly what the
+# shipped library is built from, and licenses/compose-license-codebrixhmd.sh composes the
+# licence text that ships beside it from that graph.
+[dependencies]
+codebrix-hmd-session.workspace = true
+
+# No dev-dependency with the profile crate's `testing` feature: the container build compiles
+# the link probe (an example, which takes the dev-dependencies) with the library, and that
+# feature embeds a file from outside hmd-native-tools/. The tests read the profile at run time.

@@ -1,0 +1,21 @@
+# hmd-native-tools/.gitattributes - byte-exact rules for the native build's inputs and outputs.
+# (The repository root's .gitattributes sets "* text=auto eol=lf" and keeps vendor/ byte-exact;
+# rules here take precedence for this folder.)
+
+# The licence text shipped beside libcodebrix_hmd.so must be byte-identical on every checkout,
+# whichever operating system did it: it is compared byte for byte by the build's gate and by
+# compose-license-codebrixhmd.sh --check. It holds licence files exactly as the crates publish
+# them, some with CRLF line endings, so no newline conversion may touch it or its inputs.
+licenses/** -text
+licenses/*.sh text eol=lf
+licenses/crates.tsv text eol=lf
+
+# Shell scripts, the pins and the C sources keep LF to run and compile (Windows checkouts included).
+*.sh text eol=lf
+*.env text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+
+# The pre-strip twin of the shipped library (unstripped/<rid>/). It is git-ignored (kept on the
+# build machine for crash triage); the rule stays so that it is binary should it ever be committed.
+unstripped/** binary

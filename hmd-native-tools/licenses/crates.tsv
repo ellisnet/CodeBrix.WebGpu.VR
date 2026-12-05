@@ -1,0 +1,199 @@
+# Licence check of every crate in vendor/ (one line per crate and version in Cargo.lock).
+# license: the SPDX expression from the crate's published Cargo.toml.
+# licence files: the files at the top of the crate's folder whose names say licence /
+#   copying / copyright / notice ("-": the crate publishes none; for a placeholder only the
+#   manifest is kept, see README.txt).
+# in vendor/: "vendored" = the published crate byte for byte; "placeholder" = named in
+#   Cargo.lock only for another platform or an unused feature, never built on Linux x86-64.
+# verdict: "accepted (standard)" = MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause or 0BSD, alone
+#   or offered in an OR choice (the licence used is named); otherwise the decision recorded
+#   for CodeBrix.WebGpu (wgpu-native-tools/licenses/crates/crates.tsv), applied by crate name
+#   when that table has another version of the crate with the same licence expression.
+# in libcodebrix_hmd: "yes" = in the dependency graph of the shipped library libcodebrix_hmd.so
+#   (cargo tree -p codebrix-hmd --target x86_64-unknown-linux-gnu -e normal,no-proc-macro);
+#   "no" = used only by the tools, codebrix-hmd-audio, tests, build scripts or procedural
+#   macros, or a placeholder. Written by licenses/compose-license-codebrixhmd.sh --update-tsv;
+#   its --check fails when this column and the graph differ.
+# This table is the fact base for the per-native licence file licenses/LICENSE-CodeBrixHmd.txt,
+# which licenses/compose-license-codebrixhmd.sh composes from the "yes" rows (with each crate's
+# licence texts taken from its vendored folder); it is not that file.
+# name	version	license (Cargo.toml)	licence files in the crate	in vendor/	verdict	in libcodebrix_hmd
+ab_glyph_rasterizer	0.1.10	Apache-2.0	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under Apache-2.0	yes
+allocator-api2	0.2.22	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+android_system_properties	0.1.6	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+arrayref	0.3.9	BSD-2-Clause	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under BSD-2-Clause	yes
+arrayvec	0.7.9	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+ash	0.38.0+1.3.281	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+autocfg	1.5.1	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+base64	0.23.1	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+bit-set	0.9.1	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+bit-vec	0.9.1	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+bitflags	2.13.2	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+bumpalo	3.20.4	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+bytemuck	1.25.2	Zlib OR Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT LICENSE-ZLIB	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+bytemuck_derive	1.12.1	Zlib OR Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT LICENSE-ZLIB	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+byteorder	1.5.1	Unlicense OR MIT	COPYING LICENSE-MIT UNLICENSE	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+cfg-if	1.0.5	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+cfg_aliases	0.2.2	MIT	LICENSE NOTICES.md	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+codespan-reporting	0.13.1	Apache-2.0	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under Apache-2.0	yes
+color	0.3.3	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+core-foundation	0.10.1	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+core-foundation-sys	0.8.7	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+crunchy	0.2.4	MIT	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+data-url	0.3.2	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+dispatch2	0.3.1	Zlib OR Apache-2.0 OR MIT	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+document-features	0.2.12	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+enum-primitive-derive	0.3.0	MIT	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+equivalent	1.0.3	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+errno	0.3.15	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+euclid	0.22.14	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+float-cmp	0.9.0	MIT	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+foldhash	0.1.5	Zlib	LICENSE	vendored; built on Linux x86-64	accepted per CodeBrix.WebGpu crates.tsv decision (foldhash 0.1.5: used under Zlib)	yes
+foldhash	0.2.0	Zlib	LICENSE	vendored; built on Linux x86-64	accepted per CodeBrix.WebGpu crates.tsv decision (foldhash 0.2.0: used under Zlib)	yes
+font-types	0.12.7	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+fontdb	0.24.0	MIT	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+futures	0.3.34	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+futures-channel	0.3.34	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+futures-core	0.3.34	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+futures-executor	0.3.34	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+futures-io	0.3.34	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+futures-macro	0.3.34	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+futures-sink	0.3.34	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+futures-task	0.3.34	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+futures-util	0.3.34	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+gethostname	1.1.0	Apache-2.0	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under Apache-2.0	yes
+glam	0.34.3	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+gpu-allocator	0.28.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+gpu-descriptor	0.3.2	MIT OR Apache-2.0	-	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+gpu-descriptor-types	0.2.0	MIT OR Apache-2.0	-	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+half	2.7.1	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+harfrust	0.15.0	MIT	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+hashbrown	0.15.5	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+hashbrown	0.16.1	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+hashbrown	0.17.2	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+hexf-parse	0.2.1	CC0-1.0	-	vendored; built on Linux x86-64	accepted per CodeBrix.WebGpu crates.tsv decision (hexf-parse 0.2.1: used under CC0-1.0)	yes
+i_float	5.0.0	MIT	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+i_key_sort	0.12.0	MIT	-	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+i_overlay	9.2.0	MIT OR Apache-2.0	-	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+i_shape	5.0.0	MIT	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+i_tree	0.20.0	MIT	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+imagesize	0.15.0	MIT	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+indexmap	2.14.2	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+io-kit-sys	0.5.0	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+itoa	1.0.19	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+js-sys	0.3.107	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+kurbo	0.13.1	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+libc	0.2.191	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+libloading	0.8.9	ISC	LICENSE	vendored; built on Linux x86-64	accepted per CodeBrix.WebGpu crates.tsv decision (libloading 0.8.9: used under ISC)	yes
+libm	0.2.16	MIT	LICENSE.txt	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+linebender_resource_handle	0.1.1	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+linux-raw-sys	0.12.1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	COPYRIGHT LICENSE-APACHE LICENSE-Apache-2.0_WITH_LLVM-exception LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+litrs	1.1.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+lock_api	0.4.14	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+log	0.4.35	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+mach2	0.5.0	BSD-2-Clause OR MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+memchr	2.8.3	Unlicense OR MIT	COPYING LICENSE-MIT UNLICENSE	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+mio	1.2.5	MIT	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+naga	29.0.3	MIT OR Apache-2.0	LICENSE.APACHE LICENSE.MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+num-traits	0.2.19	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+nusb	0.2.9	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+objc2	0.6.5	MIT	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+objc2-core-foundation	0.3.2	Zlib OR Apache-2.0 OR MIT	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+objc2-encode	4.1.0	MIT	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+objc2-foundation	0.3.2	MIT	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+objc2-metal	0.3.2	Zlib OR Apache-2.0 OR MIT	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+objc2-quartz-core	0.3.2	Zlib OR Apache-2.0 OR MIT	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+once_cell	1.21.4	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+ordered-float	5.5.1	MIT	LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+parking_lot	0.12.5	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+parking_lot_core	0.9.12	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+peniko	0.6.1	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+pico-args	0.5.0	MIT	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+pin-project-lite	0.2.18	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+polycool	0.4.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+portable-atomic	1.15.0	Apache-2.0 OR MIT	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+portable-atomic-util	0.2.8	Apache-2.0 OR MIT	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+presser	0.3.1	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+proc-macro2	1.0.107	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+profiling	1.0.18	MIT OR Apache-2.0	-	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+pulseaudio	0.3.2	MIT	LICENSE.md	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+quote	1.0.47	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+raw-window-handle	0.6.2	MIT OR Apache-2.0 OR Zlib	LICENSE-APACHE.md LICENSE-MIT.md LICENSE-ZLIB.md	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+raw-window-metal	1.1.0	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+read-fonts	0.46.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+redox_syscall	0.5.18	MIT	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+renderdoc-sys	1.1.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+roxmltree	0.21.2	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+rustc-hash	1.1.0	Apache-2.0/MIT	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+rustix	1.1.6	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	COPYRIGHT LICENSE-APACHE LICENSE-Apache-2.0_WITH_LLVM-exception LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+rustversion	1.0.23	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+scopeguard	1.2.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+serde	1.0.229	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+serde_core	1.0.229	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+serde_derive	1.0.229	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+serde_json	1.0.154	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+serde_repr	0.1.21	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+simplecss	0.2.2	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+siphasher	1.0.4	MIT OR Apache-2.0	COPYING LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+skrifa	0.49.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+slab	0.4.12	MIT	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+slotmap	1.1.1	Zlib	LICENSE	vendored; built on Linux x86-64	accepted as Zlib is for foldhash (CodeBrix.WebGpu crates.tsv decision; slotmap 1.1.1 is also vendored and noticed by the CodeBrix.WebPlatform repositories): used under Zlib	yes
+smallvec	1.16.6	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+spirv	0.4.0+sdk-1.4.341.0	Apache-2.0	-	vendored; built on Linux x86-64	accepted (standard); used under Apache-2.0	yes
+stable_deref_trait	1.2.1	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+static_assertions	1.1.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+strict-num	0.1.1	MIT	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+svgtypes	0.16.2	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+syn	2.0.119	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+syn	3.0.10	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+synstructure	0.14.0	MIT	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+thiserror	1.0.69	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+thiserror	2.0.21	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+thiserror-impl	1.0.69	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+thiserror-impl	2.0.21	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+tiny-skia-path	0.12.0	BSD-3-Clause	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under BSD-3-Clause	yes
+tinyvec	1.13.3	Zlib OR Apache-2.0 OR MIT	LICENSE-APACHE.md LICENSE-MIT.md LICENSE-ZLIB.md	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+tokio	1.54.1	MIT	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+unicode-bidi	0.3.18	MIT OR Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+unicode-ident	1.0.27	(MIT OR Apache-2.0) AND Unicode-3.0	LICENSE-APACHE LICENSE-MIT LICENSE-UNICODE	vendored; built on Linux x86-64	accepted per CodeBrix.WebGpu crates.tsv decision (unicode-ident 1.0.24: used under MIT AND Unicode-3.0)	yes
+unicode-script	0.5.9	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+unicode-vo	0.1.0	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+unicode-width	0.2.3	MIT OR Apache-2.0	COPYRIGHT LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+usvg	0.50.0	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+velato	0.12.0	Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+version_check	0.9.5	MIT/Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+wasi	0.11.1+wasi-snapshot-preview1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+wasm-bindgen	0.2.130	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+wasm-bindgen-futures	0.4.80	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+wasm-bindgen-macro	0.2.130	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+wasm-bindgen-macro-support	0.2.130	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+wasm-bindgen-shared	0.2.130	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+web-sys	0.3.107	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+wgpu	29.0.3	MIT OR Apache-2.0	LICENSE.APACHE LICENSE.MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+wgpu-core	29.0.3	MIT OR Apache-2.0	LICENSE.APACHE LICENSE.MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+wgpu-core-deps-windows-linux-android	29.0.3	MIT OR Apache-2.0	LICENSE.APACHE LICENSE.MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+wgpu-hal	29.0.3	MIT OR Apache-2.0	LICENSE.APACHE LICENSE.MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+wgpu-naga-bridge	29.0.3	MIT OR Apache-2.0	LICENSE.APACHE LICENSE.MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+wgpu-types	29.0.3	MIT OR Apache-2.0	LICENSE.APACHE LICENSE.MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+windows	0.62.2	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+windows-collections	0.3.2	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+windows-core	0.62.2	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+windows-future	0.3.2	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+windows-implement	0.60.2	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+windows-interface	0.59.3	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+windows-link	0.2.1	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+windows-numerics	0.3.1	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+windows-result	0.4.1	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+windows-strings	0.5.1	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+windows-sys	0.61.2	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+windows-threading	0.2.1	MIT OR Apache-2.0	- (placeholder: only the published Cargo.toml is kept)	placeholder (not built on Linux x86-64)	accepted (standard); used under MIT	no
+x11rb	0.14.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+x11rb-protocol	0.14.0	MIT OR Apache-2.0	LICENSE-APACHE LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+xmlwriter	0.1.0	MIT	LICENSE	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+yoke	0.8.4	Unicode-3.0	LICENSE	vendored; built on Linux x86-64	accepted per CodeBrix.WebPlatform.WebGpu decision (yoke 0.8.4 vendored and noticed there: used under Unicode-3.0)	yes
+yoke-derive	0.8.4	Unicode-3.0	LICENSE	vendored; built on Linux x86-64	accepted per CodeBrix.WebPlatform.WebGpu decision (yoke-derive 0.8.4 vendored and noticed there: used under Unicode-3.0)	no
+zerocopy	0.8.66	BSD-2-Clause OR Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-BSD LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes
+zerocopy-derive	0.8.66	BSD-2-Clause OR Apache-2.0 OR MIT	LICENSE-APACHE LICENSE-BSD LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	no
+zerofrom	0.1.8	Unicode-3.0	LICENSE	vendored; built on Linux x86-64	accepted per CodeBrix.WebPlatform.WebGpu decision (zerofrom 0.1.8 vendored and noticed there: used under Unicode-3.0)	yes
+zerofrom-derive	0.1.8	Unicode-3.0	LICENSE	vendored; built on Linux x86-64	accepted per CodeBrix.WebPlatform.WebGpu decision (zerofrom-derive 0.1.8 vendored and noticed there: used under Unicode-3.0)	no
+zmij	1.0.23	MIT	LICENSE-MIT	vendored; built on Linux x86-64	accepted (standard); used under MIT	yes

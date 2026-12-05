@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="120" viewBox="0 0 200 120">
+  <text id="label" x="10" y="30" font-family="Roboto" font-size="20">Hello <tspan id="part" fill="red">there</tspan></text>
+  <image id="pic" x="100" y="10" width="40" height="30" xlink:href="picture.png"/>
+  <switch id="sw">
+    <rect id="first-choice" x="10" y="60" width="30" height="20" fill="green"/>
+    <rect id="second-choice" x="50" y="60" width="30" height="20" fill="red"/>
+  </switch>
+  <a id="bare-link" href="https://example.org/page"><circle id="c" cx="150" cy="90" r="15"/></a>
+  <mask id="m"><rect width="10" height="10" fill="white"/></mask>
+  <marker id="mk" markerWidth="4" markerHeight="4"><path d="M0 0 L4 2 L0 4 Z"/></marker>
+  <path id="with-marker" d="M100 100 L180 100" stroke="black" marker-end="url(#mk)"/>
+</svg>
